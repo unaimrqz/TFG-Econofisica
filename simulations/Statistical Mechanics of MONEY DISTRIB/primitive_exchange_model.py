@@ -1,6 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from numba import njit  # para acelerar el bucle.
+import time #para medir tiempo de ejecución
 
 # --- PARÁMETROS DE LA SIMULACIÓN ---
 # He estado haciendo pruebas para replicar la Fig. 1 del paper.
@@ -8,7 +9,7 @@ from numba import njit  # para acelerar el bucle.
 # Habria que reducir el dinero inicial o aumentar las transacciones para mejorar la convergencia.
 
 # numero_agentes = 500 #Mantengo N=500 del paper.
-numero_agentes = 5000 #Disminuimos temp monetaria para mejorar convergencia en menos exchanges.
+numero_agentes = 500 #Disminuimos temp monetaria para mejorar convergencia en menos exchanges.
 dinero_total = 5e5 # Mantengo el M del paper. 
 
 transacciones_totales = 200_000_000 # Un número grande para asegurar que llega al equilibrio.
@@ -42,9 +43,11 @@ def ejecutar_simulacion(numero_agentes, transacciones_totales, dinero_total, del
 
 # --- EJECUCIÓN ---
 print("--- Simulación Iniciada ---")
+start_time = time.time()
 dinero_final = ejecutar_simulacion(numero_agentes, transacciones_totales, dinero_total, delta_m)
 print("Simulación completada.")
-
+end_time = time.time()
+print(f"Tiempo de ejecución: {end_time - start_time:.2f} segundos")
 
 # --- ANÁLISIS Y GRÁFICO ---
 temperatura_monetaria = np.mean(dinero_final)
@@ -55,7 +58,8 @@ plt.figure(1, figsize=(12, 7)) # Crea la Figura 1
 
 # Buscando cómo hacer el gráfico semi-log como en el paper, con ayuda de IA vi que 'plt.hist' puede devolver los datos que calcula.
 # La función me devuelve arrays con: 1) las alturas, 2) los bordes de las barras, y 3) otra cosa que no necesito (de ahí el '_').
-alturas_barras, bordes_barras, _ = plt.hist(dinero_final, bins=100, density=False, color='blue', histtype='step', linewidth=2, label='Simulación')
+alturas_barras, bordes_barras, _ = plt.hist(dinero_final, bins=100, density=True, color='blue', histtype='step', linewidth=2, label='Simulación')
+#print(sum(alturas_barras))
 
 valores_m_para_grafico = np.linspace(0, np.max(dinero_final), 1000)
 plt.plot(valores_m_para_grafico, funcion_boltzmann(valores_m_para_grafico, temperatura_monetaria), 'r-', linewidth=2, label=f'Modelo teórico (T={temperatura_monetaria:.2f})')
@@ -92,28 +96,28 @@ plt.legend()
 plt.grid(True, alpha=0.3)
 
 
-# --- GRÁFICO 2: Comprobación en Escala Semi-Logarítmica ---
-plt.figure(2, figsize=(12, 7)) # Crea la Figura 2, como en Matlab
+# # --- GRÁFICO 2: Comprobación en Escala Semi-Logarítmica ---
+# plt.figure(2, figsize=(12, 7)) # Crea la Figura 2, como en Matlab
 
-# Calculo los centros de las barras usando el slicing, similar a matlab
-centros_barras = (bordes_barras[:-1] + bordes_barras[1:]) / 2
+# # Calculo los centros de las barras usando el slicing, similar a matlab
+# centros_barras = (bordes_barras[:-1] + bordes_barras[1:]) / 2
 
-# Filtrar puntos donde log diverge! (alturas_barras > 0)
-indices_validos = alturas_barras > 0
+# # Filtrar puntos donde log diverge! (alturas_barras > 0)
+# indices_validos = alturas_barras > 0
 
-# Dibujo puntos de la simulación
-plt.plot(centros_barras[indices_validos], alturas_barras[indices_validos], 'bo', label='Datos de la Simulación')
+# # Dibujo puntos de la simulación
+# plt.plot(centros_barras[indices_validos], alturas_barras[indices_validos], 'bo', label='Datos de la Simulación')
 
-# Dibujo curva teórica
-plt.plot(valores_m_para_grafico, funcion_boltzmann(valores_m_para_grafico, temperatura_monetaria), 'r-', linewidth=2, label=f'Ajuste lineal (T={temperatura_monetaria:.2f})')
+# # Dibujo curva teórica
+# plt.plot(valores_m_para_grafico, funcion_boltzmann(valores_m_para_grafico, temperatura_monetaria), 'r-', linewidth=2, label=f'Ajuste lineal (T={temperatura_monetaria:.2f})')
 
-plt.yscale('log') # Eje Y en escala logarítmica
+# plt.yscale('log') # Eje Y en escala logarítmica
 
-plt.title('Comprobación de la Distribución Exponencial (Escala Semi-Log)')
-plt.xlabel('Dinero (m)')
-plt.ylabel('Log( P(m) )')
-plt.legend()
-plt.grid(True, which='both', linestyle='--', alpha=0.3)
+# plt.title('Comprobación de la Distribución Exponencial (Escala Semi-Log)')
+# plt.xlabel('Dinero (m)')
+# plt.ylabel('Log( P(m) )')
+# plt.legend()
+# plt.grid(True, which='both', linestyle='--', alpha=0.3)
 
 
 # Mostramos todas las figuras que se han creado
