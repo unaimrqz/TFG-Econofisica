@@ -2,39 +2,42 @@ import numpy as np
 import matplotlib.pyplot as plt
 from numba import njit
 import time
+import imageio.v3 as iio #para crear un gif de las muestras promediadas
+import os # para trabajar con el sistema
 
-# --- PARÁMETROS DE LA SIMULACIÓN (TUS PARÁMETROS) ---
+
+# --- PARÁMETROS DE LA SIMULACIÓN  ---
 numero_agentes = 5000
 dinero_total = 5e5 
 delta_m = 1
 
-# --- PARÁMETROS DE MUESTREO (TUS PARÁMETROS) ---
-transacciones_termalizacion = 2_000_000_000 
-n_muestras = 1000
+# --- PARÁMETROS DE MUESTREO ---
+transacciones_equilibrio = 2_000_000_000 
+n_muestras = 10000
 pasos_entre_muestras = 1000
-transacciones_totales = transacciones_termalizacion + (n_muestras * pasos_entre_muestras)
+transacciones_totales = transacciones_equilibrio + (n_muestras * pasos_entre_muestras)
 
 # --- MODELO TEÓRICO ---
 def funcion_boltzmann(m, temperatura_monetaria):
     """Función exponencial de Boltzmann-Gibbs (P(m) = (1/T) * exp(-m/T))."""
     return (1 / temperatura_monetaria) * np.exp(-m / temperatura_monetaria)
 
-# --- SIMULACIÓN OPTIMIZADA CON PROMEDIADO ---
+# --- SIMULACIÓN CON PROMEDIADO DESDE EQUILIBRIO ---
 @njit
 def ejecutar_simulacion_con_promedio(
     numero_agentes, dinero_total, delta_dinero,
-    transacciones_totales, trans_termalizacion, pasos_entre_muestras, n_muestras
+    transacciones_totales, transacciones_equilibrio, pasos_entre_muestras, n_muestras
 ):
     # --- Inicialización del sistema ---
-    dinero = np.full(numero_agentes, dinero_total / numero_agentes, dtype=np.float64)
+    dinero = np.full(numero_agentes, dinero_total / numero_agentes, dtype=np.float64) #Según ví, definiendo float64 se gana algo de velocidad
     
     # --- Preparación para el promediado ---
-    dinero_maximo_esperado = (dinero_total / numero_agentes) * 8
-    numero_de_bins = 100
+    dinero_maximo_esperado = (dinero_total / numero_agentes) * 6 
+    numero_de_bins = 200
     bordes_bins = np.linspace(0, dinero_maximo_esperado, numero_de_bins + 1)
     
-    almacen_de_histogramas = np.zeros((n_muestras, numero_de_bins), dtype=np.float64)
-    muestras_guardadas = 0
+    almacen_de_histogramas = np.zeros((n_muestras, numero_de_bins), dtype=np.float64) #matriz 2d: n_muestras x numero_de_bins
+    muestras_guardadas = 0 #para ir indexando cada histograma en las filas de almacen_de_histogramas
 
     # --- Bucle principal de la simulación ---
     for i in range(transacciones_totales):
@@ -47,39 +50,49 @@ def ejecutar_simulacion_con_promedio(
             dinero[pagador] -= delta_dinero
             dinero[receptor] += delta_dinero
 
-        # --- LÓGICA DE MUESTREO (INTUITIVA) ---
-        if i >= trans_termalizacion and (i - trans_termalizacion) % pasos_entre_muestras == 0:
+        # --- Muestreo  ---
+        if i >= transacciones_equilibrio and (i - transacciones_equilibrio) % pasos_entre_muestras == 0: # Usando cuando el resto (%) es 0 para mayor eficiencia
             alturas_actuales, _ = np.histogram(dinero, bins=bordes_bins)
             if muestras_guardadas < n_muestras:
-                almacen_de_histogramas[muestras_guardadas] = alturas_actuales
+                almacen_de_histogramas[muestras_guardadas] = alturas_actuales 
                 muestras_guardadas += 1
             
     return almacen_de_histogramas, bordes_bins
 
 # --- EJECUCIÓN ---
-print("--- Simulación con Promedio Temporal (Tus Parámetros) ---")
-print(f"Agentes: {numero_agentes}, Dinero Total: {dinero_total}, Δm: {delta_m}")
-print(f"Transacciones termalización: {transacciones_termalizacion}")
-print(f"Muestras: {n_muestras} cada {pasos_entre_muestras} pasos")
+print("--- Simulación con Promedio Temporal ---")
+print(f"Agentes: {numero_agentes}, Dinero Total: {dinero_total:,}, Δm: {delta_m}")
+print(f"Transacciones equilibrio: {transacciones_equilibrio:,}")
+print(f"Muestras: {n_muestras:,} cada {pasos_entre_muestras:,} pasos")
 
 start_time = time.time()
 
 todos_los_histogramas, bordes_barras = ejecutar_simulacion_con_promedio(
     numero_agentes, dinero_total, delta_m,
-    transacciones_totales, transacciones_termalizacion, pasos_entre_muestras, n_muestras
+    transacciones_totales, transacciones_equilibrio, pasos_entre_muestras, n_muestras
 )
 
 end_time = time.time()
 print(f"Simulación completada en {end_time - start_time:.2f} segundos.")
 
 # --- ANÁLISIS Y NORMALIZACIÓN ---
-conteos_promediados = np.mean(todos_los_histogramas, axis=0)
+conteos_promediados = np.mean(todos_los_histogramas, axis=0) #El axis=0 promedia las filas (muestras)
 ancho_barra = bordes_barras[1] - bordes_barras[0]
 densidad_probabilidad = conteos_promediados / (numero_agentes * ancho_barra)
 
 # --- GRÁFICOS ---
 temperatura_teorica = dinero_total / numero_agentes
 centros_barras = (bordes_barras[:-1] + bordes_barras[1:]) / 2
+
+# --- TEXTOS PARA LOS RECUADROS INDICATIVOS ---
+
+texto_simulacion = ( 
+    f"Parámetros de Simulación\n" 
+    f"Nºagentes: {numero_agentes:,}\n" 
+    f"Dinero Total: {dinero_total:,}\n" 
+    f"Δm: {delta_m:,}\n" 
+    f"Transacciones equilibrio: {transacciones_equilibrio:,}\n" 
+    f"Muestras: {n_muestras:,} cada {pasos_entre_muestras:,} pasos\n")
 
 # --- GRÁFICO 1: Histograma Lineal ---
 plt.figure(1, figsize=(12, 7))
@@ -89,7 +102,25 @@ plt.plot(valores_m_para_grafico, funcion_boltzmann(valores_m_para_grafico, tempe
 plt.title('Distribución Promediada (Escala Lineal)')
 plt.legend()
 plt.grid(True, alpha=0.3)
+plt.xlabel('Dinero (m)')
+plt.ylabel('Densidad de Probabilidad (P(m))')
+
+# Cuadro de parámetros
+
+plt.text(
+    0.98,0.98,
+    texto_simulacion,
+    transform=plt.gca().transAxes,
+    fontsize=9,
+    verticalalignment='top',
+    horizontalalignment='right',
+    bbox=dict(boxstyle='square,pad=0.5', facecolor='lightgrey', alpha=0.5, edgecolor='black')
+
+)
+
 plt.show()
+
+
 
 # --- GRÁFICO 2: Comprobación Semi-Log ---
 plt.figure(2, figsize=(12, 7))
@@ -100,4 +131,76 @@ plt.yscale('log')
 plt.title('Comprobación Semi-Log de la Distribución Promediada')
 plt.legend()
 plt.grid(True, which='both', linestyle='--', alpha=0.3)
+plt.xlabel('Dinero (m)')
+plt.ylabel('Densidad de Probabilidad (P(m)) [Escala Logarítmica]')      
+plt.text(
+    0.98,0.98,
+    texto_simulacion,
+    transform=plt.gca().transAxes,
+    fontsize=9,
+    verticalalignment='top',
+    horizontalalignment='right',
+    bbox=dict(boxstyle='square,pad=0.5', facecolor='lightgrey', alpha=0.5, edgecolor='black')
+
+)
+
 plt.show()
+
+
+# ===========================================
+# 3. GENERACIÓN DE LA ANIMACIÓN GIF 
+# ===========================================
+print("\n--- Generando Animación de Variabilidad (Límite de Frames) ---")
+
+# Configuración de la animación
+frames=50
+
+# Usamos índices equispaciados
+indices_frames = np.linspace(0, n_muestras - 1, frames, dtype=int)
+
+print(f"Generando {frames} frames para la animación...")
+
+#Cálculo de las densidades de probabilidad para cada frame
+todas_las_densidades = todos_los_histogramas / (numero_agentes * ancho_barra)
+max_y=np.max(funcion_boltzmann(valores_m_para_grafico, temperatura_teorica))*1.1
+
+# Crear carpeta temporal para guardar las imágenes
+temp_dir = "temp_gif_frames"
+os.makedirs(temp_dir, exist_ok=True) # el exist_ok=True evita error si ya existe
+filenames = [] # Lista para almacenar los nombres de los archivos de imagen
+
+#Bucle para crear y guardar cada frame
+for idx, frame in enumerate(indices_frames): #da el índice y el elemento
+    plt.figure(figsize=(10, 6))
+    
+    #Dibujo de la actual y el promedio
+    plt.bar(centros_barras, densidad_probabilidad, width=ancho_barra, color='gray', alpha=0.3, label='Promedio Temporal')
+    plt.bar(centros_barras, todas_las_densidades[frame], width=ancho_barra, color='royalblue', alpha=0.7, label=f'Muestra {(frame+1+transacciones_equilibrio):,}')
+
+    plt.plot(valores_m_para_grafico, funcion_boltzmann(valores_m_para_grafico, temperatura_teorica), 'r-', linewidth=2.5, label='Modelo Teórico')
+
+    #Configuración del gráfico
+    plt.title(f'Distribución de Dinero - Muestra {(frame+1+transacciones_equilibrio):,}')
+    plt.xlabel('Dinero (m)')
+    plt.ylabel('Densidad de Probabilidad (P(m))')
+    plt.ylim(0, max_y)
+    plt.legend(loc='upper right')
+    plt.grid(True, alpha=0.2)
+
+    filepath = os.path.join(temp_dir, f"frame_{idx:03d}.png") #os path permite crear rutas compatibles con el SO
+    filenames.append(filepath) # Añadir el nombre del archivo a la lista para el GIF que usa imageio
+    plt.savefig(filepath) # Guardar la figura en la localización temporal
+    plt.close() # Cerrar la figura para liberar memoria
+
+# Crear el GIF usando imageio
+gif_filename = "GIF_quilibrio.gif"
+print(f"Creando GIF: {gif_filename} ...")
+images=[iio.imread(filename) for filename in filenames]
+iio.imwrite(gif_filename, images, duration=100, loop=0) #loop=0 para loop infinito
+
+# Limpiar archivos temporales
+for filename in filenames:
+    os.remove(filename)
+os.rmdir(temp_dir) # Eliminar la carpeta temporal
+
+print("GIF creado exitosamente.")
