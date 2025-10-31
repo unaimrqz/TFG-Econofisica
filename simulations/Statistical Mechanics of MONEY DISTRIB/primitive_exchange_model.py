@@ -1,18 +1,19 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from numba import njit
-import time
+import time # para medir tiempos de ejecución
+
 import imageio.v3 as iio #para crear un gif de las muestras promediadas
-import os # para trabajar con el sistema
+import os # para trabajar con el sistema y preparar imagenes temporales
 
 
-# --- PARÁMETROS DE LA SIMULACIÓN  ---
+# --- PARÁMETROS DE LA SIMULACIÓN ---
 numero_agentes = 5000
 dinero_total = 5e5 
 delta_m = 1
 
 # --- PARÁMETROS DE MUESTREO ---
-transacciones_equilibrio = 2_000_000_000 
+transacciones_equilibrio = 200_000_000 
 n_muestras = 10000
 pasos_entre_muestras = 1000
 transacciones_totales = transacciones_equilibrio + (n_muestras * pasos_entre_muestras)
@@ -29,7 +30,7 @@ def ejecutar_simulacion_con_promedio(
     transacciones_totales, transacciones_equilibrio, pasos_entre_muestras, n_muestras
 ):
     # --- Inicialización del sistema ---
-    dinero = np.full(numero_agentes, dinero_total / numero_agentes, dtype=np.float64) #Según ví, definiendo float64 se gana algo de velocidad
+    dinero = np.full(numero_agentes, dinero_total / numero_agentes, dtype=np.float64) #Según ví, definirla double es optimo para numba
     
     # --- Preparación para el promediado ---
     dinero_maximo_esperado = (dinero_total / numero_agentes) * 6 
@@ -65,24 +66,25 @@ print(f"Agentes: {numero_agentes}, Dinero Total: {dinero_total:,}, Δm: {delta_m
 print(f"Transacciones equilibrio: {transacciones_equilibrio:,}")
 print(f"Muestras: {n_muestras:,} cada {pasos_entre_muestras:,} pasos")
 
-start_time = time.time()
+start_time = time.time() # Tomamos el tiempo inicial
 
 todos_los_histogramas, bordes_barras = ejecutar_simulacion_con_promedio(
     numero_agentes, dinero_total, delta_m,
     transacciones_totales, transacciones_equilibrio, pasos_entre_muestras, n_muestras
 )
 
-end_time = time.time()
+end_time = time.time() # Tomamos el tiempo final
 print(f"Simulación completada en {end_time - start_time:.2f} segundos.")
 
 # --- ANÁLISIS Y NORMALIZACIÓN ---
-conteos_promediados = np.mean(todos_los_histogramas, axis=0) #El axis=0 promedia las filas (muestras)
+conteos_promediados = np.mean(todos_los_histogramas, axis=0) #El axis=0 promedia las filas (muestras), axis=1 promedia columnas
 ancho_barra = bordes_barras[1] - bordes_barras[0]
-densidad_probabilidad = conteos_promediados / (numero_agentes * ancho_barra)
+densidad_probabilidad = conteos_promediados / (numero_agentes* ancho_barra) # Ojo, no olvidar el ancho de barra para que sea densidad
 
 # --- GRÁFICOS ---
 temperatura_teorica = dinero_total / numero_agentes
 centros_barras = (bordes_barras[:-1] + bordes_barras[1:]) / 2
+
 
 # --- TEXTOS PARA LOS RECUADROS INDICATIVOS ---
 
@@ -147,9 +149,9 @@ plt.text(
 plt.show()
 
 
-# ===========================================
-# 3. GENERACIÓN DE LA ANIMACIÓN GIF 
-# ===========================================
+#######################################################################################
+
+# GENERACIÓN DE LA ANIMACIÓN GIF 
 print("\n--- Generando Animación de Variabilidad (Límite de Frames) ---")
 
 # Configuración de la animación
