@@ -218,3 +218,4 @@ for filename in filenames:
 os.rmdir(temp_dir) # Eliminar la carpeta temporal
 
 print("GIF creado exitosamente.")
+
