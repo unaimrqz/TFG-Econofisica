@@ -1,0 +1,813 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\title{Informe Técnico II:\\Modelos Multiplicativos de Intercambio}
+\author{TFG Econofísica}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Introducción: Motivación y aclaración importante}
+% =============================================================================
+
+En el Informe I vimos que los modelos de intercambio aditivo conducen inevitablemente 
+a la distribución exponencial de Boltzmann-Gibbs. Este resultado, aunque elegante, 
+tiene una limitación empírica: los datos reales de riqueza muestran ``colas gruesas'' 
+(más personas muy ricas de lo que predice la exponencial), un fenómeno conocido 
+desde Vilfredo Pareto (1897) como ley de potencias $P(m) \propto m^{-\nu}$.
+
+Una motivación natural para explorar modelos multiplicativos es buscar estas 
+colas de Pareto. Sin embargo, \textbf{debemos ser honestos desde el principio}:
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{
+\textbf{Resultado importante:} El modelo multiplicativo simple \textbf{NO genera 
+la ley de Pareto}. Produce una distribución tipo Gamma con cola \textbf{exponencial}, 
+no de potencias. Para obtener verdaderas colas de Pareto se necesitan mecanismos 
+adicionales (como propensión de ahorro heterogénea entre agentes).
+}}
+\end{center}
+
+Entonces, ¿por qué estudiamos el modelo multiplicativo? Porque aporta:
+\begin{enumerate}
+    \item \textbf{Demostración de que Boltzmann-Gibbs no es inevitable:} La exponencial 
+    requiere ciertas simetrías que pueden romperse
+    \item \textbf{Distribución más realista para clases medias:} La Gamma tiene un 
+    máximo en $m > 0$, reproduciendo el concepto de ``clase media modal''
+    \item \textbf{Comprensión profunda de la física:} Conecta simetrías microscópicas 
+    con distribuciones macroscópicas
+    \item \textbf{Paso pedagógico:} Es el eslabón natural entre modelos simples y 
+    modelos que sí reproducen Pareto
+\end{enumerate}
+
+% =============================================================================
+\section{El modelo multiplicativo: Definición}
+% =============================================================================
+
+\subsection{La regla de intercambio}
+
+En el modelo multiplicativo, la cantidad transferida es una \textbf{fracción fija} 
+del dinero del pagador:
+\begin{equation}
+    \boxed{\Delta m = \alpha \cdot m_{\text{pagador}}}
+    \label{eq:regla_mult}
+\end{equation}
+
+donde $\alpha \in (0, 1)$ es el parámetro del modelo (en nuestras simulaciones 
+usamos $\alpha = 1/3$).
+
+\textbf{Ejemplo concreto:} Si $\alpha = 1/3$:
+\begin{itemize}
+    \item Agente con 900€ paga: $900 \times 1/3 = 300$€
+    \item Agente con 90€ paga: $90 \times 1/3 = 30$€
+    \item Agente con 9€ paga: $9 \times 1/3 = 3$€
+    \item Agente con 0€ paga: $0 \times 1/3 = 0$€
+\end{itemize}
+
+\textbf{Propiedad crucial:} Con esta regla, un agente \textbf{nunca puede tener 
+dinero negativo}. La deuda está implícitamente prohibida.
+
+\subsection{Interpretación económica realista}
+
+Este modelo captura situaciones donde el \textbf{riesgo es proporcional al capital}:
+
+\begin{itemize}
+    \item \textbf{Inversión proporcional:} Un inversor típicamente arriesga un 
+    porcentaje de su cartera, no una cantidad fija. Si tienes 10.000€ quizás 
+    inviertas 3.000€; si tienes 1.000.000€, quizás 300.000€.
+    
+    \item \textbf{Consumo proporcional:} Los gastos tienden a escalar con los ingresos. 
+    Un ejecutivo gasta más en restaurantes, coches y viajes que un estudiante, 
+    pero ambos gastan fracciones similares de sus ingresos.
+    
+    \item \textbf{Impuestos proporcionales:} Un impuesto del tipo fijo del 33\% 
+    extrae más de los ricos en términos absolutos.
+    
+    \item \textbf{Apuestas financieras:} En mercados financieros, las pérdidas 
+    potenciales suelen ser proporcionales a la posición.
+\end{itemize}
+
+% =============================================================================
+\section{Deducción de la distribución estacionaria}
+% =============================================================================
+
+Esta sección presenta la derivación matemática completa de la distribución 
+del modelo multiplicativo, siguiendo el trabajo de Ispolatov, Krapivsky y 
+Redner (1998).
+
+\subsection{La ecuación maestra del proceso}
+
+Consideremos la probabilidad $P(m)$ de que un agente tenga dinero $m$. En el 
+equilibrio estacionario, esta probabilidad no cambia con el tiempo. La ecuación 
+maestra que gobierna la evolución es:
+
+\begin{equation}
+    \frac{\partial P(m)}{\partial t} = \text{(flujo entrante)} - \text{(flujo saliente)} = 0
+    \label{eq:master}
+\end{equation}
+
+En el modelo multiplicativo, un agente puede:
+\begin{enumerate}
+    \item \textbf{Perder dinero:} Si es seleccionado como pagador, paga la fracción 
+    $\alpha$ de su dinero
+    \item \textbf{Ganar dinero:} Si es seleccionado como receptor, recibe la fracción 
+    $\alpha$ del dinero del pagador
+\end{enumerate}
+
+\subsection{Construcción de la ecuación de balance}
+
+Sea $P(m)$ la distribución de probabilidad de dinero. Para estar en el estado 
+con dinero $m$, un agente puede:
+
+\textbf{(a) Haber tenido $m/(1-\alpha)$ y haber pagado:}
+
+Si tenías $m' = m/(1-\alpha)$ y pagaste la fracción $\alpha$:
+\begin{equation}
+    m' - \alpha m' = m'(1-\alpha) = \frac{m}{1-\alpha}(1-\alpha) = m \quad \checkmark
+\end{equation}
+
+La tasa de este proceso es proporcional a $P(m/(1-\alpha))$.
+
+\textbf{(b) Haber tenido $m - \alpha m'$ y haber recibido $\alpha m'$ de alguien con $m'$:}
+
+Esta contribución viene de integrar sobre todos los posibles pagadores:
+\begin{equation}
+    \int_0^{\infty} P(m - \alpha m') P(m') \, dm'
+\end{equation}
+
+\textbf{(c) Pérdida por pagar:} Si tienes $m$ y pagas, pasas a tener $m(1-\alpha)$.
+
+\textbf{(d) Pérdida por recibir:} Si tienes $m$ y recibes de alguien con $m'$, 
+pasas a tener $m + \alpha m'$.
+
+\subsection{La ecuación de Boltzmann para el modelo}
+
+La ecuación de balance detallado para la distribución estacionaria es:
+\begin{equation}
+    P(m) = \frac{1}{1-\alpha} P\left(\frac{m}{1-\alpha}\right) \cdot \frac{1}{2} + 
+    \int_0^{m/\alpha} P(m - \alpha m') P(m') \, dm' \cdot \frac{1}{2}
+    \label{eq:boltzmann_mult}
+\end{equation}
+
+El factor $1/(1-\alpha)$ viene del Jacobiano de la transformación de variables, 
+y los factores $1/2$ vienen de que cada agente tiene igual probabilidad de ser 
+pagador o receptor.
+
+\subsection{Ansatz: Distribución tipo Gamma}
+
+Inspirados por la forma de la ecuación, proponemos una solución de la forma:
+\begin{equation}
+    \boxed{P(m) = c \cdot m^{\beta} \cdot e^{-m/T}}
+    \label{eq:gamma_ansatz}
+\end{equation}
+
+donde $c$ es la constante de normalización, $T = M/N$ es el dinero medio 
+(temperatura), y $\beta$ es un exponente a determinar.
+
+Esta es una \textbf{distribución Gamma generalizada}. La distribución exponencial 
+de Boltzmann-Gibbs corresponde al caso particular $\beta = 0$.
+
+\subsection{Determinación del exponente $\beta$}
+
+Sustituyendo el ansatz (\ref{eq:gamma_ansatz}) en la ecuación (\ref{eq:boltzmann_mult}) 
+y comparando los coeficientes de $m^\beta$, Ispolatov, Krapivsky y Redner 
+derivaron la condición de autoconsistencia:
+
+La contribución del término de ``pagar'' da:
+\begin{equation}
+    \frac{1}{1-\alpha} P\left(\frac{m}{1-\alpha}\right) = 
+    \frac{c}{1-\alpha} \left(\frac{m}{1-\alpha}\right)^{\beta} e^{-m/T(1-\alpha)} = 
+    c \cdot m^\beta (1-\alpha)^{-\beta-1} e^{-m/T(1-\alpha)}
+\end{equation}
+
+Para que la ecuación se satisfaga para todo $m$, el exponente del factor 
+$(1-\alpha)$ debe cumplir una relación específica. El análisis completo 
+(ver Ispolatov et al. 1998, Apéndice) lleva a:
+
+\begin{equation}
+    \boxed{\beta = -1 - \frac{\ln 2}{\ln(1-\alpha)}}
+    \label{eq:beta_formula}
+\end{equation}
+
+\textbf{Esta es la fórmula central del modelo multiplicativo.}
+
+\subsection{Verificación: El límite $\alpha \to 0$}
+
+Cuando $\alpha \to 0$ (transacciones muy pequeñas), esperamos recuperar el 
+comportamiento aditivo. Usando $\ln(1-\alpha) \approx -\alpha$ para $\alpha \ll 1$:
+\begin{equation}
+    \beta = -1 - \frac{\ln 2}{-\alpha} = -1 + \frac{\ln 2}{\alpha} \to +\infty
+\end{equation}
+
+El exponente $\beta \to \infty$ significa que $P(m) \propto m^\beta e^{-m/T}$ 
+se concentra cada vez más cerca del valor medio $T$. En el límite, todos los 
+agentes tienen exactamente el dinero promedio, lo cual es consistente con 
+transacciones infinitesimales que promedian las diferencias.
+
+\subsection{El caso crítico: $\alpha = 1/2$}
+
+Sustituyendo $\alpha = 1/2$ en la ecuación (\ref{eq:beta_formula}):
+\begin{align}
+    \beta &= -1 - \frac{\ln 2}{\ln(1 - 1/2)} \\
+    &= -1 - \frac{\ln 2}{\ln(1/2)} \\
+    &= -1 - \frac{\ln 2}{-\ln 2} \\
+    &= -1 + 1 = 0
+\end{align}
+
+\textbf{Cuando $\beta = 0$, la distribución Gamma se reduce a la exponencial:}
+\begin{equation}
+    P(m) = c \cdot m^{0} \cdot e^{-m/T} = \frac{1}{T} e^{-m/T}
+\end{equation}
+
+Esto es exactamente la \textbf{distribución de Boltzmann-Gibbs}. El valor 
+$\alpha = 1/2$ es un \textbf{punto crítico} que separa dos regímenes cualitativamente 
+diferentes.
+
+\subsection{¿Por qué $\alpha = 1/2$ restaura Boltzmann-Gibbs? Verificación de reversibilidad}
+
+Esta es una pregunta profunda: si $\alpha = 1/2$ da la distribución exponencial, 
+¿significa que \textbf{restaura la simetría de reversión temporal}? Vamos a 
+verificarlo con un cálculo explícito.
+
+\subsubsection{El test de reversibilidad}
+
+Consideremos dos agentes con dinero $[m_1, m_2]$. Con $\alpha = 1/2$:
+
+\textbf{Proceso directo:} El agente 1 paga al agente 2:
+\begin{equation}
+    [m_1, m_2] \to \left[m_1 - \frac{m_1}{2}, m_2 + \frac{m_1}{2}\right] = \left[\frac{m_1}{2}, m_2 + \frac{m_1}{2}\right]
+\end{equation}
+
+\textbf{Proceso inverso:} Desde el estado final, el agente 2 paga al agente 1:
+\begin{equation}
+    \left[\frac{m_1}{2}, m_2 + \frac{m_1}{2}\right] \to \left[\frac{m_1}{2} + \frac{1}{2}\left(m_2 + \frac{m_1}{2}\right), \frac{1}{2}\left(m_2 + \frac{m_1}{2}\right)\right]
+\end{equation}
+
+Simplificando el estado final del proceso inverso:
+\begin{align}
+    m_1^{final} &= \frac{m_1}{2} + \frac{m_2}{2} + \frac{m_1}{4} = \frac{3m_1}{4} + \frac{m_2}{2} \\
+    m_2^{final} &= \frac{m_2}{2} + \frac{m_1}{4}
+\end{align}
+
+\textbf{¡No volvemos a $[m_1, m_2]$!} El proceso sigue siendo irreversible a nivel 
+de trayectorias individuales.
+
+\subsubsection{¿Entonces por qué da Boltzmann-Gibbs?}
+
+La respuesta es sutil y profunda. La reversibilidad temporal microscópica 
+\textbf{no es necesaria} para obtener Boltzmann-Gibbs. Lo que importa es una 
+condición más débil: el \textbf{balance detallado estadístico}.
+
+El balance detallado dice que, \textit{en equilibrio}, el flujo de probabilidad 
+entre dos estados cualesquiera es igual en ambas direcciones:
+\begin{equation}
+    P(A) \cdot W(A \to B) = P(B) \cdot W(B \to A)
+\end{equation}
+
+donde $W(A \to B)$ es la tasa de transición de $A$ a $B$.
+
+\subsubsection{El milagro de $\alpha = 1/2$}
+
+Para $\alpha = 1/2$, ocurre algo especial. Aunque las trayectorias individuales 
+no son reversibles, las \textbf{tasas de transición} entre configuraciones 
+de dinero satisfacen el balance detallado cuando $P(m) \propto e^{-m/T}$.
+
+Esto se puede verificar: la probabilidad de que un agente con dinero $m$ 
+pague $m/2$ y un agente con $m'$ reciba, multiplicada por las probabilidades 
+$P(m)$ y $P(m')$, es igual al flujo inverso.
+
+Matemáticamente:
+\begin{equation}
+    P(m) P(m') \cdot \text{Prob}(m \to m/2) = P(m/2) P(m' + m/2) \cdot \text{Prob}(m/2 + m'/2 \to m)
+\end{equation}
+
+Para $\alpha = 1/2$ y $P \propto e^{-m/T}$, esta igualdad se satisface porque:
+\begin{equation}
+    e^{-m/T} e^{-m'/T} = e^{-(m+m')/T} = e^{-m/2T} e^{-(m'+m/2)/T}
+\end{equation}
+
+La conservación del dinero total ($m + m' = \text{const}$) garantiza que los 
+factores de Boltzmann se cancelen correctamente.
+
+\subsubsection{Interpretación física}
+
+Para $\alpha \neq 1/2$, hay un \textbf{sesgo direccional} en el espacio de fases: 
+las transacciones tienden a mover dinero de forma asimétrica, creando ``corrientes'' 
+que impiden alcanzar el equilibrio de máxima entropía.
+
+Para $\alpha = 1/2$, estos sesgos se \textbf{cancelan exactamente}. Es como si 
+el punto $\alpha = 1/2$ fuera un ``punto de silla'' donde las fuerzas que 
+empujan hacia más desigualdad ($\alpha > 1/2$) y las que empujan hacia más 
+igualdad ($\alpha < 1/2$) se equilibran perfectamente.
+
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{
+\textbf{Conclusión profunda:} El valor $\alpha = 1/2$ no restaura la reversibilidad 
+microscópica de las trayectorias, pero sí restaura el \textbf{balance detallado 
+estadístico} que es suficiente para que el sistema alcance el estado de 
+máxima entropía (Boltzmann-Gibbs). Es un ejemplo de cómo las leyes estadísticas 
+pueden emerger de dinámicas que no son microscópicamente reversibles.
+}}
+\end{center}
+
+\subsection{Los tres regímenes: Taxonomía completa}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Régimen} & $\alpha$ & $\beta$ & $P(m \to 0)$ & \textbf{Forma} \\
+\hline
+Subcrítico & $< 1/2$ & $> 0$ & $\to 0$ & Campana asimétrica \\
+\hline
+Crítico & $= 1/2$ & $= 0$ & finito $\neq 0$ & Exponencial pura \\
+\hline
+Supercrítico & $> 1/2$ & $< 0$ & $\to \infty$ & Pico en cero \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Interpretación física y económica de cada régimen}
+
+\textbf{Régimen subcrítico ($\alpha < 1/2$, $\beta > 0$):}
+
+Cuando la fracción transferida es pequeña, la distribución tiene $P(0) = 0$: 
+es \textbf{muy difícil quedarse completamente sin dinero}.
+
+\textit{Interpretación económica:} Esto representa sociedades con transacciones 
+conservadoras. Si solo arriesgas el 10\% o 20\% de tu capital en cada operación, 
+necesitarías una racha de mala suerte extremadamente larga para arruinarte 
+completamente. La distribución forma una ``campana asimétrica'' con:
+\begin{itemize}
+    \item Una \textbf{clase pobre} (cola izquierda que va a cero)
+    \item Una \textbf{clase media modal} (el máximo de la distribución en $m = \beta T$)
+    \item Una \textbf{clase rica} (cola exponencial a la derecha)
+\end{itemize}
+
+El máximo de la distribución Gamma $P(m) = cm^\beta e^{-m/T}$ está en:
+\begin{equation}
+    m_{\text{modal}} = \beta T
+\end{equation}
+
+Para $\alpha = 1/3$ tenemos $\beta \approx 0.71$, así que el máximo está en 
+$m_{\text{modal}} \approx 0.71 T$, ligeramente por debajo del promedio.
+
+\textbf{Régimen crítico ($\alpha = 1/2$, $\beta = 0$):}
+
+Este es el punto de transición donde se recupera la exponencial de Boltzmann-Gibbs. 
+Es un caso especial donde, a pesar de que la regla es multiplicativa, la 
+simetría efectiva del sistema se restaura.
+
+\textit{Interpretación económica:} Representa una economía donde el riesgo 
+proporcional es exactamente del 50\%. Curiosamente, este nivel de riesgo 
+produce la misma distribución que un sistema con transacciones completamente 
+aleatorias. Es un punto de equilibrio entre conservadurismo y agresividad.
+
+\textbf{Régimen supercrítico ($\alpha > 1/2$, $\beta < 0$):}
+
+Cuando la fracción transferida es grande, $P(m) \to \infty$ cuando $m \to 0$: 
+hay una \textbf{acumulación masiva de agentes en la pobreza}.
+
+\textit{Interpretación económica:} Esto representa sociedades con transacciones 
+muy arriesgadas. Si en cada operación arriesgas el 60\% o 70\% de tu capital, 
+la ruina es casi inevitable para la mayoría. Solo unos pocos afortunados 
+escapan y acumulan riqueza, pero la mayoría queda atrapada cerca de cero.
+
+Esto puede modelar:
+\begin{itemize}
+    \item \textbf{Economías de casino:} Apuestas altas llevan a polarización extrema
+    \item \textbf{Mercados especulativos:} Trading agresivo con alto apalancamiento
+    \item \textbf{Sociedades sin red de seguridad:} Donde una mala racha te arruina
+\end{itemize}
+
+\subsection{Valores numéricos para casos concretos}
+
+Calculemos $\beta$ para varios valores de $\alpha$:
+
+\begin{center}
+\begin{tabular}{|c|c|c|l|}
+\hline
+$\alpha$ & $\ln(1-\alpha)$ & $\beta = -1 - \frac{\ln 2}{\ln(1-\alpha)}$ & \textbf{Interpretación} \\
+\hline
+0.1 & $-0.105$ & $-1 + 6.58 = 5.58$ & Muy conservador, clase media fuerte \\
+\hline
+0.2 & $-0.223$ & $-1 + 3.11 = 2.11$ & Conservador \\
+\hline
+1/3 & $-0.405$ & $-1 + 1.71 = 0.71$ & Moderado (nuestras simulaciones) \\
+\hline
+0.4 & $-0.511$ & $-1 + 1.36 = 0.36$ & Moderado-agresivo \\
+\hline
+\textbf{0.5} & $-0.693$ & $-1 + 1.00 = \mathbf{0}$ & \textbf{Crítico: exponencial} \\
+\hline
+0.6 & $-0.916$ & $-1 + 0.76 = -0.24$ & Agresivo, acumulación en cero \\
+\hline
+0.7 & $-1.204$ & $-1 + 0.58 = -0.42$ & Muy agresivo \\
+\hline
+\end{tabular}
+\end{center}
+
+% =============================================================================
+\section{Reversibilidad temporal: La razón profunda}
+% =============================================================================
+
+\subsection{¿Por qué la distribución no es exponencial?}
+
+En el Informe I vimos que los modelos aditivos producen la distribución exponencial 
+de Boltzmann-Gibbs. ¿Por qué el modelo multiplicativo no?
+
+La respuesta está en la \textbf{simetría de reversión temporal}. En física, 
+las ecuaciones fundamentales del movimiento son simétricas bajo inversión del tiempo. 
+Esto lleva al \textbf{principio de balance detallado}: la tasa de transiciones 
+de un estado A a un estado B es igual a la tasa de transiciones de B a A.
+
+\subsection{El modelo aditivo es reversible}
+
+Consideremos el modelo aditivo con $\Delta m = 1$. Si un agente $i$ con dinero 
+$m_i$ paga 1€ a un agente $j$ con dinero $m_j$:
+\begin{equation}
+    [m_i, m_j] \to [m_i - 1, m_j + 1]
+\end{equation}
+
+El proceso inverso (donde $j$ paga a $i$) devuelve el sistema al estado original:
+\begin{equation}
+    [m_i - 1, m_j + 1] \to [m_i, m_j]
+\end{equation}
+
+Los dos procesos tienen la \textbf{misma probabilidad}, porque $\Delta m = 1$ 
+no depende de quién paga. Esto es \textbf{simetría de reversión temporal}.
+
+\subsection{El modelo multiplicativo NO es reversible}
+
+Ahora consideremos el modelo multiplicativo con $\alpha = 1/3$. Si un agente $i$ 
+con 900€ paga a un agente $j$ con 300€:
+\begin{equation}
+    [900, 300] \to [900 - 300, 300 + 300] = [600, 600]
+\end{equation}
+
+Ahora intentemos ``revertir'' el proceso: el agente $j$ (que ahora tiene 600€) 
+paga la fracción $\alpha = 1/3$ de su dinero:
+\begin{equation}
+    [600, 600] \to [600 + 200, 600 - 200] = [800, 400]
+\end{equation}
+
+¡\textbf{No volvemos al estado original} $[900, 300]$! El proceso no es reversible 
+porque la cantidad pagada depende de quién es el pagador.
+
+Como señala Angle (2006), citado en el Review de Yakovenko: ``el pagador paga una 
+fracción determinista de su dinero, pero el receptor recibe una cantidad aleatoria 
+de un agente aleatorio, así que sus roles no son intercambiables''.
+
+\subsection{Consecuencia: No se aplica Boltzmann-Gibbs}
+
+La distribución de Boltzmann-Gibbs $P(m) \propto e^{-m/T}$ es la solución 
+estacionaria de la ecuación de Boltzmann \textbf{cuando hay simetría de reversión 
+temporal}. Cuando esta simetría se rompe, la distribución estacionaria es diferente 
+y depende de los detalles del modelo.
+
+% =============================================================================
+\section{Resultados de la simulación}
+% =============================================================================
+
+\subsection{Parámetros del código}
+
+El script \texttt{multiplicative\_model.py} implementa:
+\begin{itemize}
+    \item $N = 500$ agentes
+    \item $M = 5 \times 10^5$ (dinero total), por tanto $T = M/N = 1000$
+    \item $\alpha = 1/3$ (fracción transferida)
+    \item $5 \times 10^6$ transacciones de termalización
+    \item 2000 muestras para promediar
+\end{itemize}
+
+\subsection{Distribución de dinero}
+
+La Figura \ref{fig:mult_dist} muestra el resultado comparado con la exponencial.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{../../results/plots/multiplicative_model/multiplicative_model.pdf}
+    \caption{Distribución de dinero con regla multiplicativa ($\alpha = 1/3$). 
+    La curva roja es la exponencial de Boltzmann-Gibbs. Observa: (1) la distribución 
+    se anula en $m=0$ porque $\beta > 0$, (2) hay un exceso de agentes con poco 
+    dinero respecto a la exponencial, (3) la cola decae más lentamente.}
+    \label{fig:mult_dist}
+\end{figure}
+
+\textbf{Verificación de la teoría:} Con $\alpha = 1/3$ calculamos $\beta \approx 0.71 > 0$, 
+lo que predice $P(0) = 0$. Esto es exactamente lo que vemos en la simulación: 
+la distribución se anula en $m = 0$.
+
+\subsection{Efecto del parámetro $\alpha$}
+
+La Figura \ref{fig:mult_alpha} muestra cómo cambia la distribución con $\alpha$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{../../results/plots/multiplicative_model/multiplicative_model_comparacion_alpha.pdf}
+    \caption{Comparación de distribuciones para distintos valores de $\alpha$.}
+    \label{fig:mult_alpha}
+\end{figure}
+
+\textbf{Interpretación según la teoría:}
+\begin{itemize}
+    \item $\alpha = 0.1$: $\beta = -1 - \ln 2/\ln 0.9 \approx 5.6 > 0$ (muy alejado de cero)
+    \item $\alpha = 0.33$: $\beta \approx 0.71 > 0$ (se anula en cero, pero menos pronunciado)
+    \item $\alpha = 0.6$: $\beta = -1 - \ln 2/\ln 0.4 \approx -0.24 < 0$ (diverge en cero)
+\end{itemize}
+
+Para $\alpha = 0.6 > 1/2$, estamos en el régimen supercrítico donde $\beta < 0$, 
+y teóricamente $P(m) \to \infty$ cuando $m \to 0$. Esto se manifiesta como una 
+acumulación muy fuerte de agentes cerca de cero.
+
+% =============================================================================
+\section{Comparación de entropías: Demostración de sub-optimalidad}
+% =============================================================================
+
+\subsection{Recordatorio: Entropía y principio de máxima entropía}
+
+La entropía de Shannon para una distribución continua es:
+\begin{equation}
+    S[P] = -\int_0^{\infty} P(m) \ln P(m) \, dm
+\end{equation}
+
+El \textbf{principio de máxima entropía} establece que, dado un conjunto de 
+restricciones (como conservación del dinero total), la distribución de equilibrio 
+es aquella que \textbf{maximiza} la entropía. Para el problema con:
+\begin{itemize}
+    \item Normalización: $\int P(m) dm = 1$
+    \item Dinero total fijo: $\int m P(m) dm = T$
+\end{itemize}
+
+La solución de máxima entropía es la \textbf{exponencial de Boltzmann-Gibbs}:
+\begin{equation}
+    P_{\text{BG}}(m) = \frac{1}{T} e^{-m/T}
+\end{equation}
+
+\subsection{Entropía de la distribución exponencial}
+
+Calculemos la entropía de la distribución de Boltzmann-Gibbs:
+\begin{align}
+    S_{\text{BG}} &= -\int_0^{\infty} \frac{1}{T} e^{-m/T} \ln\left(\frac{1}{T} e^{-m/T}\right) dm \\
+    &= -\int_0^{\infty} \frac{1}{T} e^{-m/T} \left(-\ln T - \frac{m}{T}\right) dm \\
+    &= \ln T \underbrace{\int_0^{\infty} \frac{1}{T} e^{-m/T} dm}_{=1} + 
+       \frac{1}{T} \underbrace{\int_0^{\infty} \frac{m}{T} e^{-m/T} dm}_{=T} \\
+    &= \ln T + 1
+\end{align}
+
+Por tanto:
+\begin{equation}
+    \boxed{S_{\text{BG}} = 1 + \ln T}
+    \label{eq:entropy_BG}
+\end{equation}
+
+\subsection{Entropía de la distribución Gamma}
+
+Para la distribución Gamma $P(m) = c \cdot m^\beta e^{-m/T}$, donde la constante 
+de normalización es $c = 1/(T^{\beta+1} \Gamma(\beta+1))$:
+
+\begin{align}
+    S_{\text{Gamma}} &= -\int_0^{\infty} P(m) \ln P(m) \, dm \\
+    &= -\int_0^{\infty} P(m) \left[\ln c + \beta \ln m - \frac{m}{T}\right] dm \\
+    &= -\ln c - \beta \langle \ln m \rangle + \frac{\langle m \rangle}{T}
+\end{align}
+
+Usando propiedades de la distribución Gamma:
+\begin{itemize}
+    \item $\langle m \rangle = (\beta + 1) T$
+    \item $\langle \ln m \rangle = \psi(\beta + 1) + \ln T$, donde $\psi$ es la 
+    función digamma
+\end{itemize}
+
+Después de álgebra (ver Apéndice), la entropía de la Gamma es:
+\begin{equation}
+    S_{\text{Gamma}} = \ln\left[T^{\beta+1} \Gamma(\beta+1)\right] + (\beta+1) - \beta \psi(\beta+1)
+    \label{eq:entropy_gamma}
+\end{equation}
+
+\subsection{Comparación: ¿Por qué $S_{\text{Gamma}} < S_{\text{BG}}$?}
+
+Para $\beta > 0$ (régimen subcrítico), la distribución Gamma:
+\begin{enumerate}
+    \item \textbf{Se anula en $m=0$:} Esto significa que el estado $m=0$ está 
+    ``prohibido'', reduciendo el número de microestados accesibles
+    
+    \item \textbf{Tiene un máximo:} La distribución está más ``concentrada'' 
+    alrededor del valor modal $m = \beta T$
+    
+    \item \textbf{Tiene menos dispersión:} La varianza relativa es menor que 
+    la de la exponencial
+\end{enumerate}
+
+Intuitivamente: \textbf{la ruptura de la simetría temporal restringe los estados 
+accesibles}, llevando a una distribución más ordenada (menor entropía) que la 
+de máxima entropía.
+
+\subsection{Demostración alternativa: Desigualdad de Gibbs}
+
+La \textbf{desigualdad de Gibbs} establece que para cualquier distribución $P(m)$ 
+diferente de la distribución de máxima entropía $P_{\text{BG}}(m)$:
+\begin{equation}
+    S[P] \leq S[P_{\text{BG}}]
+\end{equation}
+
+con igualdad solo cuando $P = P_{\text{BG}}$.
+
+Como la distribución Gamma (con $\beta \neq 0$) es diferente de la exponencial, 
+\textbf{necesariamente} tiene entropía menor:
+\begin{equation}
+    \boxed{S_{\text{Gamma}}(\beta \neq 0) < S_{\text{BG}} = 1 + \ln T}
+\end{equation}
+
+Esta desigualdad es una consecuencia directa de que el modelo multiplicativo 
+\textbf{no satisface las condiciones para alcanzar el equilibrio de máxima entropía}.
+
+\subsection{Las 4 reglas comparadas}
+
+El script \texttt{entropy\_evolution\_mult\_vs\_addit.py} simula 4 reglas:
+\begin{itemize}
+    \item \textbf{Regla 1:} $\Delta m = 1$ (aditiva, cantidad fija)
+    \item \textbf{Regla 2:} $\Delta m = \varepsilon \cdot (m_i + m_j)/2$ (aditiva, promedio pareja)
+    \item \textbf{Regla 3:} $\Delta m = \varepsilon \cdot M/N$ (aditiva, promedio sistema)
+    \item \textbf{Regla 4:} $\Delta m = \alpha \cdot m_{\text{pagador}}$ (multiplicativa)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../../results/plots/multiplicative_model/entropy_evolution/entropy_evolution_4ExcRules.pdf}
+    \caption{Evolución temporal de la entropía para las 4 reglas de intercambio. 
+    Obsérvese que las reglas 1, 2 y 3 (aditivas) convergen al mismo valor de 
+    entropía máxima, mientras que la regla 4 (multiplicativa) converge a un 
+    valor menor.}
+    \label{fig:entropy_4rules}
+\end{figure}
+
+\textbf{Observaciones clave:}
+\begin{enumerate}
+    \item Las reglas aditivas (1, 2, 3) convergen a la \textbf{misma entropía máxima} 
+    $S_{\text{BG}} = 1 + \ln T$, confirmando la universalidad de Boltzmann-Gibbs
+    
+    \item La regla multiplicativa (4) converge a una entropía \textbf{menor}, 
+    confirmando que no alcanza el estado de máxima entropía
+    
+    \item La velocidad de convergencia es muy diferente: la regla 1 ($\Delta m = 1$) 
+    es $\sim 500\times$ más lenta que las demás
+\end{enumerate}
+
+% =============================================================================
+\section{Discusión: ¿Qué aporta el modelo multiplicativo?}
+% =============================================================================
+
+\subsection{Lo que NO hace: No genera Pareto}
+
+Debemos ser claros: el modelo multiplicativo \textbf{no reproduce la ley de Pareto}. 
+La distribución Gamma tiene cola \textbf{exponencial}:
+\begin{equation}
+    P(m) \sim e^{-m/T} \quad \text{para } m \to \infty
+\end{equation}
+
+mientras que la ley de Pareto es una \textbf{ley de potencias}:
+\begin{equation}
+    P(m) \sim m^{-\nu} \quad \text{para } m \to \infty
+\end{equation}
+
+La cola exponencial decae mucho más rápido que la de potencias. Para obtener 
+verdaderas colas de Pareto, los modelos requieren:
+\begin{itemize}
+    \item \textbf{Propensión de ahorro heterogénea:} Modelo de Chakraborti-Chakrabarti, 
+    donde cada agente tiene un parámetro de ahorro $\lambda_i$ diferente
+    \item \textbf{Crecimiento multiplicativo estocástico:} Procesos tipo Geometric 
+    Brownian Motion con redistribución
+    \item \textbf{Efectos de red:} Conexiones preferenciales entre agentes ricos
+\end{itemize}
+
+\subsection{Lo que SÍ hace: Contribuciones del modelo}
+
+A pesar de no dar Pareto, el modelo multiplicativo es valioso por:
+
+\textbf{1. Demostrar que Boltzmann-Gibbs no es inevitable:}
+
+Los modelos aditivos dan exponencial ``pase lo que pase''. El multiplicativo 
+demuestra que las reglas microscópicas importan: la distribución macroscópica 
+depende de los detalles del proceso de intercambio.
+
+\textbf{2. Introducir una ``clase media'' realista:}
+
+La distribución exponencial tiene su máximo en $m = 0$: predice que el estado 
+más probable es la pobreza total. La distribución Gamma con $\beta > 0$ tiene:
+\begin{itemize}
+    \item $P(0) = 0$: La pobreza extrema es rara
+    \item Máximo en $m = \beta T > 0$: Existe una ``clase media modal''
+    \item Cola exponencial: Los muy ricos siguen siendo raros
+\end{itemize}
+
+Esto es más consistente con datos de ingresos medios en economías desarrolladas.
+
+\textbf{3. Conectar simetrías microscópicas con distribuciones macroscópicas:}
+
+La física estadística nos enseña que las simetrías determinan las propiedades 
+universales. El modelo multiplicativo ilustra cómo:
+\begin{center}
+Simetría de reversión temporal $\to$ Boltzmann-Gibbs \\
+Ruptura de simetría $\to$ Distribución diferente (Gamma)
+\end{center}
+
+\textbf{4. Servir de eslabón pedagógico:}
+
+El modelo multiplicativo es el paso natural entre:
+\begin{itemize}
+    \item Modelos aditivos simples (Informe I) $\to$ exponencial
+    \item Modelos con propensión de ahorro heterogénea $\to$ exponencial + Pareto
+\end{itemize}
+
+\subsection{Comparación con datos empíricos}
+
+Los datos empíricos de distribución de ingresos/riqueza típicamente muestran:
+\begin{itemize}
+    \item \textbf{97-99\% de la población:} Distribución aproximadamente exponencial 
+    o Gamma (ajustada por el modelo multiplicativo)
+    \item \textbf{1-3\% superior (los más ricos):} Cola de Pareto con $\nu \approx 1.5-2$
+\end{itemize}
+
+El modelo multiplicativo captura bien la parte mayoritaria, pero no la cola de 
+los súper-ricos. Como señala Yakovenko, los mecanismos que generan la cola de 
+Pareto son cualitativamente diferentes (inversión en activos, herencias, etc.).
+
+% =============================================================================
+\section{Conclusiones}
+% =============================================================================
+
+\begin{enumerate}
+    \item \textbf{El modelo multiplicativo produce una distribución Gamma}, no 
+    exponencial ni Pareto. La fórmula exacta es $P(m) = c \cdot m^\beta e^{-m/T}$ 
+    con $\beta = -1 - \ln 2/\ln(1-\alpha)$.
+    
+    \item \textbf{La clave física es la ruptura de simetría temporal:} En el modelo 
+    aditivo, el proceso es reversible y esto lleva a Boltzmann-Gibbs. En el 
+    multiplicativo, la cantidad pagada depende de quién paga, rompiendo la simetría.
+    
+    \item \textbf{Existen tres regímenes según $\alpha$:}
+    \begin{itemize}
+        \item Subcrítico ($\alpha < 1/2$): $P(0) = 0$, clase media pronunciada
+        \item Crítico ($\alpha = 1/2$): Exponencial exacta
+        \item Supercrítico ($\alpha > 1/2$): Acumulación en la pobreza
+    \end{itemize}
+    
+    \item \textbf{La entropía del estado estacionario es menor} que la del estado 
+    de máxima entropía, porque la ruptura de simetría restringe los estados 
+    accesibles. Esto se demuestra rigurosamente con la desigualdad de Gibbs.
+    
+    \item \textbf{El modelo NO reproduce Pareto} (cola de potencias), pero es 
+    valioso porque:
+    \begin{itemize}
+        \item Demuestra que la distribución depende de las reglas microscópicas
+        \item Introduce una clase media realista ($P(0) = 0$)
+        \item Conecta simetrías con propiedades universales
+        \item Es el paso pedagógico hacia modelos más complejos
+    \end{itemize}
+    
+    \item \textbf{Para obtener Pareto real} se necesitan mecanismos adicionales: 
+    propensión de ahorro heterogénea, crecimiento multiplicativo estocástico, 
+    o efectos de red.
+\end{enumerate}
+
+% =============================================================================
+\section{Archivos del proyecto}
+% =============================================================================
+
+\textbf{Scripts de simulación:}
+\begin{itemize}
+    \item \texttt{multiplicative\_model.py} - Simulación principal con $\alpha = 1/3$
+    \item \texttt{multiplicative\_model\_comparacion\_alpha.py} - Compara distintos $\alpha$
+    \item \texttt{entropy\_evolution\_mult\_vs\_addit.py} - Compara entropía de las 4 reglas
+\end{itemize}
+
+\textbf{Figuras generadas:}
+\begin{itemize}
+    \item \texttt{multiplicative\_model.pdf} - Distribución con $\alpha = 1/3$
+    \item \texttt{multiplicative\_model\_comparacion\_alpha.pdf} - Efecto de $\alpha$
+    \item \texttt{entropy\_evolution\_4ExcRules.pdf} - Comparación de entropías
+\end{itemize}
+
+\textbf{Referencias:}
+\begin{itemize}
+    \item Drăgulescu, A. \& Yakovenko, V.M. (2000). ``Statistical mechanics of money''. 
+    Eur. Phys. J. B 17, 723-729.
+    \item Yakovenko, V.M. \& Rosser, J.B. (2009). ``Colloquium: Statistical mechanics 
+    of money, wealth, and income''. Rev. Mod. Phys. 81, 1703.
+    \item Ispolatov, S., Krapivsky, P.L. \& Redner, S. (1998). ``Wealth distributions 
+    in asset exchange models''. Eur. Phys. J. B 2, 267.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,310 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+\title{\textbf{Informe Técnico IV: \\ Dinámica Bancaria y Tipos de Interés}}
+\author{TFG Econofísica}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    Los modelos anteriores tratan al banco como un ente pasivo o una restricción global. Este informe introduce un ``Agente Bancario'' activo que interactúa con los agentes económicos mediante el cobro de intereses por préstamos ($r_L$) y el pago de intereses por depósitos ($r_D$). Se estudia la estabilidad del sistema bancario, la evolución de la masa monetaria ($M_1$), y el efecto del spread ($r_L - r_D$) en la distribución de riqueza. Se presenta la analogía del banco como ``agujero negro económico'' que acreta riqueza del sistema, y se discute la Hipótesis de Inestabilidad Financiera de Minsky como marco teórico.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%================================================================================
+\section{Introducción}
+%================================================================================
+
+En los modelos previos (Informes I-III), el sector bancario era implícito o actuaba como una restricción pasiva. Sin embargo, en la economía real, los bancos son \textbf{agentes activos} que:
+\begin{itemize}
+    \item Cobran intereses por préstamos (tasa activa $r_L$).
+    \item Pagan intereses por depósitos (tasa pasiva $r_D$).
+    \item Acumulan capital propio a través del spread $r_L - r_D > 0$.
+    \item Pueden generar inestabilidad sistémica.
+\end{itemize}
+
+Este informe modela explícitamente un agente bancario y estudia la dinámica resultante.
+
+%================================================================================
+\section{Fundamento Teórico}
+%================================================================================
+
+\subsection{Hipótesis de Inestabilidad Financiera de Minsky}
+
+Hyman Minsky (1919-1996) propuso que los sistemas financieros capitalistas son \textbf{inherentemente inestables}. Su argumento central:
+
+\begin{enumerate}
+    \item \textbf{Fase de Estabilidad:} En tiempos de prosperidad, los agentes tienen acceso fácil al crédito y las inversiones son rentables.
+    
+    \item \textbf{Acumulación de Riesgo:} El éxito genera complacencia. Los agentes asumen más deuda, los estándares de préstamo se relajan.
+    
+    \item \textbf{Momento Minsky:} Un shock (subida de tipos, caída de precios) revela que muchos agentes no pueden pagar sus deudas.
+    
+    \item \textbf{Crisis:} Ventas forzadas, contracción del crédito, deflación de activos, recesión.
+\end{enumerate}
+
+En nuestro modelo, esto se refleja en la dinámica acoplada entre la deuda de los agentes y el capital del banco.
+
+\subsection{El Banco como Agujero Negro}
+
+Una analogía física útil es considerar al banco como un \textbf{agujero negro económico}:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Agujero Negro (Física)} & \textbf{Banco (Economía)} \\
+\hline
+Masa $M$ & Capital bancario $E_B$ \\
+Radio de Schwarzschild $r_s$ & Nivel de endeudamiento crítico \\
+Acreción de materia & Acumulación de intereses \\
+Horizonte de sucesos & Punto de no retorno (deuda impagable) \\
+Radiación de Hawking & Gasto/dividendos del banco \\
+Singularidad & Crisis sistémica \\
+\hline
+\end{tabular}
+\caption{Analogía entre agujeros negros y el sector bancario.}
+\end{table}
+
+Sin un mecanismo de ``radiación'' (gasto de los beneficios), el banco absorbe progresivamente toda la riqueza del sistema.
+
+\subsection{Deducción del Flujo de Riqueza hacia el Banco}
+
+Sea $D(t)$ la deuda total del sistema en el instante $t$, y $S(t)$ los ahorros totales (depósitos). El banco cobra una tasa $r_L$ por los préstamos y paga $r_D$ por los depósitos, con $r_L > r_D$ (spread positivo).
+
+\subsubsection{Ecuación diferencial del capital bancario}
+
+El capital del banco $E_B$ evoluciona según:
+\begin{equation}
+    \frac{dE_B}{dt} = r_L \cdot D(t) - r_D \cdot S(t)
+\end{equation}
+
+Reescribiendo:
+\begin{equation}
+    \frac{dE_B}{dt} = (r_L - r_D) \cdot D(t) + r_D \cdot (D(t) - S(t))
+\end{equation}
+
+Si definimos el spread $\sigma = r_L - r_D$ y la posición neta $\Delta = D - S$:
+\begin{equation}
+    \boxed{\frac{dE_B}{dt} = \sigma \cdot D(t) + r_D \cdot \Delta(t)}
+\end{equation}
+
+\subsubsection{Análisis del signo}
+
+\begin{itemize}
+    \item \textbf{Primer término} $\sigma \cdot D$: Siempre positivo si hay deuda ($D > 0$). Es la ganancia por el spread.
+    
+    \item \textbf{Segundo término} $r_D \cdot \Delta$: Depende de si hay más deuda que ahorros.
+    \begin{itemize}
+        \item Si $D > S$ (más deuda que ahorros): positivo, el banco gana más
+        \item Si $D < S$ (más ahorros que deuda): negativo, el banco paga más de lo que cobra
+    \end{itemize}
+\end{itemize}
+
+En un sistema con reserva fraccionaria típico, $D \approx S$ (por la creación de dinero), así que el término dominante es $\sigma \cdot D$, que es \textbf{siempre positivo}.
+
+\subsubsection{Solución y consecuencias}
+
+Si $D$ permanece aproximadamente constante (equilibrio dinámico), el capital bancario crece linealmente:
+\begin{equation}
+    E_B(t) \approx E_B(0) + \sigma \cdot D \cdot t
+\end{equation}
+
+Pero en realidad, $D$ tiende a crecer porque los agentes necesitan endeudarse más para compensar el drenaje. Esto crea una retroalimentación positiva:
+\begin{equation}
+    D \uparrow \quad \Rightarrow \quad E_B \uparrow \quad \Rightarrow \quad \text{liquidez} \downarrow \quad \Rightarrow \quad D \uparrow
+\end{equation}
+
+En el límite, el crecimiento se vuelve exponencial hasta que el sistema colapsa (momento Minsky).
+
+%================================================================================
+\section{Modelo del Agente Bancario}
+%================================================================================
+
+\subsection{Estructura del Modelo}
+
+Definimos:
+\begin{itemize}
+    \item $N$ agentes económicos con riqueza líquida $m_i^{cash}$ y saldo bancario $m_i^{bank}$.
+    \item Un agente bancario $B$ con capital $E_B$ y reservas $R_B$.
+    \item Riqueza total de un agente: $m_i = m_i^{cash} + m_i^{bank}$.
+\end{itemize}
+
+\subsection{Parámetros del Sistema}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Parámetro} & \textbf{Valor} & \textbf{Descripción} \\
+\hline
+$N$ & 1000 & Número de agentes \\
+$m_0$ & 1000 & Dinero inicial por agente \\
+$r_D$ & 0.0001 & Tasa de interés sobre depósitos \\
+$r_L$ & 0.0003 & Tasa de interés sobre préstamos \\
+$f_{int}$ & 100 & Frecuencia de liquidación de intereses \\
+$P_{trans}$ & 0.9 & Probabilidad de transacción comercial \\
+$P_{bank}$ & 0.1 & Probabilidad de interacción con banco \\
+\hline
+\end{tabular}
+\caption{Parámetros del modelo con agente bancario.}
+\end{table}
+
+\subsection{Dinámica del Sistema}
+
+En cada paso temporal:
+
+\subsubsection{1. Liquidación de Intereses (cada $f_{int}$ pasos)}
+\begin{align}
+    \text{Intereses pagados por el banco:} \quad I_{out} &= r_D \sum_{i: m_i^{bank} > 0} m_i^{bank} \\
+    \text{Intereses cobrados por el banco:} \quad I_{in} &= r_L \sum_{i: m_i^{bank} < 0} |m_i^{bank}|
+\end{align}
+\begin{equation}
+    \Delta E_B = I_{in} - I_{out}
+\end{equation}
+
+\subsubsection{2. Transacciones Comerciales}
+Con probabilidad $P_{trans}$, un agente $i$ paga a un agente $j$:
+\begin{itemize}
+    \item Si $i$ tiene efectivo suficiente, paga directamente.
+    \item Si no, retira de su cuenta bancaria o pide un préstamo (hasta un límite de crédito).
+\end{itemize}
+
+\subsubsection{3. Interacción con el Banco}
+Con probabilidad $P_{bank}$:
+\begin{itemize}
+    \item Si $m_i^{cash} > \text{umbral}_{ahorro}$: deposita el exceso.
+    \item Si $m_i^{cash} < \text{umbral}_{necesidad}$: retira o pide prestado.
+\end{itemize}
+
+%================================================================================
+\section{Resultados y Discusión}
+%================================================================================
+
+\subsection{Evolución Macroeconómica}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../../results/plots/bank_agent/ban_agent_simulation.pdf}
+    \caption{\textbf{Izquierda:} Distribución de riqueza neta de los agentes (escala logarítmica). Se observa una distribución aproximadamente de Laplace con colas más pesadas que la exponencial. \textbf{Derecha:} Evolución temporal de la masa monetaria $M_1$ y las reservas bancarias. El banco acumula progresivamente capital mientras la economía real se estanca.}
+    \label{fig:banco}
+\end{figure}
+
+\textbf{Observaciones clave de la Figura \ref{fig:banco}:}
+
+\begin{enumerate}
+    \item \textbf{Distribución de Riqueza:} La escala logarítmica revela una distribución de tipo Laplace (lineal en semi-log), con presencia de agentes con riqueza negativa (deudores).
+    
+    \item \textbf{Efecto Drenaje:} La gráfica de evolución temporal muestra cómo las reservas del banco crecen mientras la masa monetaria circulante ($M_1$) tiende a estabilizarse o decrecer.
+    
+    \item \textbf{Acreción de Capital:} El banco actúa como un ``sumidero'' que extrae sistemáticamente riqueza de la economía real.
+\end{enumerate}
+
+\subsection{El Mecanismo de Drenaje}
+
+El spread $r_L - r_D > 0$ crea un flujo neto de riqueza hacia el banco:
+
+\begin{equation}
+    \frac{dE_B}{dt} = (r_L - r_D) \cdot D_{total} + r_D \cdot D_{total} - r_D \cdot S_{total}
+\end{equation}
+
+donde $D_{total}$ es la deuda total y $S_{total}$ son los ahorros totales.
+
+Si el banco no gasta sus beneficios (no hay ``Radiación de Hawking''):
+\begin{itemize}
+    \item El capital bancario crece exponencialmente.
+    \item La liquidez de los agentes disminuye.
+    \item Más agentes se ven forzados a endeudarse para mantener su consumo.
+    \item Esto genera más intereses, acelerando el proceso (retroalimentación positiva).
+\end{itemize}
+
+\subsection{El Horizonte de Sucesos Económico}
+
+Definimos el ``horizonte de sucesos'' como el punto donde los intereses de la deuda de un agente superan su capacidad de generación de ingresos:
+
+\begin{equation}
+    r_L \cdot |m_i^{bank}| > \langle \Delta m_i \rangle_{transacciones}
+\end{equation}
+
+Una vez cruzado este umbral, la deuda del agente crece inexorablemente, análogo a la caída inevitable hacia la singularidad de un agujero negro.
+
+\subsection{Estabilización: La ``Radiación de Hawking'' Económica}
+
+Para evitar el colapso, el sistema requiere mecanismos de reinyección de liquidez:
+
+\begin{enumerate}
+    \item \textbf{Gasto bancario:} Salarios, dividendos, costes operativos.
+    \item \textbf{Política monetaria:} Inyección de liquidez por el banco central.
+    \item \textbf{Política fiscal:} Impuestos sobre beneficios bancarios redistribuidos.
+    \item \textbf{Quiebras:} Condonación de deudas impagables (destrucción de pares materia-antimateria).
+\end{enumerate}
+
+Estos mecanismos son análogos a la Radiación de Hawking que permite a los agujeros negros perder masa lentamente.
+
+%================================================================================
+\section{Implicaciones para la Estabilidad Financiera}
+%================================================================================
+
+\subsection{Conexión con la Crisis de 2008}
+
+El modelo captura elementos esenciales de la crisis financiera:
+\begin{itemize}
+    \item \textbf{Fase de Expansión:} Crédito fácil $\to$ Acumulación de deuda $\to$ Crecimiento del sector financiero.
+    \item \textbf{Momento Minsky:} Muchos agentes cruzan el ``horizonte de sucesos''.
+    \item \textbf{Crisis:} Impagos masivos, colapso del crédito.
+\end{itemize}
+
+\subsection{Papel de los Tipos de Interés}
+
+El spread $r_L - r_D$ determina la velocidad de acreción:
+\begin{itemize}
+    \item Spread alto $\to$ Drenaje rápido $\to$ Crisis más temprana.
+    \item Spread bajo $\to$ Sistema más estable pero bancos menos rentables.
+\end{itemize}
+
+Los bancos centrales, al fijar el tipo de referencia, influyen indirectamente en esta dinámica.
+
+%================================================================================
+\section{Conclusiones}
+%================================================================================
+
+\begin{enumerate}
+    \item La introducción de un agente bancario activo con spread positivo crea un flujo sistemático de riqueza desde la economía real hacia el sector financiero.
+    
+    \item El banco actúa como un ``agujero negro económico'' que acreta riqueza del sistema circundante.
+    
+    \item Sin mecanismos de reinyección de liquidez (``Radiación de Hawking''), el sistema tiende inevitablemente a una crisis de deflación de deuda.
+    
+    \item El modelo reproduce cualitativamente la dinámica descrita por la Hipótesis de Inestabilidad Financiera de Minsky.
+    
+    \item La distribución de riqueza resultante es de tipo Laplace, con una fracción significativa de agentes en situación de deuda.
+    
+    \item La estabilidad del sistema requiere un equilibrio delicado entre los beneficios bancarios y su gasto/redistribución.
+\end{enumerate}
+
+\subsection{Extensiones Futuras}
+
+\begin{itemize}
+    \item Introducir múltiples bancos en competencia.
+    \item Modelar el banco central como regulador de la oferta monetaria.
+    \item Estudiar la propagación de crisis (contagio entre agentes).
+    \item Incorporar ciclos económicos exógenos.
+\end{itemize}
+
+\end{document}

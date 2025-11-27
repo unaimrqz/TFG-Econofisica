@@ -1,0 +1,138 @@
+\section{Teoría de la Probabilidad y Fundamentos}
+
+\subsection{Introducción}
+La Física Estadística (o Mecánica Estadística) es la rama de la física que deduce las propiedades macroscópicas de un sistema a partir de las leyes microscópicas que rigen a sus constituyentes. Su éxito radica en reconocer que, para sistemas con un número de Avogadro de partículas ($N \sim 10^{23}$), el seguimiento determinista de cada trayectoria es imposible e irrelevante. En su lugar, se adopta una descripción probabilística.
+
+La Econofísica aplica este mismo paradigma a los sistemas económicos. Una economía está compuesta por un gran número de agentes ($N \sim 10^6 - 10^9$) que interactúan intercambiando dinero y bienes. Aunque las motivaciones psicológicas de un individuo sean complejas, el comportamiento colectivo del sistema obedece a leyes estadísticas robustas.
+
+En este capítulo, estableceremos el marco matemático riguroso necesario para esta descripción, definiendo primero los objetos económicos fundamentales y luego construyendo sobre ellos la teoría de la probabilidad, siguiendo la axiomática de Kolmogorov.
+
+\subsection{Definiciones Fundamentales de Economía}
+Antes de hablar de probabilidad, debemos definir con precisión qué es lo que estamos midiendo. En la literatura económica estándar, estos términos a menudo se dan por sentados, pero en una formalización física requerimos definiciones operativas claras.
+
+\subsubsection{El Agente Económico}
+Un \textbf{agente} es la unidad elemental e indivisible del sistema. Puede representar a una persona física, una familia, una empresa o incluso un país, dependiendo de la escala de la descripción.
+\begin{itemize}
+    \item \textbf{Notación:} Consideraremos un sistema cerrado de $N$ agentes, etiquetados por un índice $i = 1, 2, \dots, N$.
+    \item \textbf{Propiedades:} Cada agente $i$ está caracterizado por un estado interno. En los modelos más simples de distribución de riqueza, este estado se reduce a una única variable escalar: su cantidad de dinero $m_i(t)$ en el instante $t$.
+\end{itemize}
+
+\subsubsection{Dinero, Riqueza y Deuda}
+Es crucial distinguir entre diferentes formas de capital.
+\begin{enumerate}
+    \item \textbf{Dinero Fiduciario (Fiat Money):} Es un medio de intercambio sin valor intrínseco, respaldado por la confianza en la entidad emisora (Banco Central). Es perfectamente líquido y fungible. En nuestros modelos, $m_i$ representará generalmente dinero líquido.
+    \item \textbf{Riqueza (Wealth):} Es la suma de todos los activos (dinero, propiedades, acciones) menos los pasivos (deudas).
+    \[ W_i = m_i + \text{Activos No Líquidos} - \text{Deuda} \]
+    \item \textbf{Restricción de Liquidez:} En muchos modelos físicos, se impone que el dinero no puede ser negativo ($m_i \ge 0$). Esto equivale a un sistema sin crédito.
+    \item \textbf{Crédito y Deuda:} En sistemas más realistas (Reserva Fraccionaria), un agente puede tener dinero negativo ($m_i < 0$) hasta un cierto límite de crédito. Esto es fundamental para entender la creación de dinero bancario.
+\end{enumerate}
+
+\subsubsection{La Transacción Económica}
+Una transacción es un proceso de interacción entre dos o más agentes que modifica sus estados internos ($m_i$).
+\begin{itemize}
+    \item \textbf{Intercambio Conservativo:} Dos agentes $i$ y $j$ intercambian una cantidad $\Delta m$.
+    \[ m_i' = m_i - \Delta m, \quad m_j' = m_j + \Delta m \]
+    Aquí se conserva el dinero total: $m_i' + m_j' = m_i + m_j$. Esto es análogo a una colisión elástica en un gas ideal.
+    \item \textbf{Intercambio No Conservativo:} Si hay pago de intereses, impuestos o creación de crédito, la suma total puede variar local o globalmente.
+\end{itemize}
+
+\subsection{Fenómenos Aleatorios y Espacio de Probabilidad}
+Una vez definidos los constituyentes, pasamos a su descripción estadística. Un fenómeno aleatorio es aquel cuyo resultado no es predecible con certeza a priori.
+
+\subsubsection{El Espacio de Probabilidad (Axiomática de Kolmogorov)}
+Formalmente, un experimento aleatorio se describe mediante la terna $\{E, \mathcal{S}, \text{Pr}\}$:
+
+\begin{enumerate}
+    \item \textbf{Espacio Muestral ($E$ o $\Omega$):} Conjunto de todos los posibles resultados elementales $\sigma$ del experimento.
+    \begin{itemize}
+        \item \textit{Física (Gas Ideal):} El espacio de fases $\Gamma = \{ (\vec{q}, \vec{p}) \in \mathbb{R}^{6N} \}$. Un punto $\sigma$ determina la posición y momento de todas las partículas.
+        \item \textit{Economía (Espacio de Fases Financiero):} El conjunto de todas las posibles distribuciones de dinero.
+        \[ \Gamma = \{ \vec{m} = (m_1, \dots, m_N) \in \mathbb{R}^N \mid m_i \ge m_{min} \} \]
+        Cada punto $\vec{m}$ es un \textbf{microestado} del sistema económico.
+    \end{itemize}
+
+    \item \textbf{Espacio de Sucesos ($\mathcal{S}$):} Una $\sigma$-álgebra de subconjuntos de $E$. Un suceso $A \in \mathcal{S}$ es una pregunta que podemos hacer sobre el sistema.
+    \begin{itemize}
+        \item \textit{Ejemplo:} $A = \{ \vec{m} \in \Gamma \mid m_1 > 10^6 \}$. El suceso "el agente 1 es millonario".
+    \end{itemize}
+
+    \item \textbf{Medida de Probabilidad ($\text{Pr}$):} Función $\text{Pr}: \mathcal{S} \to [0,1]$ que satisface:
+    \begin{itemize}
+        \item $\text{Pr}(A) \ge 0$.
+        \item $\text{Pr}(E) = 1$ (Normalización).
+        \item $\sigma$-aditividad: $\text{Pr}(\bigcup_i A_i) = \sum_i \text{Pr}(A_i)$ para sucesos disjuntos.
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{Probabilidad Condicionada e Independencia}
+Dados dos sucesos $A, B \in \mathcal{S}$, la probabilidad condicionada de $A$ dado $B$ es:
+\[ \text{Pr}(A|B) = \frac{\text{Pr}(A \cap B)}{\text{Pr}(B)} \]
+Dos sucesos son \textbf{independientes} si $\text{Pr}(A \cap B) = \text{Pr}(A)\text{Pr}(B)$.
+
+\textbf{Importancia en Economía:} En un sistema con dinero total fijo $M = \sum m_i$, los estados de los agentes \textbf{no} son independientes. Si el agente 1 tiene todo el dinero ($m_1 = M$), entonces necesariamente $m_2 = 0$. Esta correlación inducida por la conservación es clave y distingue a la economía de sistemas de variables i.i.d. simples.
+
+\subsection{Variables Aleatorias Reales}
+Una variable aleatoria real (v.a.r.) es una función $X: E \to \mathbb{R}$ que asigna un número real a cada microestado.
+
+\subsubsection{Definición y Caracterización}
+\begin{itemize}
+    \item \textbf{Variable Dinero ($M_i$):} La función proyección $M_i(\vec{m}) = m_i$ es una v.a.r. que nos dice cuánto dinero tiene el agente $i$ en el microestado $\vec{m}$.
+    \item \textbf{Función de Distribución Acumulada (CDF):} $F_X(x) = \text{Pr}(X \le x)$.
+    \item \textbf{Función de Densidad de Probabilidad (PDF):} $\rho_X(x) = \frac{dF_X(x)}{dx}$. En economía, $P(m)$ es la densidad de probabilidad de encontrar a un agente con dinero $m$.
+\end{itemize}
+
+\subsubsection{Momentos y Función Característica}
+Los momentos caracterizan la forma de la distribución:
+\begin{enumerate}
+    \item \textbf{Media ($\mu$):} $\langle m \rangle = \int m P(m) dm$. Representa la riqueza per cápita o "Temperatura Económica".
+    \item \textbf{Varianza ($\sigma^2$):} $\langle (m - \mu)^2 \rangle$. Medida de la desigualdad absoluta.
+\end{enumerate}
+
+La \textbf{Función Característica} es la transformada de Fourier de la PDF:
+\[ \Gamma_X(k) = \langle e^{ikX} \rangle = \int_{-\infty}^{\infty} e^{ikx} \rho_X(x) dx \]
+Es fundamental porque la función característica de una suma de variables independientes es el producto de sus funciones características, propiedad que usaremos para derivar distribuciones de riqueza agregada.
+
+\subsection{Distribuciones de Probabilidad Típicas en Econofísica}
+Analizaremos las distribuciones más relevantes y su interpretación física vs. económica.
+
+\subsubsection{Distribución Uniforme}
+\[ \rho(x) = \frac{1}{b-a} \quad \text{para } x \in [a,b] \]
+\begin{itemize}
+    \item \textbf{Física:} Hipótesis de equiprobabilidad a priori en el espacio de fases (Colectividad Microcanónica).
+    \item \textbf{Economía:} Estado de máxima ignorancia sobre el dinero de un agente si solo conocemos cotas.
+\end{itemize}
+
+\subsubsection{Distribución Gaussiana (Normal)}
+\[ \rho(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}} \]
+\begin{itemize}
+    \item \textbf{Física:} Velocidades de partículas (Maxwell-Boltzmann 1D). Errores experimentales.
+    \item \textbf{Economía:} \textbf{NO} describe la riqueza directa (que tiene límite inferior en 0 o $-D$). Describe bien los \textit{retornos} (logaritmos de precios) en modelos simples tipo Black-Scholes.
+\end{itemize}
+
+\subsubsection{Distribución Exponencial (Boltzmann-Gibbs)}
+\[ P(m) = \frac{1}{T} e^{-m/T}, \quad m \ge 0 \]
+\begin{itemize}
+    \item \textbf{Física:} Energía de una partícula en contacto con un baño térmico.
+    \item \textbf{Economía:} Distribución de dinero en modelos conservativos con intercambio aleatorio. El 90-95\% de la población en economías occidentales sigue esta distribución (Clase baja y media). Surge de maximizar la entropía dada una media fija.
+\end{itemize}
+
+\subsubsection{Distribución de Ley de Potencia (Pareto)}
+\[ P(m) \sim m^{-(1+\alpha)} \]
+\begin{itemize}
+    \item \textbf{Física:} Fenómenos críticos, transiciones de fase, avalanchas.
+    \item \textbf{Economía:} Describe la cola de la riqueza (el 1-5\% más rico). Surge de procesos multiplicativos con barreras de reflexión o mecanismos de "rich-get-richer".
+\end{itemize}
+
+\subsection{Conjuntos de Variables y Teoremas Límite}
+\subsubsection{Teorema Central del Límite (TCL)}
+La suma de $N$ variables aleatorias independientes e idénticamente distribuidas con varianza finita converge a una Gaussiana.
+\[ Y_N = \sum X_i \xrightarrow{d} \mathcal{N} \]
+Este teorema explica la ubicuidad de la normal en la naturaleza, pero su fallo en economía es instructivo.
+
+\subsubsection{Procesos Multiplicativos y Ley de Gibrat}
+La riqueza no evoluciona sumando cantidades aleatorias ($m_{t+1} = m_t + \xi$), sino multiplicándolas ($m_{t+1} = m_t (1 + \xi)$).
+Tomando logaritmos:
+\[ \ln m_{t+1} = \ln m_t + \ln(1+\xi) \]
+La variable $\ln m$ sigue un camino aleatorio aditivo. Por el TCL, $\ln m$ tiende a una Gaussiana. Por tanto, $m$ tiende a una \textbf{Log-Normal}.
+\[ P(m) = \frac{1}{m\sigma\sqrt{2\pi}} e^{-\frac{(\ln m - \mu)^2}{2\sigma^2}} \]
+Esta distribución tiene cola pesada y se ajusta mejor a los datos reales que la normal, sirviendo de puente entre la exponencial y la de Pareto.

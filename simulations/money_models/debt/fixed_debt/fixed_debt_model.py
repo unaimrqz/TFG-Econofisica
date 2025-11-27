@@ -1,3 +1,6 @@
+# Fixed Debt Model con Regla 3 de intercambio de dinero, OJO! porque si se aplica la Regla 2 tal cual, un agente puede endeudarse infinitamente
+# Basado en el código de Rule3_simple_model.py pero incorporando deuda fija (dinero negativo permitido hasta un límite)
+
 import numpy as np
 import matplotlib.pyplot as plt
 from numba import njit
@@ -8,34 +11,37 @@ import os # para trabajar con el sistema y preparar imagenes temporales
 
 
 # --- PARÁMETROS DE LA SIMULACIÓN ---
-numero_agentes = 5000
-dinero_total = 5e5 
-delta_m = 1  #Rule1 usa delta fijo de 1
+numero_agentes = 500
+dinero_total = 5e5
+tiempo_equilibrio = 4e5
+deuda_maxima = 500  # Límite de deuda fija permitida por agente
+# Dejaremos la Regla 3: Ahora el dinero intercambiado es una fracción aleatoria del dinero promedio entre los dos agentes
 
 # --- PARÁMETROS DE MUESTREO ---
-transacciones_equilibrio = 200_000_000 
-n_muestras = 10000
+#transacciones_equilibrio = tiempo_equilibrio*numero_agentes # Supongo que en una unidad de tiempo cada agente realiza una transacción
+transacciones_equilibrio=tiempo_equilibrio # EN EL PAPER USABAN ESTE VALOR DIRECTO, LA CLAVE DE LA CONVERGENCIA ERA LA REGLA DE INTERCAMBIO
+n_muestras = 1000
 pasos_entre_muestras = 1000
 transacciones_totales = transacciones_equilibrio + (n_muestras * pasos_entre_muestras)
 
 # --- MODELO TEÓRICO ---
-def funcion_boltzmann(m, temperatura_monetaria):
-    """Función exponencial de Boltzmann-Gibbs (P(m) = (1/T) * exp(-m/T))."""
-    return (1 / temperatura_monetaria) * np.exp(-m / temperatura_monetaria)
+def funcion_boltzmann__deuda(m, temperatura_monetaria, deuda_maxima):
+    """Función exponencial de Boltzmann-Gibbs (P(m) = (1/T) * exp(-(m+deuda_maxima)/T))."""  # No olvidar que es una densidad de probabilidad 
+    return (1 / temperatura_monetaria) * np.exp(-(m + deuda_maxima) / temperatura_monetaria)
 
 # --- SIMULACIÓN CON PROMEDIADO DESDE EQUILIBRIO ---
 @njit
 def ejecutar_simulacion_con_promedio(
-    numero_agentes, dinero_total, delta_dinero,
-    transacciones_totales, transacciones_equilibrio, pasos_entre_muestras, n_muestras
+    numero_agentes, dinero_total,transacciones_totales, 
+    transacciones_equilibrio, pasos_entre_muestras, n_muestras, deuda_maxima
 ):
     # --- Inicialización del sistema ---
     dinero = np.full(numero_agentes, dinero_total / numero_agentes, dtype=np.float64) #Según ví, definirla double es optimo para numba
     
     # --- Preparación para el promediado ---
     dinero_maximo_esperado = (dinero_total / numero_agentes) * 6 
-    numero_de_bins = 200
-    bordes_bins = np.linspace(0, dinero_maximo_esperado, numero_de_bins + 1)
+    numero_de_bins = 100
+    bordes_bins = np.linspace(-deuda_maxima, dinero_maximo_esperado, numero_de_bins + 1)
     
     almacen_de_histogramas = np.zeros((n_muestras, numero_de_bins), dtype=np.float64) #matriz 2d: n_muestras x numero_de_bins
     muestras_guardadas = 0 #para ir indexando cada histograma en las filas de almacen_de_histogramas
@@ -43,13 +49,18 @@ def ejecutar_simulacion_con_promedio(
     # --- Bucle principal de la simulación ---
     for i in range(transacciones_totales):
         # Lógica de la transacción
-        idx1, idx2 = np.random.randint(0, numero_agentes), np.random.randint(0, numero_agentes)
+        idx1, idx2 = np.random.randint(0, numero_agentes), np.random.randint(0, numero_agentes) 
         while idx1 == idx2:
             idx2 = np.random.randint(0, numero_agentes)
 
         pagador, receptor = idx1, idx2
 
-        if dinero[pagador] >= delta_dinero:
+        #Aplicamos la Regla 3, EPJB (2000) pag 724
+        v= np.random.rand() # número aleatorio entre 0 y 1
+        delta_dinero = v * dinero_total / numero_agentes
+
+
+        if (dinero[pagador] - delta_dinero)>= -deuda_maxima:
             dinero[pagador] -= delta_dinero
             dinero[receptor] += delta_dinero
 
@@ -58,21 +69,24 @@ def ejecutar_simulacion_con_promedio(
             alturas_actuales, _ = np.histogram(dinero, bins=bordes_bins)
             if muestras_guardadas < n_muestras:
                 almacen_de_histogramas[muestras_guardadas] = alturas_actuales 
+
+
                 muestras_guardadas += 1
-            
+
     return almacen_de_histogramas, bordes_bins
 
 # --- EJECUCIÓN ---
-print("--- Simulación con Promedio Temporal ---")
-print(f"Agentes: {numero_agentes}, Dinero Total: {dinero_total:,}, Δm: {delta_m}")
+print("--- Simulación con Deuda Fija ---")
+print(f"Agentes: {numero_agentes}, Dinero Total: {dinero_total:,}, Δm: {'Cantidad variable aleatoria (Regla 3)'}")
+print(f"Deuda Máxima por Agente: {deuda_maxima:,}")
 print(f"Transacciones equilibrio: {transacciones_equilibrio:,}")
-print(f"Muestras: {n_muestras:,} cada {pasos_entre_muestras:,} pasos")
+print(f"Muestras promediadas: {n_muestras:,} cada {pasos_entre_muestras:,} pasos")
 
 start_time = time.time() # Tomamos el tiempo inicial
 
 todos_los_histogramas, bordes_barras = ejecutar_simulacion_con_promedio(
-    numero_agentes, dinero_total, delta_m,
-    transacciones_totales, transacciones_equilibrio, pasos_entre_muestras, n_muestras
+    numero_agentes, dinero_total, transacciones_totales, 
+    transacciones_equilibrio, pasos_entre_muestras, n_muestras, deuda_maxima
 )
 
 end_time = time.time() # Tomamos el tiempo final
@@ -84,7 +98,7 @@ ancho_barra = bordes_barras[1] - bordes_barras[0]
 densidad_probabilidad = conteos_promediados / (numero_agentes* ancho_barra) # Ojo, no olvidar el ancho de barra para que sea densidad
 
 # --- GRÁFICOS ---
-temperatura_teorica = dinero_total / numero_agentes
+temperatura_teorica = dinero_total / numero_agentes + deuda_maxima
 centros_barras = (bordes_barras[:-1] + bordes_barras[1:]) / 2
 
 
@@ -93,17 +107,19 @@ centros_barras = (bordes_barras[:-1] + bordes_barras[1:]) / 2
 texto_simulacion = ( 
     f"Parámetros de Simulación\n" 
     f"Nºagentes: {numero_agentes:,}\n" 
-    f"Dinero Total: {dinero_total:,}\n" 
-    f"Δm: {delta_m:,}\n" 
+    f"Dinero Total: {dinero_total:,}\n"
+    f"Deuda Máxima por Agente: {deuda_maxima:,}\n" 
+    f"Δm: Cantidad variable aleatoria (Regla 3)\n"
+    f"Tiempo equilibrio: {tiempo_equilibrio:,}\n" 
     f"Transacciones equilibrio: {transacciones_equilibrio:,}\n" 
-    f"Muestras: {n_muestras:,} cada {pasos_entre_muestras:,} pasos\n")
+    f"Muestras promediadas: {n_muestras:,} cada {pasos_entre_muestras:,} pasos\n")
 
 # --- GRÁFICO 1: Histograma Lineal ---
 plt.figure(1, figsize=(12, 7))
 plt.bar(centros_barras, densidad_probabilidad, width=ancho_barra, edgecolor='blue', facecolor='royalblue', alpha=0.8, label='Simulación Promediada')
-valores_m_para_grafico = np.linspace(0, np.max(bordes_barras), 1000)
-plt.plot(valores_m_para_grafico, funcion_boltzmann(valores_m_para_grafico, temperatura_teorica), 'r-', linewidth=2.5, label=f'Modelo Teórico (T={temperatura_teorica:.2f})')
-plt.title('Distribución Promediada (Escala Lineal)')
+valores_m_para_grafico = np.linspace(-deuda_maxima, np.max(bordes_barras), 1000)
+plt.plot(valores_m_para_grafico, funcion_boltzmann__deuda(valores_m_para_grafico, temperatura_teorica, deuda_maxima), 'r-', linewidth=2.5, label=f'Modelo Teórico (T={temperatura_teorica:.2f})')
+plt.title('Distribución Promediada (Escala Lineal) - Regla 3 de intercambio de Dinero')
 plt.legend()
 plt.grid(True, alpha=0.3)
 plt.xlabel('Dinero (m)')
@@ -130,7 +146,7 @@ plt.show()
 plt.figure(2, figsize=(12, 7))
 indices_validos = densidad_probabilidad > 0
 plt.plot(centros_barras[indices_validos], densidad_probabilidad[indices_validos], 'bo', label='Datos Simulados (Promediados)')
-plt.plot(valores_m_para_grafico, funcion_boltzmann(valores_m_para_grafico, temperatura_teorica), 'r-', linewidth=2.5, label=f'Ajuste Lineal Teórico')
+plt.plot(valores_m_para_grafico, funcion_boltzmann__deuda(valores_m_para_grafico, temperatura_teorica, deuda_maxima), 'r-', linewidth=2.5, label=f'Ajuste Lineal Teórico')
 plt.yscale('log')
 plt.title('Comprobación Semi-Log de la Distribución Promediada')
 plt.legend()
@@ -153,6 +169,7 @@ plt.show()
 
 #######################################################################################
 
+
 # GENERACIÓN DE LA ANIMACIÓN GIF 
 print("\n--- Generando Animación de Variabilidad (Límite de Frames) ---")
 
@@ -166,7 +183,7 @@ print(f"Generando {frames} frames para la animación...")
 
 #Cálculo de las densidades de probabilidad para cada frame
 todas_las_densidades = todos_los_histogramas / (numero_agentes * ancho_barra)
-max_y=np.max(funcion_boltzmann(valores_m_para_grafico, temperatura_teorica))*1.1
+max_y=np.max(funcion_boltzmann__deuda(valores_m_para_grafico, temperatura_teorica, deuda_maxima))*1.1
 
 # Crear carpeta temporal para guardar las imágenes
 temp_dir = "temp_gif_frames"
@@ -179,12 +196,12 @@ for idx, frame in enumerate(indices_frames): #da el índice y el elemento
     
     #Dibujo de la actual y el promedio
     plt.bar(centros_barras, densidad_probabilidad, width=ancho_barra, color='gray', alpha=0.3, label='Promedio Temporal')
-    plt.bar(centros_barras, todas_las_densidades[frame], width=ancho_barra, color='royalblue', alpha=0.7, label=f'Muestra {(frame+1+transacciones_equilibrio):,}')
+    plt.bar(centros_barras, todas_las_densidades[frame], width=ancho_barra, color='royalblue', alpha=0.7, label=f'Transacción {(frame+1+transacciones_equilibrio):,}')
 
-    plt.plot(valores_m_para_grafico, funcion_boltzmann(valores_m_para_grafico, temperatura_teorica), 'r-', linewidth=2.5, label='Modelo Teórico')
+    plt.plot(valores_m_para_grafico, funcion_boltzmann__deuda(valores_m_para_grafico, temperatura_teorica, deuda_maxima), 'r-', linewidth=2.5, label='Modelo Teórico')
 
     #Configuración del gráfico
-    plt.title(f'Distribución de Dinero - Muestra {(frame+1+transacciones_equilibrio):,}')
+    plt.title(f'Distribución de Dinero - Transacción: {(frame+1+transacciones_equilibrio):,}')
     plt.xlabel('Dinero (m)')
     plt.ylabel('Densidad de Probabilidad (P(m))')
     plt.ylim(0, max_y)
@@ -197,7 +214,7 @@ for idx, frame in enumerate(indices_frames): #da el índice y el elemento
     plt.close() # Cerrar la figura para liberar memoria
 
 # Crear el GIF usando imageio
-gif_filename = "GIF_equilibrio.gif"
+gif_filename = "GIF_Eq_Fixed_Debt.gif"
 print(f"Creando GIF: {gif_filename} ...")
 images=[iio.imread(filename) for filename in filenames]
 iio.imwrite(gif_filename, images, duration=100, loop=0) #loop=0 para loop infinito
@@ -208,3 +225,4 @@ for filename in filenames:
 os.rmdir(temp_dir) # Eliminar la carpeta temporal
 
 print("GIF creado exitosamente.")
+

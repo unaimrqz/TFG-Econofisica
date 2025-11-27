@@ -1,0 +1,72 @@
+\section{Análisis de Mecánica Estadística}
+\label{sec:analisis_estadistico}
+
+El comportamiento macroscópico del sistema emerge de las interacciones microscópicas descritas anteriormente. Para derivar analíticamente la distribución estacionaria del dinero, recurrimos al formalismo de la mecánica estadística, específicamente al principio de maximización de la entropía de Boltzmann-Gibbs.
+
+\subsection{Leyes de Conservación y Espacio de Fases}
+En los modelos tradicionales de gas ideal (dinero conservativo), la energía total (dinero total) es una constante del movimiento. Esto restringe el sistema a una hipersuperficie de energía constante en el espacio de fases.
+
+En el modelo de reserva fraccionaria, la situación es más sutil:
+\begin{itemize}
+    \item \textbf{Base Monetaria ($M_0$):} Es estrictamente constante. Sin embargo, $M_0$ no es la suma de las variables de estado $|m_i|$, sino el límite inferior de las reservas.
+    \item \textbf{Masa Monetaria ($M$):} No se conserva. Fluctúa estocásticamente debido a la creación y destrucción de crédito.
+\end{itemize}
+
+El espacio de fases para el dinero de un agente individual se expande de un dominio semi-infinito $[0, \infty)$ (modelos sin deuda) a todo el eje real $(-\infty, \infty)$. La restricción global de reserva fraccionaria $L \le D_{max}$ actúa como una ``pared blanda'' que limita la excursión del sistema en la región de coordenadas negativas.
+
+\subsection{Maximización de la Entropía}
+Buscamos la distribución de probabilidad $P(m)$ que maximice la entropía de Shannon-Gibbs:
+\begin{equation}
+    S = - \int_{-\infty}^{\infty} P(m) \ln P(m) \, dm
+\end{equation}
+sujeta a las restricciones macroscópicas que el sistema impone en el equilibrio.
+
+Las simulaciones numéricas y la intuición económica sugieren que el comportamiento de los agentes con superávit (acreedores) y los agentes con déficit (deudores) es asimétrico. Por tanto, imponemos restricciones separadas para los valores medios del dinero positivo y la deuda:
+
+1. \textbf{Normalización:}
+\begin{equation}
+    \int_{-\infty}^{\infty} P(m) \, dm = 1
+\end{equation}
+
+2. \textbf{Dinero Positivo Medio (Temperatura de los Ricos):}
+\begin{equation}
+    \int_{0}^{\infty} m P(m) \, dm = k_+ T_+
+\end{equation}
+donde $k_+ = \int_0^\infty P(m) dm$ es la fracción de agentes con dinero positivo.
+
+3. \textbf{Deuda Media (Temperatura de los Deudores):}
+\begin{equation}
+    \int_{-\infty}^{0} |m| P(m) \, dm = k_- T_-
+\end{equation}
+donde $k_- = \int_{-\infty}^0 P(m) dm$ es la fracción de agentes endeudados.
+
+\subsection{Derivación de la Distribución de Laplace Asimétrica}
+Aplicando el método de los multiplicadores de Lagrange, construimos el funcional:
+\begin{equation}
+    \mathcal{L} = S - \lambda_0 \left( \int P dm - 1 \right) - \beta_+ \left( \int_0^\infty m P dm - \dots \right) - \beta_- \left( \int_{-\infty}^0 |m| P dm - \dots \right)
+\end{equation}
+
+Maximizando $\delta \mathcal{L} = 0$, obtenemos dos soluciones exponenciales distintas para cada región, que deben empalmarse en $m=0$:
+
+\begin{equation}
+    P(m) = 
+    \begin{cases} 
+      C \exp\left(-\frac{m}{T_+}\right) & \text{si } m \ge 0 \\
+      C \exp\left(\frac{m}{T_-}\right) & \text{si } m < 0 
+   \end{cases}
+\end{equation}
+
+Por continuidad en $m=0$, la constante de normalización $C$ debe ser la misma. Integrando sobre todo el dominio para hallar $C$:
+\begin{equation}
+    \int_{-\infty}^0 C e^{m/T_-} dm + \int_{0}^{\infty} C e^{-m/T_+} dm = 1 \implies C(T_- + T_+) = 1
+\end{equation}
+Por tanto, $C = \frac{1}{T_+ + T_-}$.
+
+La distribución resultante es la \textbf{Distribución de Laplace Asimétrica}:
+\begin{equation}
+    P(m) = \frac{1}{T_+ + T_-} \exp\left( -\frac{|m|}{T_{eff}(m)} \right)
+    \label{eq:laplace}
+\end{equation}
+donde $T_{eff}(m) = T_+$ para $m \ge 0$ y $T_{eff}(m) = T_-$ para $m < 0$.
+
+Esta función describe una ``tienda de campaña'' asimétrica en escala logarítmica, con dos pendientes características: $1/T_+$ (que gobierna la riqueza de los ricos) y $1/T_-$ (que gobierna la profundidad de las deudas). El modelo predice que estas dos temperaturas no son iguales, reflejando la asimetría fundamental inducida por la reserva fraccionaria.

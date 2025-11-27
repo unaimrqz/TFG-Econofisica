@@ -1,0 +1,40 @@
+\documentclass[12pt, a4paper]{article}
+
+% Importar configuración
+\input{settings/packages}
+
+\title{\textbf{Fundamentos de Mecánica Estadística en Econofísica: \\ Una Aproximación Axiomática}}
+\author{Unai Márquez Sánchez}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% Introducción General
+\section*{Introducción}
+Este documento tiene como objetivo establecer un puente formal y riguroso entre la Mecánica Estadística y la Economía. Siguiendo la estructura axiomática de la Física Estadística, desarrollaremos los conceptos fundamentales de probabilidad, colectividades y entropía, aplicándolos paralelamente a sistemas económicos de agentes interactuantes.
+\addcontentsline{toc}{section}{Introducción}
+\newpage
+
+% Capítulos
+\input{sections/1_1_fundamentos_probabilidad} \newpage
+\input{sections/1_2_variables_aleatorias} \newpage
+\input{sections/1_3_teoremas_limite} \newpage
+
+% Capítulo 2
+\input{sections/2_1_espacio_fases_liouville} \newpage
+\input{sections/2_2_entropia_informacion} \newpage
+\input{sections/2_3_maximizacion_entropia} \newpage
+
+% Capítulo 3
+\input{sections/3_colectividad_microcanonica} \newpage
+
+% Bibliografía
+\nocite{*}
+\bibliographystyle{unsrt}
+\bibliography{../Reserva_Fraccionaria/references} % Reutilizamos la biblio existente por ahora
+
+\end{document}

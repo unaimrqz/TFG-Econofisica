@@ -1,3 +1,7 @@
+# Rule2_simple_model.py
+# Simulación del modelo simple de distribución de dinero con Regla 2 y promediado temporal desde el equilibrio
+
+
 import numpy as np
 import matplotlib.pyplot as plt
 from numba import njit
@@ -11,7 +15,7 @@ import os # para trabajar con el sistema y preparar imagenes temporales
 numero_agentes = 500
 dinero_total = 5e5
 tiempo_equilibrio = 4e5
-# Rule 3: Ahora el dinero intercambiado es una fracción aleatoria del dinero medio por agente (temperatura monetaria)
+# Rule 2: Ahora el dinero intercambiado es una fracción aleatoria del dinero promedio entre los dos agentes
 
 # --- PARÁMETROS DE MUESTREO ---
 #transacciones_equilibrio = tiempo_equilibrio*numero_agentes # Supongo que en una unidad de tiempo cada agente realiza una transacción
@@ -22,7 +26,7 @@ transacciones_totales = transacciones_equilibrio + (n_muestras * pasos_entre_mue
 
 # --- MODELO TEÓRICO ---
 def funcion_boltzmann(m, temperatura_monetaria):
-    """Función exponencial de Boltzmann-Gibbs (P(m) = (1/T) * exp(-m/T))."""  # No olvidar que es una densidad de probabilidad
+    """Función exponencial de Boltzmann-Gibbs (P(m) = (1/T) * exp(-m/T))."""  # No olvidar que es una densidad de probabilidad 
     return (1 / temperatura_monetaria) * np.exp(-m / temperatura_monetaria)
 
 # --- SIMULACIÓN CON PROMEDIADO DESDE EQUILIBRIO ---
@@ -36,7 +40,7 @@ def ejecutar_simulacion_con_promedio(
     
     # --- Preparación para el promediado ---
     dinero_maximo_esperado = (dinero_total / numero_agentes) * 6 
-    numero_de_bins = 200
+    numero_de_bins = 100
     bordes_bins = np.linspace(0, dinero_maximo_esperado, numero_de_bins + 1)
     
     almacen_de_histogramas = np.zeros((n_muestras, numero_de_bins), dtype=np.float64) #matriz 2d: n_muestras x numero_de_bins
@@ -51,9 +55,10 @@ def ejecutar_simulacion_con_promedio(
 
         pagador, receptor = idx1, idx2
 
-        #Aplicamos la Regla 3, EPJB (2000) pag 724
+        #Aplicamos la Regla 2, EPJB (2000) pag 724
         v= np.random.rand() # número aleatorio entre 0 y 1
-        delta_dinero = v * dinero_total / numero_agentes  # Fracción variable aleatoria basada en la temperatura monetaria
+        delta_dinero = v * (dinero[pagador] + dinero[receptor]) / 2
+
 
         if dinero[pagador] >= delta_dinero:
             dinero[pagador] -= delta_dinero
@@ -72,7 +77,7 @@ def ejecutar_simulacion_con_promedio(
 
 # --- EJECUCIÓN ---
 print("--- Simulación con Promedio Temporal ---")
-print(f"Agentes: {numero_agentes}, Dinero Total: {dinero_total:,}, Δm: {'Cantidad variable aleatoria (Regla 3)'}")
+print(f"Agentes: {numero_agentes}, Dinero Total: {dinero_total:,}, Δm: {'Cantidad variable aleatoria (Regla 2)'}")
 print(f"Transacciones equilibrio: {transacciones_equilibrio:,}")
 print(f"Muestras promediadas: {n_muestras:,} cada {pasos_entre_muestras:,} pasos")
 
@@ -102,7 +107,7 @@ texto_simulacion = (
     f"Parámetros de Simulación\n" 
     f"Nºagentes: {numero_agentes:,}\n" 
     f"Dinero Total: {dinero_total:,}\n" 
-    f"Δm: Cantidad variable aleatoria (Regla 3)\n"
+    f"Δm: Cantidad variable aleatoria (Regla 2)\n"
     f"Tiempo equilibrio: {tiempo_equilibrio:,}\n" 
     f"Transacciones equilibrio: {transacciones_equilibrio:,}\n" 
     f"Muestras promediadas: {n_muestras:,} cada {pasos_entre_muestras:,} pasos\n")
@@ -112,7 +117,7 @@ plt.figure(1, figsize=(12, 7))
 plt.bar(centros_barras, densidad_probabilidad, width=ancho_barra, edgecolor='blue', facecolor='royalblue', alpha=0.8, label='Simulación Promediada')
 valores_m_para_grafico = np.linspace(0, np.max(bordes_barras), 1000)
 plt.plot(valores_m_para_grafico, funcion_boltzmann(valores_m_para_grafico, temperatura_teorica), 'r-', linewidth=2.5, label=f'Modelo Teórico (T={temperatura_teorica:.2f})')
-plt.title('Distribución Promediada (Escala Lineal) - Regla 3 de intercambio de Dinero')
+plt.title('Distribución Promediada (Escala Lineal) - Regla 2 de intercambio de Dinero')
 plt.legend()
 plt.grid(True, alpha=0.3)
 plt.xlabel('Dinero (m)')
@@ -206,7 +211,7 @@ for idx, frame in enumerate(indices_frames): #da el índice y el elemento
     plt.close() # Cerrar la figura para liberar memoria
 
 # Crear el GIF usando imageio
-gif_filename = "GIF_Eq_Rule3.gif"
+gif_filename = "GIF_Eq_Rule2.gif"
 print(f"Creando GIF: {gif_filename} ...")
 images=[iio.imread(filename) for filename in filenames]
 iio.imwrite(gif_filename, images, duration=100, loop=0) #loop=0 para loop infinito
@@ -217,3 +222,4 @@ for filename in filenames:
 os.rmdir(temp_dir) # Eliminar la carpeta temporal
 
 print("GIF creado exitosamente.")
+

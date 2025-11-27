@@ -1,5 +1,5 @@
-# Fixed Debt Model con Regla 3 de intercambio de dinero, OJO! porque si se aplica la Regla 2 tal cual, un agente puede endeudarse infinitamente
-# Basado en el código de Rule2_simple_model.py pero incorporando deuda fija (dinero negativo permitido hasta un límite)
+# Rule3_simple_model.py
+# Simulación del modelo simple de distribución de dinero con Regla 3 y promediado
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -14,8 +14,7 @@ import os # para trabajar con el sistema y preparar imagenes temporales
 numero_agentes = 500
 dinero_total = 5e5
 tiempo_equilibrio = 4e5
-deuda_maxima = 1000  # Límite de deuda fija permitida por agente
-# Dejaremos la Regla 3: Ahora el dinero intercambiado es una fracción aleatoria del dinero promedio entre los dos agentes
+# Rule 3: Ahora el dinero intercambiado es una fracción aleatoria del dinero medio por agente (temperatura monetaria)
 
 # --- PARÁMETROS DE MUESTREO ---
 #transacciones_equilibrio = tiempo_equilibrio*numero_agentes # Supongo que en una unidad de tiempo cada agente realiza una transacción
@@ -25,9 +24,9 @@ pasos_entre_muestras = 1000
 transacciones_totales = transacciones_equilibrio + (n_muestras * pasos_entre_muestras)
 
 # --- MODELO TEÓRICO ---
-def funcion_boltzmann__deuda(m, temperatura_monetaria, deuda_maxima):
-    """Función exponencial de Boltzmann-Gibbs (P(m) = (1/T) * exp(-(m+deuda_maxima)/T))."""  # No olvidar que es una densidad de probabilidad 
-    return (1 / temperatura_monetaria) * np.exp(-(m + deuda_maxima) / temperatura_monetaria)
+def funcion_boltzmann(m, temperatura_monetaria):
+    """Función exponencial de Boltzmann-Gibbs (P(m) = (1/T) * exp(-m/T))."""  # No olvidar que es una densidad de probabilidad
+    return (1 / temperatura_monetaria) * np.exp(-m / temperatura_monetaria)
 
 # --- SIMULACIÓN CON PROMEDIADO DESDE EQUILIBRIO ---
 @njit
@@ -40,8 +39,8 @@ def ejecutar_simulacion_con_promedio(
     
     # --- Preparación para el promediado ---
     dinero_maximo_esperado = (dinero_total / numero_agentes) * 6 
-    numero_de_bins = 100
-    bordes_bins = np.linspace(-deuda_maxima, dinero_maximo_esperado, numero_de_bins + 1)
+    numero_de_bins = 200
+    bordes_bins = np.linspace(0, dinero_maximo_esperado, numero_de_bins + 1)
     
     almacen_de_histogramas = np.zeros((n_muestras, numero_de_bins), dtype=np.float64) #matriz 2d: n_muestras x numero_de_bins
     muestras_guardadas = 0 #para ir indexando cada histograma en las filas de almacen_de_histogramas
@@ -57,10 +56,9 @@ def ejecutar_simulacion_con_promedio(
 
         #Aplicamos la Regla 3, EPJB (2000) pag 724
         v= np.random.rand() # número aleatorio entre 0 y 1
-        delta_dinero = v * dinero_total / numero_agentes
+        delta_dinero = v * dinero_total / numero_agentes  # Fracción variable aleatoria basada en la temperatura monetaria
 
-
-        if (dinero[pagador] - delta_dinero)>= -deuda_maxima:
+        if dinero[pagador] >= delta_dinero:
             dinero[pagador] -= delta_dinero
             dinero[receptor] += delta_dinero
 
@@ -76,9 +74,8 @@ def ejecutar_simulacion_con_promedio(
     return almacen_de_histogramas, bordes_bins
 
 # --- EJECUCIÓN ---
-print("--- Simulación con Deuda Fija ---")
+print("--- Simulación con Promedio Temporal ---")
 print(f"Agentes: {numero_agentes}, Dinero Total: {dinero_total:,}, Δm: {'Cantidad variable aleatoria (Regla 3)'}")
-print(f"Deuda Máxima por Agente: {deuda_maxima:,}")
 print(f"Transacciones equilibrio: {transacciones_equilibrio:,}")
 print(f"Muestras promediadas: {n_muestras:,} cada {pasos_entre_muestras:,} pasos")
 
@@ -98,7 +95,7 @@ ancho_barra = bordes_barras[1] - bordes_barras[0]
 densidad_probabilidad = conteos_promediados / (numero_agentes* ancho_barra) # Ojo, no olvidar el ancho de barra para que sea densidad
 
 # --- GRÁFICOS ---
-temperatura_teorica = dinero_total / numero_agentes + deuda_maxima
+temperatura_teorica = dinero_total / numero_agentes
 centros_barras = (bordes_barras[:-1] + bordes_barras[1:]) / 2
 
 
@@ -107,8 +104,7 @@ centros_barras = (bordes_barras[:-1] + bordes_barras[1:]) / 2
 texto_simulacion = ( 
     f"Parámetros de Simulación\n" 
     f"Nºagentes: {numero_agentes:,}\n" 
-    f"Dinero Total: {dinero_total:,}\n"
-    f"Deuda Máxima por Agente: {deuda_maxima:,}\n" 
+    f"Dinero Total: {dinero_total:,}\n" 
     f"Δm: Cantidad variable aleatoria (Regla 3)\n"
     f"Tiempo equilibrio: {tiempo_equilibrio:,}\n" 
     f"Transacciones equilibrio: {transacciones_equilibrio:,}\n" 
@@ -117,8 +113,8 @@ texto_simulacion = (
 # --- GRÁFICO 1: Histograma Lineal ---
 plt.figure(1, figsize=(12, 7))
 plt.bar(centros_barras, densidad_probabilidad, width=ancho_barra, edgecolor='blue', facecolor='royalblue', alpha=0.8, label='Simulación Promediada')
-valores_m_para_grafico = np.linspace(-deuda_maxima, np.max(bordes_barras), 1000)
-plt.plot(valores_m_para_grafico, funcion_boltzmann__deuda(valores_m_para_grafico, temperatura_teorica, deuda_maxima), 'r-', linewidth=2.5, label=f'Modelo Teórico (T={temperatura_teorica:.2f})')
+valores_m_para_grafico = np.linspace(0, np.max(bordes_barras), 1000)
+plt.plot(valores_m_para_grafico, funcion_boltzmann(valores_m_para_grafico, temperatura_teorica), 'r-', linewidth=2.5, label=f'Modelo Teórico (T={temperatura_teorica:.2f})')
 plt.title('Distribución Promediada (Escala Lineal) - Regla 3 de intercambio de Dinero')
 plt.legend()
 plt.grid(True, alpha=0.3)
@@ -146,7 +142,7 @@ plt.show()
 plt.figure(2, figsize=(12, 7))
 indices_validos = densidad_probabilidad > 0
 plt.plot(centros_barras[indices_validos], densidad_probabilidad[indices_validos], 'bo', label='Datos Simulados (Promediados)')
-plt.plot(valores_m_para_grafico, funcion_boltzmann__deuda(valores_m_para_grafico, temperatura_teorica, deuda_maxima), 'r-', linewidth=2.5, label=f'Ajuste Lineal Teórico')
+plt.plot(valores_m_para_grafico, funcion_boltzmann(valores_m_para_grafico, temperatura_teorica), 'r-', linewidth=2.5, label=f'Ajuste Lineal Teórico')
 plt.yscale('log')
 plt.title('Comprobación Semi-Log de la Distribución Promediada')
 plt.legend()
@@ -169,7 +165,6 @@ plt.show()
 
 #######################################################################################
 
-'''
 # GENERACIÓN DE LA ANIMACIÓN GIF 
 print("\n--- Generando Animación de Variabilidad (Límite de Frames) ---")
 
@@ -214,7 +209,7 @@ for idx, frame in enumerate(indices_frames): #da el índice y el elemento
     plt.close() # Cerrar la figura para liberar memoria
 
 # Crear el GIF usando imageio
-gif_filename = "GIF_Eq_Fixed_Debt.gif"
+gif_filename = "GIF_Eq_Rule3.gif"
 print(f"Creando GIF: {gif_filename} ...")
 images=[iio.imread(filename) for filename in filenames]
 iio.imwrite(gif_filename, images, duration=100, loop=0) #loop=0 para loop infinito
@@ -225,5 +220,3 @@ for filename in filenames:
 os.rmdir(temp_dir) # Eliminar la carpeta temporal
 
 print("GIF creado exitosamente.")
-
-'''

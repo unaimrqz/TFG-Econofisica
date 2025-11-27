@@ -1,0 +1,457 @@
+PhysicaA357(2005)543–555
+Howrequiredreserveratioaffectsdistribution
+andvelocityofmoney $
+NingXi,NingDing,YouguiWang /C3
+Department of Systems Science, School of Management, Beijing Normal University, Beijing 100875,
+People’s Republic of China
+Received30January2005
+Availableonline31May2005
+Abstract
+In this paper the dependence of wealth distribution and the velocity of money on the
+requiredreserveratioisexaminedbasedonarandomtransfermodelofmoneyandcomputer
+simulations. A fractional reserve banking system is introduced to the model where money
+creation can be achieved by bank loans and the monetary aggregate is determined by the
+monetary base and the required reserve ratio. It is shown that monetary wealth follows
+asymmetricLaplacedistributionandlatencytimeofmoneyfollowsexponentialdistribution.
+Theexpressionofmonetarywealthdistributionandthatofthevelocityofmoneyintermsof
+therequiredreserveratioarepresentedinagoodagreementwithsimulationresults.
+r 2005ElsevierB.V.Allrightsreserved.
+Keywords: Moneycreation;Reserveratio;Statisticaldistribution;Velocityofmoney;Randomtransfer
+1. Introduction
+Recently,twoessentialaspectsofmoneycirculationhavebeeninvestigatedbased
+ontherandomtransfermodels [1–8].Oneisstatisticaldistributionofmoney,which
+iscloselyrelatedtoearlierParetoincomedistribution [9]andsomerecentempirical
+ARTICLE IN PRESS
+www.elsevier.com/locate/physa
+0378-4371/$-seefrontmatter r 2005ElsevierB.V.Allrightsreserved.
+doi:10.1016/j.physa.2005.04.014
+$Theprimaryversionofthispaper hasbeen presentedattheThird NikkeiEconophysics Research
+WorkshopandSymposium,Tokyo,2004.
+/C3Correspondingauthor.Tel./fax:+861058807876.
+E-mail address: ygwang@bnu.edu.cn(Y.Wang).observations[10–14]. The other one is the velocity ofmoney, which measuresthe
+ratio of transaction volume to the money stock in an economic system. All the
+modelswhichappearedintheseresearchesregardedthemonetarysystemasbeing
+composedofagentsandmoney,andmoneycouldbetransferredrandomlyamong
+agents.Insucharandomtransferringprocess,moneyisalwaysbeingheldbyagents,
+anysingleagent’samountofmoneymaystronglyﬂuctuateovertime,buttheoverall
+equilibriumprobability distribution can be observed under som e conditions. The
+shape of money distribution in each model is determined by its transferring rule,
+for instance, randomexchange can lead to a Boltzm ann–Gibbs distribution[3],
+transferringwithuniformsavingfactorcanleadtoaGaussian-likedistribution [4]
+andthatwithdiversesavingfactorsleadstoaParetodistribution [5].Ontheother
+hand,thetimeintervalbetweentwotransfersnamedasholdingtimeofmoneyisalso
+arandomvariablewithasteadyprobabilitydistributionintherandomtransferring
+process. The velocity of money could be expressed as the expectation of the
+reciprocal of holding time and the probability distribution over holding time was
+foundtofollowexponentialorpowerlaws [7,8].
+Theamountofmoneyheldbyagentswaslimitedtobenonnegativeinthemodels
+mentionedaboveexceptRef. [3].Allowingagentstogointodebtandputtingalimit
+on the maximal debt of an agent, Adrian Dra˘gulescu and Victor Yakovenko
+demonstrated the equilibrium probability distribution of money still follows the
+Boltzmann–Gibbslaw.Althoughtheydevoteonlyonesectiontodiscusstheroleof
+debtintheformationofthedistribution,theyareundoubtedlypathﬁndersonthis
+aspect.Ascitedintheirpaper,‘‘debtscreatemoney’’ [15].Speciﬁcally,mostpartof
+the money stock is created by debts through banking system, and this process of
+money creation plays a signiﬁcant role in performance of economy especially by
+affecting the aggregate output[16]. Thus, money creation should not be excluded
+fromdiscussionontheissuesofmonetaryeconomicsystem.Withcognitionofthis
+signiﬁcance,RobertFischerandDieterBraunanalyzedtheprocessofcreationand
+annihilation of money from a mechanical perspective by proposing analogies
+betweenassetsandthepositivemomentumofparticlesandbetweenliabilitiesand
+the negative one[17,18]. They further applied this approach into the study on
+statisticalmechanicsofmoney [19].
+As well known, the central bank plays an important role in controlling the
+monetaryaggregatethatcirculatesinthemoderneconomy.Itissuesthemonetary
+base which is much less than the monetary aggregate. The ratio of the monetary
+aggregate to the monetary base is called the money multiplier. The central bank
+controls the monetary aggregate mainly by adjusting the monetary base and by
+settingtherequiredreserveratiowhichisakeydeterminantofthemultiplier.Sothe
+requiredreserveratioiscrucialinmonetaryeconomicsystem.Theaimofthiswork
+is to investigate the impacts of the required reserve ratio on monetary wealth
+distributionandthevelocityofmoney.Ourmodelisanextendedversionofthatof
+FischerandBraun [19].Intheirmodel,randomtransferwouldincreasethequantity
+ofmoneywithoutboundsunlesssomelimitsareimposedexogenouslyonthestock
+ofassetsandliabilities,whicharegivenbyspecifyinganaggregatelimitorimposing
+atransferpotential.Comparedwiththis,weintroducethemonetarybaseandthe
+ARTICLE IN PRESS
+N. Xi et al. / Physica A 357 (2005) 543–555544requiredreserve ratioin ourmodel byinterpreting the process ofmoney creation
+with the simpliﬁed money multiplier model. Thus, the limit can be governed by
+setting the initial values of the monetary base and the required reserve ratio. In
+addition,weadopttheconventionaleconomicdeﬁnitionofmoneyinsteadofwhat
+theyused.Wethinkthattheconventionaldeﬁnitionofmoneyismoreappropriateto
+theanalysisofrealisticmonetarysystem.Wehopethatourworkcanexposetherole
+oftherequiredreserveratioinmonetarycirculationandishelpfultounderstandthe
+effectofthecentralbankonmonetaryeconomicsystem.
+This paper is organized as follows. In the next section we make a brief
+presentationofmoneycreationandthesimpliﬁedmultipliermodel.InSection3we
+propose a random transfer model of money with a bank. And the shapes of
+monetary wealth distribution and latency time distribution are demonstrated. In
+Section4thedependenceofmonetarywealthdistributionandthevelocityofmoney
+on the required reserve ratio is presented quantitatively. We ﬁnish with some
+conclusionsinSection5.
+2. Money creation and simpliﬁed multiplier model
+Modern banking systemis a fractional reserve banking system , which absorbs
+savers’depositsandloanstoborrowers.Generallythepublicholdsbothcurrency
+anddeposits.Aspurchasing,thepubliccanpayincurrencyorindeposits.Inthis
+sense, currency heldbythepublicanddeposits inbankcanbothplay theroleof
+exchangemedium.Thusthemonetaryaggregateismeasuredbythesumofcurrency
+heldbythepublicanddepositsinbankineconomics.Whenthepublicsavesapart
+oftheircurrencyincommercialbanks,thispartofcurrencyturnsintodepositsand
+themonetaryaggregatedoesnotchange.Oncecommercialbanksloantoborrowers,
+usuallyindepositform,depositsinbankincreaseandcurrencyheldbythepublic
+keeps constant. So loaning behavior of commercial banks increases the monetary
+aggregateandachievesmoneycreation.
+Moneycreationofcommercialbanksispartlydeterminedbytherequiredreserve
+ratio.Inreality,commercialbanksalwaysholdsomecurrencyasreservesinorderto
+repaysaversondemand.Totalreservesaremadeupofonesthatthecentralbank
+compels commercial banks to hold, called required reserves, and extra ones that
+commercial banks elect to hold, called excess reserves. Instead of appointing
+required reserves for each of commercial banks, the central bank speciﬁes a
+percentageofdepositsthatcommercialbanksmustholdasreserves,whichisknown
+astherequiredreserveratio.Theroleoftherequiredreserveratioinmoneycreation
+isilluminatedwellbythemultipliermodel [20].
+Themultipliermodel, originallydevelopedbyBrunnerandMeltzer [21,22],has
+becomethestandardparadigminthetextbooksofmacroeconomics.Weintroduce
+its simpliﬁed version here. In monetary economic system, the monetary aggregate
+canbemeasuredby
+M ¼ C þ D , (1)
+ARTICLE IN PRESS
+N. Xi et al. / Physica A 357 (2005) 543–555 545where C denotes currency held by the public andD denotes total deposits. The
+monetary baseM0 is the sumof currency held by the public and reserves in the
+bankingsystem, R:
+M0 ¼ C þ R . (2)
+Reserves,whicharedecomposedintorequiredreserves RR andexcessreserves ER,
+canbegivenby
+R ¼ RR þ ER . (3)
+Required reserves can be calculated according to the required reserve ratior and
+depositsincommercialbanks D:
+RR ¼ rD . (4)
+SoEq.(3)canberewrittenas
+R ¼ ER þ rD . (5)
+For simplicity, assume that the public holds no currency in hand and that excess
+reservesarealwayszero.Withthesetwoassumptions,combiningEqs.(1),(2)and(5)
+producesthemonetarybase-multiplierrepresentationofthemonetaryaggregate:
+M ¼ mM
+0 , (6)
+wherem,themoneymultiplier,isgivenby
+m ¼ 1
+r . (7)
+Accordingtothisrepresentation,anincrementofonedollarinthemonetarybase
+producesanincrementof1 =r dollarsinthemonetaryaggregate.Sinceloansmadeby
+commercial banks create equal amount of money, its volumeL is the difference
+betweenthemonetaryaggregateandthemonetarybase,thatis
+L ¼ M0
+r /C0M0 . (8)
+Thisequationshowsclearlytherelationbetweenmoneycreationandtherequired
+reserveratio.Astherequiredreserveratioincreases,thecapabilityofmoneycreation
+declines.Pleasenoteifthepublicholdscurrencyinhandorcommercialbanksdecide
+tokeepsomeamountofcurrencyasexcessreserves,theamountofmoney L created
+bythebankingsystemislessthanthevaluegivenbytheright-handsideofEq.(8).
+Althoughallfactorsinvolvedinmoneycreationexcepttherequiredreserveratio
+areignored inthesimpliﬁedmultipliermodel, itconveys ustheessence ofmoney
+creationinreality.Thissuggeststhattheroleofmoneycreationcanbeinvestigated
+by focusing on the impacts of the required reserve ratio on relevant issues. Thus
+we simply introduced a bank into the random transfer model to examine how
+the required reserve ratio affects monetary wealth distribution and the velocity
+ofmoney.
+ARTICLE IN PRESS
+N. Xi et al. / Physica A 357 (2005) 543–5555463. Model and simulation
+OurmodelisanextensionofthemodelinRef. [19].Theeconomyturnsintothe
+oneconsistingof N tradersandavirtualbank.Wepostulatethatalltradershold
+moneyonlyindepositformthroughoutthesimulations.Atthebeginning,aconstant
+monetarybase M0 isequallyallocatedto N tradersandisallsavedinthebank.Asa
+result,totalreservesheldbythebankare M0 atthebeginning.Timeisdiscrete.Each
+ofthetraderschooseshispartnerrandomlyineachround,andyield N tradepairs.
+Ineachtradepair,oneischosenas‘‘payer’’randomlyandtheotheras‘‘receiver’’.If
+the payer has deposits in the bank, he pays one unit of money to the receiver in
+depositform.Ifthepayerhasnodepositandthebankhasexcessreserves,thepayer
+borrowsoneunitofmoneyfromthebankandpaysittothereceiverindepositform.
+Butifthebankhasnoexcessreserve,thetradeiscancelled.Afterreceivingoneunit
+ofmoney,ifthereceiverhasloans,herepayshisloans.Otherwisethereceiverholds
+thisunitofmoneyindepositform.
+Simulationsareexpectedtoshowtheresultsoftwoissues.Oneismonetarywealth
+distributions.Monetarywealthisdeﬁnedasthedifferencebetweendepositvolume
+and loan volume of a trader. Thus the data of deposit and loan volumes of each
+traderneedtobecollected.Theotheristhevelocityofmoney.Whenthetransferring
+processofcurrencyisaPoissonprocess,thevelocityofmoneycanbecalculatedby
+latencytime,whichisdeﬁnedasthetimeintervalbetweenthesamplingmomentand
+themomentwhenmoneytakespartintradeafterthesamplingmomentfortheﬁrst
+time.Thedistributionoflatencytimeinthiscasetakesthefollowingform
+PðtÞ¼
+1
+T e/C0t=T , (9)
+where 1=T is the intensity of the Poisson process. It can be obtained by simple
+manipulationthatthevelocityofmoneyisthesameastheintensity [7].Thuswehave
+V ¼ 1
+T . (10)
+Ascollectinglatencytime,eachtransferofthedepositscanberegardedasthatof
+currencychosenrandomlyfromreservesinthebankequivalently.
+Sincetheinitialsettingsoftheamountofmoneyandthenumberoftradershave
+no impacts on the ﬁnal results, we performed several simulations withM0 ¼
+2:5/C2105andN ¼ 2:5/C2104,whilealteringtherequiredreserveratio.Itisfoundthat
+given a required reserve ratio the monetary aggregate increases approximately
+linearlyforaperiod,andafterthatitapproachesandremainsatasteadyvalue,as
+shownin Fig.1.Weﬁrstrecordedthesteadyvaluesofthemonetaryaggregatefor
+differentrequiredreserveratiosandtheresultsareshownin Fig.2.Thisrelationisin
+a good agreement with that drawn from the simpliﬁed multiplier model. We also
+plotted the values of time when the monetary aggregate begins to be steady for
+differentrequiredreserveratiosin Fig.3.Themaximalvalueamongthemis1 :2/C2
+10
+5 orso,thedataofdepositvolume,loanvolumeandlatencytimewerecollected
+ARTICLE IN PRESS
+N. Xi et al. / Physica A 357 (2005) 543–555 547after8 /C2105 rounds,sincewearefullyconvincedthatthewholeeconomicsystem
+hasreachedastationarystatebythatmoment.
+As shown inFig. 4, monetary wealth is found to follow asymmetric Laplace
+distributionwhichisdividedintotwoexponentialpartsby Y axis[23],whichcanbe
+expressed asp/C0ðmÞ/ em=m/C0and pþðmÞ/ e/C0m=mþ , respectively, wheremþ is the
+average amount of positive monetary wealth andm/C0is the average amount of
+ARTICLE IN PRESS
+Fig.1. Timeevolutionofthemonetaryaggregatefortherequiredreserveratio r ¼ 0:8.Theverticalline
+denotesthemomentatwhichthemonetaryaggregatereachesasteadyvalue.
+Fig.2. Steadyvalueofthemonetaryaggregateversustherequiredreserveratioobtainedfromsimulation
+results(dots)andfromthecorrespondinganalyticalformula M ¼ M
+0=r derivedfromEqs.(6)and(7)
+(continuouscurve).
+N. Xi et al. / Physica A 357 (2005) 543–555548negative monetary wealth. This asymmetry of the distribution arises from the
+nonzeromonetarybasesetinitiallyinourmodelonwhichbasismoneycreationcan
+be achieved. It is worth mentioning that in Ref.[19] the distribution with such a
+shapecanalsobeobtainedbyimposinganasymmetric,triangular-shapedtransfer
+potential. Fromsim ulation results, it is also seen that latency tim e follows an
+exponentiallaw,asshownin Fig.5.Thisresultindicatesthatthetransferringprocess
+ofcurrencyisindeedaPoissontype.
+ARTICLE IN PRESS
+Fig.3. Themomentatwhichthemonetaryaggregatereachesasteadyvalueversustherequiredreserve
+ratio.
+Fig.4. Thestationarydistributionofmonetarywealthfortherequiredreserveratio r ¼ 0:8.Itcanbeseen
+thatthedistributionfollowsasymmetricLaplacedistributionfromtheinset.
+N. Xi et al. / Physica A 357 (2005) 543–555 5494. Results and discussion
+4.1. Monetary wealth distribution versus the required reserve ratio
+We show monetary wealth distributions for different required reserve ratios in
+Fig. 6. It is seen that bothmþ and m/C0decrease as the required reserve ratio in-
+creases.Whentherequiredreserveratioincreasescloseto1, m/C0decreasescloseto0
+and the distribution changes gradually from asymmetric Laplace distribution to
+Boltzmann–GibbslawwhichistheresultfromthemodelofAdrianDra ˘gulescuand
+VictorYakovenko.
+Thestationarydistributionofmonetarywealthcanbeobtainedbythemethodof
+themostprobabledistribution [24].Inourmodel,if N tradersaredistributedover
+monetary wealth, withnm traders holding monetary wealthmðX0Þ, nm0 traders
+holdingmonetarywealth m0ðo0Þ,thisdistributioncanbedonein
+O ¼ N!Q
+m nm!Q
+m0 nm0! (11)
+ways.Itisalsorequiredthatthetotalnumberoftraders,thetotalamountofpositive
+monetary wealthMþ and that of negative monetary wealthM/C0must be kept
+constantatstationarystate,thatis,
+N ¼
+X
+m
+nm þ
+X
+m0
+nm0 , (12)
+Mþ ¼
+X
+m
+nmm ¼ M0
+r (13)
+ARTICLE IN PRESS
+Fig.5. Thestationarydistributionoflatencytimefortherequiredreserveratio r ¼ 0:8.Theﬁttinginthe
+insetindicatesthatthedistributionfollowsanexponentiallaw.
+N. Xi et al. / Physica A 357 (2005) 543–555550and
+M/C0¼
+X
+m0
+nm0m0 ¼ M0/C0M0
+r . (14)
+The stationary distribution can be obtained by maximizing lnO subject to the
+constraintslistedabove.UsingthemethodofLagrangemultipliers,wehave
+dln O /C0adN /C0bdMþ /C0gdM/C0¼ 0, (15)
+whosesolutionscanbegiven,respectively,by
+nm ¼ e/C0a/C0bm (16)
+and
+nm0 ¼ e/C0a/C0gm0
+. (17)
+Sothestationarydistributioncanbeexpressedincontinuousformas
+pþðmÞ¼ N0
+N e/C0bm formX0;
+p/C0ðmÞ¼ N0
+N e/C0gm formo0;
+(18)
+where N0 ¼ e/C0a denotes the number of traders with no monetary wealth.
+Substituting Eqs. (16) and (17) into Eqs. (12), (13) and (14), and replacing
+summationsymbolwithintegralone,wehave
+1
+b /C01
+g
+/C18/C19
+e/C0a ¼ N , (19)
+ARTICLE IN PRESS
+Fig.6. Thestationarydistributionsofmonetarywealthfordifferentrequiredreserveratios.Notethatthe
+probabilityhasbeenscaledbythecorrespondingmaximumvalue.
+N. Xi et al. / Physica A 357 (2005) 543–555 5511
+b2e/C0a ¼ M0
+r (20)
+and
+/C01
+g2e/C0a ¼ M0/C0M0
+r , (21)
+whereEq.(19)holdsonlywhen b40and go0.CombiningEqs.(18),(19),(20)and
+(21),wecanget
+mþ ¼ 1
+b ¼ 1þ
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+1/C0r
+p
+r
+M0
+N (22)
+and
+m/C0¼/C01
+g ¼ 1/C0r þ
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+1/C0r
+p
+r
+M0
+N . (23)
+Itisseenthatboth mþ andm/C0decreaseastherequiredreserveratioincreases,and
+thevalueof mþ isalwayslargerthanthatof m/C0atthesamerequiredreserveratio.
+Theseresultsareillustratedbythesolidlinesin Fig.7.Theyareingoodagreement
+withsimulationresultsdenotedbydots.
+4.2. The velocity of money versus the required reserve ratio
+Theformulaofthevelocityofmoneywillbededucedhere.Itisknownthatthe
+velocityofmoneyisequaltotheintensityofthePoissonprocessfromEq.(10).The
+ARTICLE IN PRESS
+Fig. 7.mþ (upper) andm/C0(lower) versus the required reserve ratio obtained fromsim ulation results
+(dots)andfromthecorrespondinganalyticalformulas(continuouscurves)givenbyEqs.(22)and(23),
+respectively.
+N. Xi et al. / Physica A 357 (2005) 543–555552intensityofthePoissonprocesscanbemeasuredbyaveragetimesaunitofmoney
+takespartintradesineachround.Thissuggeststhatthevelocityofmoneyisalsothe
+valueoftransactionvolumeineachround A dividedbythemoneystock,i.e.,
+V ¼
+1
+T ¼ A
+M0
+. (24)
+In order to obtain the expression ofV in terms of the required reserve ratio, the
+analysisof A isrequiredatﬁrst.
+Forconvenienceinmanipulation,tradersarenowclassiﬁedintotwogroups:the
+traders with positive monetary wealth and the ones with nonpositive monetary
+wealth,whosenumbersaredenotedby N
+þ andN/C0,respectively.Fromthetrading
+mode of our model, it can be reckoned out that each trader participates in trade
+on average two times in one round. In each transfer of money, the probability
+of transferring a unit of money is 1=2 for the traders with positive monetary
+wealth, and it must be less than 1=2 for the traders with nonpositive monetary
+wealth, for borrowing may fail due to the limitation of required reserves. Leto
+denotethisprobability,fromthedetailedbalanceconditionwhichholdsinsteady
+state,wehave
+op
+/C0ðm1Þpþðm2Þ¼ 1
+2p/C0ðm1/C01Þpþðm2þ 1Þ . (25)
+Substitutingtheexpressionsofmonetarywealthdistribution(18)intoEq.(25),we
+obtain
+o ¼ 1
+2e/C0ð1=mþÞ/C0ð1=m/C0Þ . (26)
+Thusthetotaltradevolumeineachroundonaveragecanbeexpressedas
+A ¼ Nþ þ N/C0e/C0ð1=mþÞ/C0ð1=m/C0Þ . (27)
+SubstitutingEq.(27)into(24),thevelocityofmoneycanbegivenby
+V ¼ Nþ
+M0
+þ N/C0
+M0
+e/C0ð1=mþÞ/C0ð1=m/C0Þ . (28)
+Sinceinsteadystatethenumberoftraderswhosemonetarywealthchangesfrom0to
+1isequaltothatoftraderswhosemonetarywealthchangesfrom1to0,wehavethe
+followingapproximaterelation
+oN
+0
+N/C0
+N þ 1
+2N0
+Nþ
+N ¼ 1
+2N1
+Nþ
+N þ 1
+2N1
+N/C0
+N , (29)
+whereN1 ¼ N0e/C0ð1=mþÞ isthenumberoftraderswithmonetarywealth1.Theleft-
+hand side of Eq. (29) represents the number of traders whose monetary wealth
+changesfrom0to1andtheright-handsidedenotesthenumberoftraderswhose
+monetary wealth changes from 1 to 0. Substituting Eq. (26) into (29) and taking
+N ¼ N
+þ þ N/C0intoaccountyield
+Nþ ¼ eð1=m/C0Þ /C01
+eð1=mþÞþð1=m/C0Þ /C01N (30)
+ARTICLE IN PRESS
+N. Xi et al. / Physica A 357 (2005) 543–555 553and
+N/C0¼ eð1=mþÞþð1=m/C0Þ /C0eð1=m/C0Þ
+eð1=mþÞþð1=m/C0Þ /C01 N . (31)
+CombiningEqs.(28),(30)and(31),wecanobtain
+V ¼ N
+M0
+e/C0ð1=mþÞ . (32)
+Fig.8 showstherelationshipsbetweenthevelocityofmoneyandtherequiredreserve
+ratio,fromsimulationresultsandfromEq.(32),respectively.Bymeasuringlatency
+timefordifferentrequiredreserveratios,thecorrespondingvelocitiesofmoneyare
+obtainedfromEq.(10).From Fig.8,itisseenthatthevelocityofmoneyhasan
+inverserelationwiththerequiredreserveratio.Thiscanbeinterpretedinthisway.In
+each round, if every pair of traders could fulﬁl their transfer of money, the trade
+volume would beN in our model. However, in each round some transfers are
+cancelledbecausethepayerswithnonpositivemonetarywealthmaynotgetloans
+fromthebank.AsindicatedbyEq.(32),theaveragerealizedtransferratiocanbe
+expressed in the formof e
+/C0ð1=mþÞ, which decreases as the required reserve ratio
+increases.Thusthetradevolumeineachrounddecreases,andasaresultthevelocity
+ofmoneydecreases.
+5. Conclusion
+Inthispaper,inordertoseehowmoneycreationaffectsthestatisticalmechanics
+ofmoneycirculation,wedeveloparandomtransfermodelofmoneybyintroducing
+a fractional reserve banking system. In this model, the monetary aggregate is
+ARTICLE IN PRESS
+Fig.8. Thevelocityofmoneyversustherequiredreserveratioobtainedfromsimulationresults(dots)and
+fromthecorrespondinganalyticalformula(continuouscurve)givenbyEq.(32).
+N. Xi et al. / Physica A 357 (2005) 543–555554determined by the monetary base and the required reserve ratio. Computer
+simulationsshowthatthesteadymonetarywealthdistributionfollowsasymmetric
+Laplacetypeandlatencytimeofmoneyobeysexponentialdistributionregardlessof
+the required reserve ratio. The distribution function of monetary wealth in terms
+oftherequiredreserveratioisdeduced.Likewise,theexpressionofthevelocityof
+moneyisalsopresented.Thesetheoreticalcalculationsareinquantitativeagreement
+withthecorrespondingsimulationresults.Webelievethatthisstudyishelpfulfor
+understandingtheprocessofmoneycreationanditsimpactsinreality.
+Acknowledgements
+ThisresearchwassupportedbytheNationalScienceFoundationofChinaunder
+GrantNos.70371072and70371073.TheauthorsaregratefultoThomasLuxfor
+comments,discussionsandhelpfulcriticisms.
+References
+[1] S.Ispolatov,P.L.Krapivsky,S.Redner,Eur.Phys.J.B2(1998)267.
+[2] J.P.Bouchaud,M.Me ´zard,PhysicaA282(2000)536.
+[3] A.Dra˘gulescu,V.M.Yakovenko,Eur.Phys.J.B17(2000)723.
+[4] A.Chakraborti,B.K.Chakrabarti,Eur.Phys.J.B17(2000)167.
+[5] A.Chatterjee,B.K.Chakrabarti,S.S.Manna,PhysicaA335(2004)155.
+[6] B.Hayes,Am.Sci.90(2002)400.
+[7] Y.Wang,N.Ding,L.Zhang,PhysicaA324(2003)665.
+[8] N.Ding,N.Xi,Y.Wang,Eur.Phys.J.B36(2003)149.
+[9] V.Pareto,Coursd’EconomiePolitique,Droz,Geneva,Switzerland,1896.
+[10] H.Aoyama,Y.Nagahara,M.P.Okazaki,W.Souma,H.Takayasu,M.Takayasu,Fractals8(2000)
+293.
+[11] A.Dra˘gulescu,V.M.Yakovenko,PhysicaA299(2001)213.
+[12] A.Dra˘gulescu,V.M.Yakovenko,Eur.Phys.J.B20(2001)585.
+[13] A.C.Silva,V.M.Yakovenko,Europhys.Lett.69(2005)304.
+[14] F.Levy,Science236(1987)923.
+[15] C.R. McConnell, S.L. Brue, Economics: Principles, Problems, and Policies, McGraw-Hill,
+NewYork,1996.
+[16] W.J.Baumol,A.S.Blinder,Macroeconomics,ﬁfthed.,HarcourtBraceJovanovich,SanDiego,1991.
+[17] D.Braun,PhysicaA290(2001)491.
+[18] R.Fischer,D.Braun,PhysicaA324(2003)266.
+[19] R.Fischer,D.Braun,PhysicaA321(2003)605.
+[20] M.R.Garﬁnkel,D.L.Thornton,FederalReserveBankofSt.LouisReview73(1991)47.
+[21] K.Brunner,Int.Econ.Rev.January(1961)79.
+[22] K.Brunner,A.H.Meltzer,J.Financ.May(1964)240.
+[23] T.J.Kozubowski,K.Podgo´rski,Math.Sci.25(2000)37.
+[24] D.R. Gaskell, Introduction to the Thermodynamics of Materials, fourth ed., Taylor & Francis,
+NewYork,2003.
+ARTICLE IN PRESS
+N. Xi et al. / Physica A 357 (2005) 543–555 555

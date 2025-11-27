@@ -1,0 +1,50 @@
+\section{Formulación del Modelo Microscópico}
+\label{sec:modelo_micro}
+
+Basándonos en los fundamentos económicos establecidos, definimos ahora el modelo microscópico de agentes interactuantes propuesto por Xi, Ding y Wang \cite{xi2005}. Este modelo traslada la restricción macroscópica de reserva fraccionaria a una regla de aceptación de Monte Carlo en el espacio de fases de las transacciones.
+
+\subsection{Definición de Agentes y Variables de Estado}
+Consideramos un sistema cerrado compuesto por $N$ agentes económicos. El estado de cada agente $i$ en el tiempo $t$ está caracterizado por una única variable escalar $m_i(t)$, que representa su saldo monetario.
+
+A diferencia de los modelos conservativos estrictos, aquí $m_i$ puede tomar valores en todo el eje real $(-\infty, \infty)$:
+\begin{itemize}
+    \item Si $m_i > 0$, el agente tiene un \textbf{depósito} bancario (dinero positivo).
+    \item Si $m_i < 0$, el agente tiene un \textbf{préstamo} bancario (dinero negativo o deuda).
+\end{itemize}
+
+El estado inicial del sistema se configura distribuyendo equitativamente la base monetaria $M_0$ entre todos los agentes, de modo que no existe deuda inicial:
+\begin{equation}
+    m_i(0) = \frac{M_0}{N}, \quad \forall i
+\end{equation}
+
+\subsection{Dinámica de Intercambio}
+La evolución temporal del sistema se modela mediante una secuencia discreta de transacciones por pares. En cada paso de tiempo:
+
+1. Se seleccionan aleatoriamente dos agentes: un pagador $i$ y un receptor $j$.
+2. Se determina una cantidad de dinero $\Delta m$ a transferir del agente $i$ al agente $j$.
+3. La regla de actualización propuesta es:
+\begin{equation}
+    \begin{aligned}
+        m_i' &= m_i - \Delta m \\
+        m_j' &= m_j + \Delta m
+    \end{aligned}
+\end{equation}
+
+Para que la simulación sea independiente de la escala y refleje una economía activa, la cantidad transferida $\Delta m$ se elige proporcional al dinero promedio efectivo del sistema en ese instante. Si $M(t)$ es la masa monetaria total en el tiempo $t$, entonces $\Delta m = \epsilon \cdot (M(t)/N)$, donde $\epsilon$ es una variable aleatoria uniforme en $[0, 1]$.
+
+\subsection{La Restricción Global: Ligadura No Holónoma}
+La innovación crucial de este modelo reside en la condición de aceptación de las transacciones. En lugar de verificar si el agente $i$ tiene fondos suficientes (o si no supera un límite de deuda personal), el sistema verifica si la transacción viola el límite de reserva fraccionaria global.
+
+Definimos la \textbf{deuda total} del sistema $L(t)$ como la suma de los saldos negativos de todos los agentes:
+\begin{equation}
+    L(t) = \sum_{k=1}^{N} |m_k(t)| \cdot \Theta(-m_k(t))
+\end{equation}
+donde $\Theta(x)$ es la función escalón de Heaviside (1 si $x \ge 0$, 0 si $x < 0$).
+
+Una transacción propuesta que lleva al sistema de un estado de deuda $L$ a $L'$ es aceptada si y solo si:
+\begin{equation}
+    L' \le D_{max}
+\end{equation}
+donde $D_{max} = M_0 (\frac{1}{R} - 1)$ es el límite derivado en la Ec. (\ref{eq:deuda_max}).
+
+Esta condición actúa como una \textbf{ligadura no holónoma} sobre el sistema. No restringe directamente las coordenadas de un agente individual, sino una función compleja de todo el colectivo. Físicamente, esto implica que la capacidad de un agente para endeudarse depende no solo de su estado, sino del estado de deuda de todos los demás agentes. Si el sistema está ``saturado'' de deuda (cerca de $D_{max}$), ningún agente podrá pedir prestado más, independientemente de su solvencia individual, reflejando una situación de ``credit crunch'' o restricción crediticia sistémica.

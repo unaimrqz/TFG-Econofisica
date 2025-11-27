@@ -1,0 +1,60 @@
+\section{Fundamentos Económicos: La Física del Dinero Bancario}
+\label{sec:fundamentos}
+
+Para construir un modelo microscópico realista, primero debemos formalizar la naturaleza del dinero en una economía moderna. A diferencia de los modelos de intercambio conservativo, donde el dinero es análogo a la energía (una cantidad escalar fija), en el sistema bancario actual el dinero posee propiedades más complejas que recuerdan a la creación de pares en física de partículas.
+
+\subsection{Ontología del Dinero: Dinero Base vs. Masa Monetaria}
+Es crucial distinguir entre dos magnitudes físicas fundamentales en el sistema económico:
+
+\begin{itemize}
+    \item \textbf{Dinero Base ($M_0$):} También llamado base monetaria o dinero de alto poder. Es el dinero físico (billetes y monedas) y las reservas que los bancos comerciales mantienen en el banco central. En nuestra analogía física, $M_0$ representa la ``energía del vacío'' o el estado fundamental del sistema. Es una cantidad exógena, controlada por la autoridad central, y es la única que se conserva estrictamente en términos absolutos bajo ciertas condiciones.
+    
+    \item \textbf{Masa Monetaria ($M$):} Es la cantidad total de dinero efectivo que circula en la economía y que los agentes pueden usar para transacciones. Incluye el dinero base más los depósitos bancarios creados a través del crédito. Físicamente, $M$ es la ``energía efectiva'' o excitada del sistema. A diferencia de $M_0$, $M$ no es constante; fluctúa dinámicamente en función de la actividad crediticia.
+\end{itemize}
+
+La relación entre ambas magnitudes define el nivel de apalancamiento del sistema. Mientras que en los modelos de Dragulescu y Yakovenko $M = M_0$, en una economía real $M \gg M_0$.
+
+\subsection{Mecánica del Banco: El Balance Contable}
+La creación de dinero no es un acto mágico, sino una operación contable que obedece a un principio de conservación de balance. Cuando un banco otorga un préstamo a un agente $i$, no entrega dinero preexistente de una bóveda. En su lugar, el banco expande su balance simultáneamente en ambos lados:
+
+\begin{enumerate}
+    \item \textbf{Activo (+):} El banco adquiere un derecho de cobro (el préstamo) sobre el agente $i$. Esto representa ``dinero negativo'' o deuda para el agente.
+    \item \textbf{Pasivo (-):} El banco crea un depósito a favor del agente $i$. Esto es ``dinero positivo'' nuevo que entra en circulación.
+\end{enumerate}
+
+Este proceso es análogo a la creación de un par partícula-antipartícula (electrón-positrón) a partir del vacío. Si denotamos el dinero del agente como $m_i$, el préstamo induce una transformación:
+\begin{equation}
+    0 \to (+ \Delta m) + (- \Delta m)
+\end{equation}
+La suma neta es cero, pero la cantidad de ``material'' en circulación ha aumentado. El dinero fiduciario moderno es, esencialmente, deuda monetizada.
+
+\subsection{El Sistema de Reserva Fraccionaria}
+Si los bancos pudieran crear préstamos infinitamente, la masa monetaria $M$ divergiría y el valor del dinero colapsaría (hiperinflación). Para evitar esto, existe una ligadura física impuesta por la regulación: el \textbf{coeficiente de caja} o reserva fraccionaria, denotado por $R$ (donde $0 < R \le 1$).
+
+La regla establece que por cada unidad de depósitos $D_{ep}$ que un banco gestiona, debe mantener una fracción $R$ como reservas líquidas $Res$ (dinero base $M_0$):
+\begin{equation}
+    Res \ge R \cdot D_{ep}
+\end{equation}
+
+Esta desigualdad es la restricción fundamental que impide la creación infinita de crédito. Actúa como una ``fuerza restauradora'' o un potencial confinante que limita la expansión del espacio de fases del sistema.
+
+\subsection{El Multiplicador Monetario ($\mu$)}
+A partir del coeficiente $R$, podemos deducir el límite teórico máximo de la masa monetaria. Supongamos un proceso iterativo de préstamos y depósitos en un sistema bancario ideal.
+
+La masa monetaria total $M$ es la suma del dinero base en manos del público (que asumimos nulo para simplificar, todo está bancarizado) y los depósitos creados. Dado que las reservas totales del sistema no pueden exceder la base monetaria disponible ($Res_{total} = M_0$), y sabiendo que en el límite de máxima expansión $Res_{total} = R \cdot M$, obtenemos:
+\begin{equation}
+    M_0 = R \cdot M \implies M = \frac{M_0}{R}
+\end{equation}
+
+Definimos el \textbf{multiplicador monetario} $\mu$ como:
+\begin{equation}
+    \mu = \frac{1}{R}
+\end{equation}
+
+Esto nos lleva a una relación crucial para nuestro modelo microscópico. La cantidad total de dinero crediticio (deuda total) que el sistema puede soportar no es arbitraria. Si $M = M_0 + D_{euda}$, entonces la deuda máxima posible $D_{max}$ está acotada por:
+\begin{equation}
+    M_0 + D_{max} = \frac{M_0}{R} \implies D_{max} = M_0 \left( \frac{1}{R} - 1 \right)
+    \label{eq:deuda_max}
+\end{equation}
+
+Esta ecuación (\ref{eq:deuda_max}) es la que implementaremos como la restricción global no holónoma en nuestra simulación de Monte Carlo. A diferencia del modelo de deuda fija, donde cada agente tiene un límite individual $m_i > -d$, aquí la restricción aplica sobre la suma de todas las deudas del sistema: $\sum_{i \in \text{deudores}} |m_i| \le D_{max}$.

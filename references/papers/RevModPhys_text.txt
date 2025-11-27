@@ -1,0 +1,2833 @@
+
+
+=== PAGE 1 ===
+
+Colloquium: Statistical mechanics of money, wealth, and income
+Victor M. Yakovenko
+Department of Physics, University of Maryland, College Park, Maryland 20742-4111, USA
+J. Barkley Rosser, Jr.
+Department of Economics, James Madison University, Harrisonburg, Virginia 22807, USA
+/H20849Published 2 December 2009/H20850
+This Colloquium reviews statistical models for money, wealth, and income distributions developed in
+the econophysics literature since the late 1990s. By analogy with the Boltzmann-Gibbs distribution of
+energy in physics, it is shown that the probability distribution of money is exponential for certain
+classes of models with interacting economic agents. Alternative scenarios are also reviewed. Data
+analysis of the empirical distributions of wealth and income reveals a two-class distribution. The
+majority of the population belongs to the lower class, characterized by the exponential /H20849“thermal”/H20850
+distribution, whereas a small fraction of the population in the upper class is characterized by the
+power-law /H20849“superthermal”/H20850distribution. The lower part is very stable, stationary in time, whereas the
+upper part is highly dynamical and out of equilibrium.
+DOI: 10.1103/RevModPhys.81.1703 PACS number/H20849s/H20850: 89.65.Gh, 89.75.Da, 05.20./H11002y
+CONTENTS
+I. Historical Introduction 1703
+II. Statistical Mechanics of Money Distribution 1705
+A. The Boltzmann-Gibbs distribution of energy 1705
+B. Conservation of money 1706
+C. The Boltzmann-Gibbs distribution of money 1707
+D. Models with debt 1709
+E. Proportional money transfers and saving propensity 1710
+F. Additive versus multiplicative models 1712
+III. Statistical Mechanics of Wealth Distribution 1713
+A. Models with a conserved commodity 1713
+B. Models with stochastic growth of wealth 1713
+C. Empirical data on money and wealth distributions 1714
+IV . Data and Models for Income Distribution 1715
+A. Empirical data on income distribution 1715
+B. Theoretical models of income distribution 1719
+V . Conclusions 1721
+References 1721
+I. HISTORICAL INTRODUCTION
+This Colloquium article is based on the lectures that
+one of us /H20849V. M . Y./H20850has given during the last nine years,
+when econophysics became a popular subject. Econo-
+physics is a new interdisciplinary research ﬁeld applying
+methods of statistical physics to problems in economics
+and ﬁnance. The term “econophysics” was ﬁrst intro-
+duced by the theoretical physicist Eugene Stanley in
+1995 at the conference Dynamics of Complex Systems ,
+which was held in Kolkata as a satellite meeting to the
+STATPHYS-19 conference in China /H20849Chakrabarti, 2005;
+Carbone et al., 2007/H20850. The term appeared ﬁrst by Stanley
+et al. /H208491996/H20850in the proceedings of the Kolkata confer-
+ence. This work presented a manifesto of the new ﬁeld,
+arguing that “behavior of large numbers of humans /H20849as
+measured, e.g., by economic indices /H20850might conform to
+analogs of the scaling laws that have proved useful in
+describing systems composed of large numbers of inani-
+mate objects” /H20849Stanley et al., 1996/H20850. Soon the ﬁrst econo-
+physics conferences were organized: International Work-
+shop on Econophysics, Budapest, 1997 and International
+Workshop on Econophysics and Statistical Finance , Pal-
+ermo, 1998 /H20849Carbone et al. , 2007 /H20850, and An Introduction
+to Econophysics by Mantegna and Stanley /H208491999/H20850was
+published.
+The term econophysics was introduced by analogy
+with similar terms, such as astrophysics, geophysics, and
+biophysics, which describe applications of physics to dif-
+ferent ﬁelds. Particularly important is the parallel with
+biophysics, which studies living organisms, but they still
+obey the laws of physics. Econophysics does not literally
+apply the laws of physics, such as Newton’s laws or quan-
+tum mechanics, to humans. It uses mathematical meth-
+ods developed in statistical physics to study statistical
+properties of complex economic systems consisting of a
+large number of humans. As such, it may be considered
+as a branch of applied theory of probabilities. However,
+statistical physics is distinctly different from mathemati-
+cal statistics in its focus, methods, and results.
+Originating from physics as a quantitative science,
+econophysics emphasizes quantitative analysis of large
+amounts of economic and ﬁnancial data, which became
+increasingly available with the introduction of comput-
+ers and the internet. Econophysics distances itself from
+the verbose, narrative, and ideological style of political
+economy and is closer to econometrics in its focus.
+Studying mathematical models of a large number of in-
+teracting economic agents, econophysics has much com-
+mon ground with the agent-based modeling and simula-
+tion. Correspondingly, it distances itself from the
+representative-agent approach of traditional economics,
+which by deﬁnition ignores statistical and heterogeneous
+aspects of the economy.
+REVIEWS OF MODERN PHYSICS, VOLUME 81, OCTOBER–DECEMBER 2009
+0034-6861/2009/81/H208494/H20850/1703/H2084923/H20850 ©2009 The American Physical Society1703
+
+=== PAGE 2 ===
+
+Another direction related to econophysics has been
+advocated by Serge Galam since early 1980 under the
+name of sociophysics /H20849Galam, 2004 /H20850, with the ﬁrst ap-
+pearance of the term by Galam et al. /H208491982/H20850. It echoes
+the term “physique sociale” proposed in the nineteenth
+century by Auguste Comte, the founder of sociology.
+Unlike econophysics, the term “sociophysics” did not
+catch on when ﬁrst introduced, but it is returning with
+the popularity of econophysics and active support from
+some physicists /H20849Weidlich, 2000 ; Schweitzer, 2003 ;
+Stauffer, 2004/H20850. While the principles of both ﬁelds have
+much in common, econophysics focuses on the narrower
+subject of economic behavior of humans, where more
+quantitative data are available, whereas sociophysics
+studies a broader range of social issues. The boundary
+between econophysics and sociophysics is not sharp, and
+the two ﬁelds enjoy a good rapport /H20849Chakrabarti,
+Chakraborti, and Chatterjee, 2006 /H20850.
+Historically, statistical mechanics was developed in the
+second half of the nineteenth century by James Clerk
+Maxwell, Ludwig Boltzmann, and Josiah Willard Gibbs.
+These physicists believed in the existence of atoms and
+developed mathematical methods for describing their
+statistical properties. There are interesting connections
+between the development of statistical physics and sta-
+tistics of social phenomena, which were recently high-
+lighted by Philip Ball /H208492002, 2004/H20850.
+Collection and study of “social numbers,” such as the
+rates of death, birth, and marriage, has been growing
+progressively since the seventeenth century /H20849Ball, 2004/H20850.
+The term “statistics” was introduced in the eighteenth
+century to denote these studies dealing with the civil
+“states,” and its practitioners were called “statists.”
+Popularization of social statistics in the nineteenth cen-
+tury is particularly accredited to the Belgian astronomer
+Adolphe Quetelet. Before the 1850s, statistics was con-
+sidered an empirical arm of political economy, but then
+it started to transform into a general method of quanti-
+tative analysis suitable for all disciplines. It stimulated
+physicists to develop statistical mechanics in the second
+half of the nineteenth century.
+Rudolf Clausius started development of the kinetic
+theory of gases, but it was James Clerk Maxwell who
+made a decisive step of deriving the probability distribu-
+tion of velocities of molecules in a gas. Historical studies
+showed /H20849Ball, 2004 /H20850that, in developing statistical me-
+chanics, Maxwell was strongly inﬂuenced and encour-
+aged by the widespread popularity of social statistics at
+the time /H20849Gillispie, 1963 /H20850.
+1 This approach was further
+developed by Ludwig Boltzmann, who was very explicit
+about its origins /H20849Ball, 2004,p .6 9 /H20850:
+“The molecules are like individuals, … and the prop-
+erties of gases only remain unaltered, because the
+number of these molecules, which on the average
+have a given state, is constant.”
+In his book Populäre Schrifen, Boltzmann /H208491905/H20850praised
+Josiah Willard Gibbs for systematic development of sta-
+tistical mechanics. Then, Boltzmann says
+2
+“This opens a broad perspective, if we do not only
+think of mechanical objects. Let’s consider to apply
+this method to the statistics of living beings, society,
+sociology and so forth.”
+It is worth noting that many now-famous economists
+were originally educated in physics and engineering. Vil-
+fredo Pareto earned a degree in mathematical sciences
+and a doctorate in engineering. Working as a civil engi-
+neer, he collected statistics demonstrating that distribu-
+tions of income and wealth in a society follow a power
+law /H20849Pareto, 1897/H20850. He later became a professor of eco-
+nomics at Lausanne, where he replaced Léon Walras,
+also an engineer by education. The inﬂuential American
+economist Irving Fisher was a student of Gibbs. How-
+ever, most of the mathematical apparatus transferred to
+economics from physics was that of Newtonian mechan-
+ics and classical thermodynamics /H20849Mirowski, 1989; Smith
+and Foley, 2008 /H20850. It culminated in the neoclassical con-
+cept of mechanistic equilibrium where the “forces” of
+supply and demand balance each other. The more gen-
+eral concept of statistical equilibrium largely eluded
+mainstream economics.
+With time, both physics and economics became more
+formal and rigid in their specializations, and the social
+origin of statistical physics was forgotten. The situation
+is well summarized by Ball /H208492004/H20850:
+“Today physicists regard the application of statistical
+mechanics to social phenomena as a new and risky
+venture. Few, it seems, recall how the process origi-
+nated the other way around, in the days when physi-
+cal science and social science were the twin siblings of
+a mechanistic philosophy and when it was not in the
+least disreputable to invoke the habits of people to
+explain the habits of inanimate particles.”
+Some physicists and economists attempted to connect
+the two disciplines during the twentieth century. Freder-
+ick Soddy /H208491933/H20850, the Nobel Prize winner in chemistry
+for his work on radioactivity, published the book Wealth,
+Virtual Wealth and Debt , where he argued that the real
+wealth is derived from the energy use in transforming
+raw materials into goods and services, and not from
+monetary transactions. He also warned about dangers of
+excessive debt and related “virtual wealth,” thus antici-
+pating the Great Depression. His ideas were largely ig-
+nored at the time, but resonate today /H20849Deﬁlla, 2007 /H20850.
+The theoretical physicist Ettore Majorana /H208491942/H20850argued
+in favor of applying the laws of statistical physics to so-
+cial phenomena in a paper published after his mysteri-
+ous disappearance. The statistical physicist Elliott Mon-
+troll co-authored the book Introduction to Quantitative
+Aspects of Social Phenomena /H20849Montroll and Badger,
+1V .M.Y. is grateful to Stephen G. Brush for this reference.
+2Cited from Boltzmann /H208492006/H20850. V .M.Y. is grateful to Michael
+E. Fisher for this quote.
+1704 Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 3 ===
+
+1974/H20850. Several economists /H20849Föllmer, 1974; Blume, 1993 ;
+Foley, 1994; Durlauf, 1997/H20850applied statistical physics to
+economic problems. The mathematicians Farjoun and
+Machover /H208491983/H20850argued that many paradoxes in classi-
+cal political economy can be resolved if one adopts a
+probabilistic approach. An early attempt to bring to-
+gether the leading theoretical physicists and economists
+at the Santa Fe Institute was not entirely successful
+/H20849Anderson, Arrow, and Pines, 1988 /H20850. However, by the
+late 1990s, the attempts to apply statistical physics to
+social phenomena ﬁnally coalesced into the robust
+movements of econophysics and sociophysics.
+Current standing of econophysics within the physics
+and economics communities is mixed. Although an entry
+on econophysics has appeared in the New Palgrave Dic-
+tionary of Economics /H20849Rosser, 2008a/H20850, it is fair to say that
+econophysics has not yes been accepted by mainstream
+economics. Nevertheless, a number of open-minded
+nontraditional economists have joined this movement,
+and the number is growing. Under these circumstances,
+econophysicists have most of their papers published in
+physics journals. The journal Physica A: Statistical Me-
+chanics and its Applications has emerged as the leader in
+econophysics publications and has attracted articles
+from some economists. Gradually, reputable economics
+journals are also starting to publish econophysics papers
+/H20849Lux and Sornette, 2002 ; Gabaix et al., 2006; Wyart and
+Bouchaud, 2007/H20850. The mainstream physics community is
+generally sympathetic to econophysics, although it is not
+uncommon for econophysics papers to be rejected on
+the grounds that “it is not physics.” There are regular
+conferences on econophysics, such as Applications of
+Physics in Financial Analysis /H20849sponsored by the Euro-
+pean Physical Society /H20850, Nikkei Econophysics Sympo-
+sium, Econophysics Colloquium , and Econophys-
+Kolkata /H20849Chakrabarti, 2005; Chatterjee, Yarlagadda, and
+Chakrabarti, 2005 /H20850. Econophysics sessions are included
+in the annual meetings of physical societies and statisti-
+cal physics conferences. The overlap with economists is
+the strongest in the ﬁeld of agent-based simulation. Not
+surprisingly, the conference series WEHIA/ESHIA,
+which deals with heterogeneous interacting agents, regu-
+larly includes sessions on econophysics. More informa-
+tion can be found in Farmer, Shubik, and Smith /H208492005/H20850;
+Samanidou et al. /H208492007/H20850; and on the web portal Econo-
+physics Forum, http://www.unifr.ch/econophysics/.
+II. STATISTICAL MECHANICS OF MONEY
+DISTRIBUTION
+When modern econophysics started in the middle of
+1990s, its attention was primarily focused on analysis of
+ﬁnancial markets. Soon after, another direction, closer to
+economics than ﬁnance, has emerged. It studies the
+probability distributions of money, wealth, and income
+in a society and overlaps with the long-standing line of
+research in economics studying inequality in a society.
+3
+Many papers in the economic literature /H20849Gibrat, 1931 ;
+Kalecki, 1945 ; Champernowne, 1953 /H20850use a stochastic
+process to describe dynamics of individual wealth or in-
+come and to derive their probability distributions. One
+might call this a one-body approach because wealth and
+income ﬂuctuations are considered independently for
+each economic agent. Inspired by Boltzmann’s kinetic
+theory of collisions in gases, econophysicists introduced
+an alternative two-body approach, where agents per-
+form pairwise economic transactions and transfer money
+from one agent to another. Actually, this approach was
+pioneered by the sociologist John Angle /H208491986, 1992,
+1993, 1996, 2002/H20850in the 1980s. However, his work was
+largely unknown to econophysicts until it was brought to
+their attention by the economist Thomas Lux /H208492005/H20850.
+Now, Angle’s work is widely cited in econophysics litera-
+ture /H20849Angle, 2006/H20850. Meanwhile, the physicists Ispolatov,
+Krapivsky, and Redner /H208491998/H20850independently introduced
+a statistical model of pairwise money transfer between
+economic agents, which is equivalent to the model of
+Angle. Soon, three inﬂuential papers by Bouchaud and
+Mézard /H208492000/H20850; Chakraborti and Chakrabarti /H208492000/H20850; and
+Dregulescu and Yakovenko /H208492000/H20850appeared and gener-
+ated an expanding wave of follow-up publications. For
+pedagogical reasons, we start reviewing this subject with
+the simplest version of the pairwise money transfer
+models presented in Dregulescu and Yakovenko /H208492000/H20850.
+This model is the most closely related to the traditional
+statistical mechanics, which we review ﬁrst. Then we dis-
+cuss the other models mentioned above, as well as nu-
+merous follow-up papers.
+Interestingly, the study of pairwise money transfer and
+the resulting statistical distribution of money has virtu-
+ally no counterpart in modern economics, so econo-
+physicists initiated a new direction here. Only the search
+theory of money /H20849Kiyotaki and Wright, 1993 /H20850is some-
+what related to it. This theory was an inspiration for the
+early econophysics paper by Bak, Nørrelykke, and Shu-
+bik /H208491999/H20850studying dynamics of money. However, a
+probability distribution of money among the agents was
+only recently obtained within the search-theoretical ap-
+proach by the economist Miguel Molico /H208492006/H20850. His dis-
+tribution is qualitatively similar to the distributions
+found by Angle /H208491986, 1992, 1993, 1996, 2002, 2006
+/H20850and
+by Ispolatov, Krapivsky, and Redner /H208491998/H20850, but its func-
+tional form is unknown because it was obtained only
+numerically.
+A. The Boltzmann-Gibbs distribution of energy
+The fundamental law of equilibrium statistical me-
+chanics is the Boltzmann-Gibbs distribution. It states
+that the probability P/H20849/H9280/H20850of ﬁnding a physical system or
+3See, for example, Pareto /H208491897/H20850; Gibrat /H208491931/H20850; Kalecki
+/H208491945/H20850; Champernowne /H208491953/H20850; Kakwani /H208491980/H20850; Champer-
+nowne and Cowell /H208491998/H20850; Atkinson and Bourguignon /H208492000/H20850;
+Piketty and Saez /H208492003/H20850; Atkinson and Piketty /H208492007/H20850.
+1705Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 4 ===
+
+subsystem in a state with the energy /H9280is given by the
+exponential function
+P/H20849/H9280/H20850= ce−/H9280/T, /H208491/H20850
+where T is the temperature and c is a normalizing con-
+stant /H20849Wannier, 1987/H20850. Here we set the Boltzmann con-
+stant kB to unity by choosing the energy units for mea-
+suring the physical temperature T. Then, the expectation
+value of any physical variable x can be obtained as
+/H20855x/H20856=
+/H20858
+k
+xke−/H9280k/T
+/H20858
+k
+e−/H9280k/T
+, /H208492/H20850
+where the sum is taken over all states of the system.
+Temperature is equal to the average energy per particle
+T/H11011/H20855/H9280/H20856, up to a numerical coefﬁcient of the order of 1.
+Equation /H208491/H20850can be derived in different ways /H20849Wan-
+nier, 1987/H20850. All derivations involve the two main ingre-
+dients: statistical character of the system and conserva-
+tion of energy /H9280. One of the shortest derivations can be
+summarized as follows. We divide the system into two
+/H20849generally unequal /H20850parts. Then, the total energy is the
+sum of the parts
+/H9280=/H92801 +/H92802, whereas the probability is the
+product of probabilities P/H20849/H9280/H20850=P/H20849/H92801/H20850P/H20849/H92802/H20850. The only solu-
+tion of these two equations is the exponential function
+/H208491/H20850.
+A more sophisticated derivation, proposed by Boltz-
+mann, uses the concept of entropy. We consider N par-
+ticles with the total energy E. Let us divide the energy
+axis into small intervals /H20849bins/H20850of width /H9004
+/H9280and count the
+number of particles Nk having the energies from /H9280k to
+/H9280k +/H9004/H9280. The ratio Nk /N=Pk gives the probability for a
+particle to have the energy /H9280k. We now calculate the
+multiplicity W, which is the number of permutations of
+the particles between different energy bins such that the
+occupation numbers of the bins do not change. This
+quantity is given by the combinatorial formula in terms
+of the factorials
+W = N!
+N1!N2!N3!... . /H208493/H20850
+The logarithm of multiplicity is called the entropy S
+=ln W. In the limit of large numbers, the entropy per
+particle can be written in the following form using the
+Stirling approximation for the factorials
+S
+N =− /H20858
+k
+Nk
+N ln/H20873
+Nk
+N /H20874=− /H20858
+k
+Pk ln Pk. /H208494/H20850
+Now we want to ﬁnd what distribution of particles
+among different energy states has the highest entropy,
+i.e., the highest multiplicity, provided the total energy of
+the system E=/H20858
+kNk/H9280k has a ﬁxed value. Solution of this
+problem can be easily obtained using the method of
+Lagrange multipliers /H20849Wannier, 1987/H20850, and the answer is
+given by the exponential distribution /H208491/H20850.
+The same result can be also derived from the ergodic
+theory, which says that the many-body system occupies
+all possible states of a given total energy with equal
+probabilities. Then it is straightforward to show /H20849López-
+Ruiz et al., 2008/H20850that the probability distribution of the
+energy of an individual particle is given by Eq. /H208491/H20850.
+B. Conservation of money
+The derivations outlined in Sec. II.A are very general
+and only use the statistical character of the system and
+the conservation of energy. As a result, one may expect
+that the exponential Boltzmann-Gibbs distribution /H208491/H20850
+would apply to other statistical systems with a conserved
+quantity.
+The economy is a big statistical system with millions
+of participating agents, so it is a promising target for
+applications of statistical mechanics. Is there a con-
+served quantity in the economy? Dregulescu and Yak-
+ovenko /H208492000/H20850argued that such a conserved quantity is
+money m. Indeed, the ordinary economic agents can
+only receive money from and give money to other
+agents. They are not permitted to “manufacture” money,
+e.g., to print dollar bills. Consider an economic transac-
+tion between agents i and j. When the agent i pays
+money /H9004m to the agent j for some goods or services, the
+money balances of the agents change as follows:
+m
+i →mi/H11032= mi − /H9004m,
+mj →mj/H11032= mj + /H9004m. /H208495/H20850
+The total amount of money of the two agents before and
+after transaction remains the same,
+mi + mj = mi/H11032+ mj/H11032, /H208496/H20850
+i.e., there is a local conservation law for money. The rule
+/H208495/H20850for the transfer of money is analogous to the transfer
+of energy from one molecule to another in molecular
+collisions in a gas, and Eq. /H208496/H20850is analogous to conserva-
+tion of energy in such collisions. Conservative models of
+this kind are also studied in the economic literature
+/H20849Kiyotaki and Wright, 1993 ; Molico, 2006/H20850.
+We emphasize that, in the model of Dregulescu and
+Yakovenko /H208492000/H20850/H20851as in the economic models of Kiyo-
+taki and Wright /H208491993/H20850; Molico /H208492006/H20850/H20852, the transfer of
+money from one agent to another represents payment
+for goods and services in a market economy. However,
+the model of Dregulescu and Yakovenko /H208492000/H20850only
+keeps track of money ﬂow, and does not keep track of
+what goods and service are delivered. One reason for
+this is that many goods, e.g., food and other supplies,
+and most services, e.g., getting a haircut or going to a
+movie, are not tangible and disappear after consump-
+tion. Because they are not conserved, and also because
+they are measured in different physical units, it is not
+very practical to keep track of them. In contrast, money
+is measured in the same unit /H20849within a given country
+with a single currency/H20850and is conserved in local transac-
+tions /H208496/H20850, so it is straightforward to keep track of money
+ﬂow. It is also important to realize that an increase in
+material production does not produce an automatic in-
+1706 Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 5 ===
+
+crease in money supply. The agents can grow apples on
+trees, but cannot grow money on trees. Only a central
+bank has the monopoly of changing the monetary base
+M
+b /H20849McConnell and Brue, 1996/H20850. /H20849Debt and credit issues
+are discussed separately in Sec. II.D./H20850
+Unlike ordinary economic agents, a central bank or a
+central government can inject money into the economy,
+thus changing the total amount of money in the system.
+This process is analogous to an inﬂux of energy into a
+system from external sources, e.g., the Earth receives
+energy from the Sun. Dealing with these situations,
+physicists start with an idealization of a closed system in
+thermal equilibrium and then generalize to an open sys-
+tem subject to an energy ﬂux. As long as the rate of
+money inﬂux from central sources is slow compared with
+relaxation processes in the economy and does not cause
+hyperinﬂation, the system is in quasistationary statistical
+equilibrium with slowly changing parameters. This situ-
+ation is analogous to heating a kettle on a gas stove
+slowly, where the kettle has a well-deﬁned, but slowly
+increasing, temperature at any moment of time. A ﬂux
+of money may be also produced by international trans-
+fers across the boundaries of a country. This process in-
+volves complicated issues of multiple currencies in the
+world and their exchange rates /H20849McCauley, 2008/H20850. Here
+we use an idealization of a closed economy for a single
+country with a single currency. Such an idealization is
+common in economic literature. For example, in the
+Handbook of Monetary Economics /H20849Friedman and
+Hahn, 1990 /H20850, only the last chapter out of 23 chapters
+deals with an open economy.
+Another potential problem with conservation of
+money is debt. This issue will be discussed in Sec. II.D.
+As a starting point, Dregulescu and Yakovenko /H208492000/H20850
+considered simple models, where debt is not permitted,
+which is also a common idealization in some economic
+literature /H20849Kiyotaki and Wright, 1993 ; Molico, 2006 /H20850.
+This means that money balances of the agents cannot go
+below zero: m
+i /H333560 for all i. Transaction /H208495/H20850takes place
+only when an agent has enough money to pay the price:
+mi /H33356/H9004m, otherwise the transaction does not take place.
+If an agent spends all the money, the balance drops to
+zero mi =0, so the agent cannot buy any goods from
+other agents. However, this agent can still receive money
+from other agents for delivering goods or services to
+them. In real life, money balance dropping to zero is not
+at all unusual for people who live from paycheck to pay-
+check.
+Enforcement of the local conservation law /H208496/H20850is the
+key feature for successful functioning of money. If the
+agents were permitted to “manufacture” money, they
+would be printing money and buying all goods for noth-
+ing, which would be a disaster. The physical medium of
+money is not essential here, as long as the local conser-
+vation law is enforced. The days of gold standard are
+long gone, so money today is truly the ﬁat money, de-
+clared to be money by the central bank. Money may be
+in the form of paper currency, but today it is more often
+represented by digits on computerized bank accounts.
+The local conservation law /H208496/H20850is consistent with the fun-
+damental principles of accounting, whether in the single-
+entry or the double-entry form. More discussion of
+banks, debt, and credit will be given in Sec. II.D. How-
+ever, the macroeconomic monetary policy issues, such as
+money supply and money demand /H20849Friedman and Hahn,
+1990/H20850, are outside of the scope of this paper. Our goal is
+to investigate the probability distribution of money
+among economic agents. For this purpose, it is appropri-
+ate to make the simplifying macroeconomic idealiza-
+tions, as described above, in order to ensure overall sta-
+bility of the system and existence of statistical
+equilibrium in the model. The concept of “equilibrium”
+is a very common idealization in economic literature,
+even though the real economies might never be in equi-
+librium. Here we extend this concept to a statistical
+equilibrium, which is characterized by a stationary prob-
+ability distribution of money P/H20849m/H20850, as opposed to a me-
+chanical equilibrium, where the “forces” of demand and
+supply match.
+C. The Boltzmann-Gibbs distribution of money
+Having recognized the principle of local money con-
+servation, Dregulescu and Yakovenko /H208492000/H20850argued
+that the stationary distribution of money P/H20849m/H20850should be
+given by the exponential Boltzmann-Gibbs function
+analogous to Eq. /H208491/H20850,
+P/H20849m/H20850= ce
+−m/Tm. /H208497/H20850
+Here c is a normalizing constant and Tm is the “money
+temperature,” which is equal to the average amount of
+money per agent T=/H20855m/H20856=M/N, where M is the total
+money and N is the number of agents. 4
+To verify this conjecture, Dregulescu and Yakovenko
+/H208492000/H20850performed agent-based computer simulations of
+money transfers between agents. Initially all agents were
+given the same amount of money, say, $1000. Then, a
+pair of agents /H20849i,j/H20850was randomly selected, the amount
+/H9004m was transferred from one agent to another, and the
+process was repeated many times. Time evolution of the
+probability distribution of money P/H20849m/H20850have been given
+by Chen and Yakovenko /H208492007/H20850and Wright /H208492007/H20850. After
+a transitory period, money distribution converges to the
+stationary form shown in Fig. 1. As expected, the distri-
+bution is well ﬁtted by the exponential function /H208497/H20850.
+Several different rules for /H9004m were considered by
+Dregulescu and Yakovenko /H208492000/H20850. In one model, the
+transferred amount was ﬁxed to a constant /H9004m=$1 .
+Economically, it means that all agents were selling their
+products for the same price /H9004m= $1. Computer anima-
+tion /H20849Chen and Yakovenko, 2007/H20850showed that the initial
+distribution of money ﬁrst broadens to a symmetric
+Gaussian curve, characteristic for a diffusion process.
+Then, the distribution starts to pile up around the m=0
+state, which acts as the impenetrable boundary because
+4Because debt is not permitted in this model, we have M
+=Mb, where Mb is the monetary base /H20849McConnell and Brue,
+1996/H20850.
+1707Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 6 ===
+
+of the imposed condition m/H333560. As a result, P/H20849m/H20850be-
+comes skewed /H20849asymmetric/H20850and eventually reaches the
+stationary exponential shape, as shown in Fig. 1. The
+boundary at m=0 is analogous to the ground-state en-
+ergy in statistical physics. Without this boundary condi-
+tion, the probability distribution of money would not
+reach a stationary state. Computer animations /H20849Chen
+and Yakovenko, 2007 ; Wright, 2007 /H20850also showed how
+the entropy of money distribution, deﬁned as S/N
+=− /H20858
+kP/H20849mk/H20850ln P/H20849mk/H20850, grows from the initial value S=0,
+where all agents have the same money, to the maximal
+value at the statistical equilibrium.
+While the model with /H9004m=1 is very simple and in-
+structive, it is not realistic, because all prices are taken
+to be the same. In another model considered by Dre-
+gulescu and Yakovenko /H208492000/H20850, /H9004m in each transaction is
+taken to be a random fraction of the average amount of
+money per agent, i.e., /H9004m=
+/H9263/H20849M/N/H20850, where /H9263is a uni-
+formly distributed random number between 0 and 1.
+The random distribution of /H9004m is supposed to represent
+the wide variety of prices for different products in the
+real economy. It reﬂects the fact that agents buy and
+consume many different types of products, some of them
+simple and cheap, some sophisticated and expensive.
+Moreover, different agents like to consume these prod-
+ucts in different quantities, so there is a variation in the
+paid amounts /H9004m, even when the unit price of the same
+product is constant. Computer simulation of this model
+produces exactly the same stationary distribution /H208497/H20850,a s
+in the ﬁrst model. Computer animation for this model is
+also given by Chen and Yakovenko /H208492007/H20850.
+The ﬁnal distribution is universal despite different
+rules for /H9004m. To amplify this point further, Dregulescu
+and Yakovenko /H208492000/H20850also considered a toy model,
+where /H9004m was taken to be a random fraction of the
+average amount of money of the two agents: /H9004m=
+/H9263/H20849mi
++mj/H20850/2. This model produced the same stationary distri-
+bution /H208497/H20850as the two other models.
+The models of pairwise money transfer are attractive
+in their simplicity, but they represent a rather primitive
+market. Modern economy is dominated by big ﬁrms,
+which consist of many agents, so Dregulescu and Yak-
+ovenko /H208492000/H20850also studied a model with ﬁrms. One
+agent at a time is appointed to become a “ﬁrm.” The
+ﬁrm borrows capital K from another agent and returns it
+with interest hK, hires L agents and pays them wages
+/H9275,
+manufactures Q items of a product, sells them to Q
+agents at a price p, and receives proﬁt F=pQ − /H9275L− hK.
+All of these agents are randomly selected. The param-
+eters of the model are optimized following a procedure
+from economics textbooks /H20849McConnell and Brue, 1996 /H20850.
+The aggregate demand-supply curve for the product is
+given by p/H20849Q/H20850=
+v/Q/H9257, where Q is the quantity consum-
+ers would buy at the price p and /H9257and v are some pa-
+rameters. The production function of the ﬁrm has the
+traditional Cobb-Douglas form Q/H20849L,K/H20850=L/H9273K1−/H9273, where
+/H9273is a parameter. Then the proﬁt of the ﬁrm F is maxi-
+mized with respect to K and L. The net result of the ﬁrm
+activity is a many-body transfer of money, which still
+satisﬁes the conservation law. Computer simulation of
+this model generates the same exponential distribution
+/H208497/H20850, independently of the model parameters. The reasons
+for the universality of the Boltzmann-Gibbs distribution
+and its limitations are discussed in Sec. II.F.
+After the paper by Dregulescu and Yakovenko /H208492000/H20850
+appeared, the Italian econophysicists Patriarca et al.
+/H208492005/H20850found that similar ideas had been published ear-
+lier in obscure Italian journals by Eleonora Bennati
+/H208491988, 1993/H20850. It was proposed to call these models the
+Bennati-Dregulescu-Yakovenko game /H20849Scalas et al. ,
+2006; Garibaldi et al., 2007/H20850. The Boltzmann distribution
+was independently applied to social sciences by the
+physicist Jürgen Mimkes /H208492000/H20850and by Mimkes and Wil-
+lis /H208492005/H20850using the Lagrange principle of maximization
+with constraints. The exponential distribution of money
+was also found by the economist Martin Shubik /H208491999/H20850
+using a Markov chain approach to strategic market
+games. A long time ago, Benoit Mandelbrot /H208491960/H20850ob-
+served
+“There is a great temptation to consider the ex-
+changes of money which occur in economic interac-
+tion as analogous to the exchanges of energy which
+occur in physical shocks between gas molecules.”
+He realized that this process should result in the expo-
+nential distribution, by analogy with the barometric dis-
+tribution of density in the atmosphere. However, he dis-
+carded this idea, because it does not produce the Pareto
+power law, and proceeded to study the stable Lévy dis-
+tributions. Ironically, the actual economic data, dis-
+cussed in Secs. III.C and IV .A, do show the exponential
+distribution for the majority of the population. More-
+over, the data have a ﬁnite variance, so the stable Lévy
+0 1000 2000 3000 4000 5000 60000
+2
+4
+6
+8
+10
+12
+14
+16
+18
+Money,m
+Probability,P(m)
+N=500,M=5*105,time=4*105.
+〈m〉,T
+0 1000 2000 30000
+1
+2
+3
+Money,m
+logP(m)
+FIG. 1. /H20849Color online/H20850Histogram and points: Stationary prob-
+ability distribution of money P/H20849m/H20850obtained in agent-based
+computer simulations. Solid curves: Fits to the Boltzmann-
+Gibbs law /H208497/H20850. Vertical line: The initial distribution of money.
+From Dregulescu and Yakovenko, 2000 .
+1708 Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 7 ===
+
+distributions are not applicable because of their inﬁnite
+variance.
+D. Models with debt
+We now discuss how the results change when debt is
+permitted.5 From the standpoint of individual economic
+agents, debt may be considered as negative money.
+When an agent borrows money from a bank /H20849considered
+here as a big reservoir of money /H20850,
+6 the cash balance of
+the agent /H20849positive money/H20850increases, but the agent also
+acquires a debt obligation /H20849negative money/H20850, so the total
+balance /H20849net worth/H20850of the agent remains the same. Thus,
+the act of borrowing money still satisﬁes a generalized
+conservation law of the total money /H20849net worth/H20850, which
+is now deﬁned as the algebraic sum of positive /H20849cash M/H20850
+and negative /H20849debt D/H20850contributions: M− D=M
+b. After
+spending some cash in binary transactions /H208495/H20850, the agent
+still has the debt obligation /H20849negative money/H20850, so the to-
+tal money balance mi of the agent /H20849net worth/H20850becomes
+negative. We see that the boundary condition mi /H333560, dis-
+cussed in Sec. II.B, does not apply when debt is permit-
+ted, so m=0 is not the ground state any more. The con-
+sequence of permitting debt is not a violation of the
+conservation law /H20849which is still preserved in the general-
+ized form for net worth /H20850, but a modiﬁcation of the
+boundary condition by permitting agents to have nega-
+tive balances m
+i /H110210 of net worth. A more detailed dis-
+cussion of positive and negative money and the book-
+keeping accounting from the econophysics point of view
+was given by the physicist Dieter Braun /H208492001/H20850and Fis-
+cher and Braun /H208492003a, 2003b/H20850.
+Now we can repeat the simulation described in Sec.
+II.C without the boundary condition m/H333560 by allowing
+agents to go into debt. When an agent needs to buy a
+product at a price /H9004m exceeding his money balance m
+i,
+the agent is now permitted to borrow the difference
+from a bank and, thus, to buy the product. As a result of
+this transaction, the new balance of the agent becomes
+negative: m
+i/H11032=mi − /H9004m/H110210. Notice that the local conser-
+vation laws /H208495/H20850and /H208496/H20850are still satisﬁed, but they involve
+negative values of m. If the simulation is continued fur-
+ther without any restrictions on the debt of the agents,
+the probability distribution of money P/H20849m/H20850never stabi-
+lizes, and the system never reaches a stationary state. As
+time goes on, P/H20849m/H20850keeps spreading in a Gaussian man-
+ner unlimitedly toward m=+ /H11009and m=− /H11009. Because of
+the generalized conservation law discussed above, the
+ﬁrst moment /H20855m/H20856=Mb /N of the algebraically deﬁned
+money m remains constant. It means that some agents
+become richer with positive balances m/H110220 at the ex-
+pense of other agents going further into debt with nega-
+tive balances m/H110210, so that M=Mb +D.
+Common sense, as well as the experience with the cur-
+rent ﬁnancial crisis, tells us that an economic system can-
+not be stable if unlimited debt is permitted.
+7 In this case,
+agents can buy any goods without producing anything in
+exchange by simply going into unlimited debt. Arguably,
+the current ﬁnancial crisis was caused by the enormous
+debt accumulation in the system, triggered by subprime
+mortgages and ﬁnancial derivatives based on them. A
+widely expressed opinion is that the current crisis is not
+the problem of liquidity, i.e., a temporary difﬁculty in
+cash ﬂow, but the problem of insolvency, i.e., the inher-
+ent inability of many participants pay back their debts.
+Detailed discussion of the current economic situation
+is not a subject of this paper. Returning to the idealized
+model of money transfers, one would need to impose
+some sort of modiﬁed boundary conditions in order to
+prevent unlimited growth of debt and to ensure overall
+stability of the system. Dregulescu and Yakovenko
+/H208492000/H20850considered a simple model where the maximal
+debt of each agent is limited to a certain amount m
+d.
+This means that the boundary condition mi /H333560 is now
+replaced by the condition mi /H33356−md for all agents i. Set-
+ting interest rates on borrowed money to be zero for
+simplicity, Dregulescu and Yakovenko /H208492000/H20850performed
+computer simulations of the models described in Sec.
+II.C with the new boundary condition. The results are
+shown in Fig. 2. Not surprisingly, the stationary money
+distribution again has an exponential shape, but now
+with the new boundary condition at m=− m
+d and the
+higher money temperature Td =md +Mb /N. By allowing
+agents to go into debt up to md, we effectively increase
+5The ideas presented here are similar to Soddy /H208491933/H20850.
+6Here we treat the bank as being outside of the system con-
+sisting of ordinary agents, because we are interested in money
+distribution among these agents. The debt of agents is an asset
+for the bank, and deposits of cash into the bank are liabilities
+of the bank /H20849McConnell and Brue, 1996 /H20850. We do not go into
+these details in order to keep our presentation simple. For
+further discussion, see Keen /H208492008/H20850.
+7In qualitatively agreement with the conclusions by McCau-
+ley /H208492008/H20850.
+0 2000 4000 6000 80000
+2
+4
+6
+8
+10
+12
+14
+16
+18
+Money,m
+Probability,P(m)
+N=500,M=5*105,time=4*105.
+Modelwithoutdebt,T=1000
+Modelwithdebt,T=1800
+FIG. 2. /H20849Color online/H20850Histograms: Stationary distributions of
+money with and without debt. The debt is limited to md =800.
+Solid curves: Fits to the Boltzmann-Gibbs laws with the
+“money temperatures” T
+m =1800 and 1000. From Dregulescu
+and Yakovenko, 2000.
+1709Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 8 ===
+
+the amount of money available to each agent by md.
+Money temperature, which is equal to the average
+amount of effectively available money per agent, in-
+creases correspondingly.
+Xi, Ding, and Wang /H208492005/H20850considered another, more
+realistic boundary condition, where a constraint is im-
+posed not on the individual debt of each agent, but on
+the total debt of all agents in the system. This is accom-
+plished via the required reserve ratio R, which is ex-
+plained below /H20849McConnell and Brue, 1996 /H20850. Banks are
+required by law to set aside a fraction R of the money
+deposited into bank accounts, whereas the remaining
+fraction 1− R can be loaned further. If the initial amount
+of money in the system /H20849the money base /H20850is M
+b, then
+with repeated loans and borrowing the total amount of
+positive money available to the agents increases to M
+=Mb /R, where the factor 1/ R is the money multiplier
+/H20849McConnell and Brue, 1996 /H20850. This is how “banks create
+money.” Where does this extra money come from? It
+comes from the increase in the total debt in the system.
+The maximal total debt is given by D=M
+b /R− Mb and is
+limited by the factor R. When the debt is maximal, the
+total amounts of positive, Mb /R, and negative, Mb/H208491
+− R/H20850/R, money circulate among the agents in the system,
+so there are two constraints in the model considered by
+Xi, Ding, and Wang /H208492005/H20850. Thus, we expect to see the
+exponential distributions of positive and negative money
+characterized by two different temperatures: T
++
+=Mb /RN and T− =Mb/H208491− R/H20850/RN. This is exactly what
+was found in computer simulations by Xi, Ding, and
+Wang /H208492005/H20850, as shown in Fig. 3. Similar two-sided dis-
+tributions were also found by Fischer and Braun /H208492003a/H20850.
+However, in reality, the reserve requirement is not ef-
+fective in stabilizing total debt in the system, because it
+applies only to deposits from general public, but not
+from corporations /H20849O’Brien, 2007/H20850.
+8 Moreover, there are
+alternative instruments of debt, including derivatives
+and various unregulated “ﬁnancial innovations.” As a
+result, the total debt is not limited in practice and some-
+times can reach catastrophic proportions. Here we dis-
+cuss several models with nonstationary debt. Thus far
+we did not consider the interest rates. Dregulescu and
+Yakovenko /H208492000/H20850studied a simple model with different
+interest rates for deposits into and loans from a bank.
+Computer simulations found that money distribution
+among the agents is still exponential, but the money
+temperature slowly changes in time. Depending on the
+choice of parameters, the total amount of money in cir-
+culation either increases or decreases in time. A more
+sophisticated macroeconomic model was studied by the
+economist Steve Keen /H208491995, 2000/H20850. He found that one
+of the regimes is the debt-induced breakdown, where all
+economic activity stops under the burden of heavy debt
+and cannot be restarted without a “debt moratorium.”
+The interest rates were ﬁxed in these models and not
+adjusted self-consistently. Cockshott and Cottrell /H208492008/H20850
+proposed a mechanism, where the interest rates are set
+to cover probabilistic withdrawals of deposits from a
+bank. In an agent-based simulation of the model, Cock-
+shott and Cottrell /H208492008/H20850found that money supply ﬁrst
+increases up to a certain limit, and then the economy
+experiences a spectacular crash under the weight of ac-
+cumulated debt. Further studies along these lines would
+be very interesting. In the rest of the paper, we review
+various models without debt proposed in literature.
+E. Proportional money transfers and saving propensity
+In the models of money transfer discussed in Sec. II.C,
+the transferred amount /H9004m is typically independent of
+the money balances of the agents involved. A different
+model was introduced in physics literature earlier by
+Ispolatov, Krapivsky, and Redner /H208491998/H20850and called the
+multiplicative asset exchange model. This model also
+satisﬁes the conservation law, but the transferred
+amount of money is a ﬁxed fraction
+/H9253of the payer’s
+money in Eq. /H208495/H20850,
+/H9004m = /H9253mi. /H208498/H20850
+The stationary distribution of money in this model, com-
+pared in Fig. 4 with an exponential function, is similar,
+but not exactly equal, to the Gamma distribution,
+P/H20849m/H20850= cm/H9252e−m/T. /H208499/H20850
+Equation /H208499/H20850differs from Eq. /H208497/H20850by the power-law pref-
+actor m/H9252. From the Boltzmann kinetic equation /H20849dis-
+cussed in Sec. II.F/H20850, Ispolatov, Krapivsky, and Redner
+/H208491998/H20850derived a formula relating the parameters /H9253and /H9252
+in Eqs. /H208498/H20850and /H208499/H20850,
+/H9252=−1−l n2 / l n /H208491− /H9253/H20850. /H2084910/H20850
+When payers spend a relatively small fraction of their
+money /H9253/H110211/2, Eq. /H2084910/H20850gives /H9252/H110220. In this case, the
+population with low money balances is reduced, and
+P/H208490/H20850=0, as shown in Fig. 4.
+The economist Thomas Lux /H208492005/H20850brought to the at-
+tention of physicists that essentially the same model,
+8Australia does not have reserve requirements, but China ac-
+tively uses reserve requirements as a tool of monetary policy.
+FIG. 3. The stationary distribution of money for the required
+reserve ratio R=0.8. The distribution is exponential for posi-
+tive and negative money with different “temperatures” T+ and
+T−, as illustrated by the inset on log-linear scale. From Xi,
+Ding, and Wang, 2005 .
+1710 Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 9 ===
+
+called the inequality process, had been introduced and
+studied much earlier by the sociologist John Angle
+/H208491986, 1992, 1993, 1996, 2002/H20850, see also Angle /H208492006/H20850for
+additional references. While Ispolatov, Krapivsky, and
+Redner /H208491998/H20850did not give much justiﬁcation for the
+proportionality law /H208498/H20850, Angle /H208491986/H20850connected this rule
+with the surplus theory of social stratiﬁcation /H20849Engels,
+1972/H20850, which argued that inequality in human society de-
+velops when people can produce more than necessary
+for minimal subsistence. This additional wealth /H20849surplus/H20850
+can be transferred from original producers to other
+people, thus generating inequality. In the ﬁrst paper by
+Angle /H208491986/H20850, the parameter
+/H9253was randomly distributed,
+and another parameter /H9254gave a higher probability of
+winning to the agent with the higher money balance in
+Eq. /H208495/H20850. However, in the following papers, he simpliﬁed
+the model to a ﬁxed
+/H9253/H20849denoted as /H9275by Angle /H20850and
+equal probabilities of winning for higher- and lower-
+balance agents, which makes it completely equivalent to
+the model of Ispolatov, Krapivsky, and Redner /H208491998/H20850.
+Angle /H208492002, 2006/H20850also considered a model where
+groups of agents have different values of
+/H9253, simulating
+the effect of education and other “human capital.” All
+of these models generate a Gamma-like distribution,
+well approximated by Eq. /H208499/H20850.
+Another model with an element of proportionality
+was proposed by Chakraborti and Chakrabarti /H208492000/H20850.
+9
+In this model, the agents set aside /H20849save/H20850some fraction
+of their money /H9261mi, whereas the rest of their money
+balance /H208491− /H9261/H20850mi becomes available for random ex-
+changes. Thus, the rule of exchange /H208495/H20850becomes
+mi/H11032= /H9261mi + /H9264/H208491− /H9261/H20850/H20849mi + mj/H20850,
+mj/H11032= /H9261mj + /H208491− /H9264/H20850/H208491− /H9261/H20850/H20849mi + mj/H20850. /H2084911/H20850
+Here the coefﬁcient /H9261is called the saving propensity and
+the random variable /H9264is uniformly distributed between 0
+and 1. It was pointed out by Angle /H208492006/H20850that, by the
+change in notation /H9261→/H208491− /H9253/H20850, Eq. /H2084911/H20850can be trans-
+formed to the same form as Eq. /H208498/H20850, if the random vari-
+able /H9264takes only discrete values 0 and 1. Computer
+simulations by Chakraborti and Chakrabarti /H208492000/H20850of
+the model /H2084911/H20850found a stationary distribution close to
+the Gamma distribution /H208499/H20850. It was shown that the pa-
+rameter /H9252is related to the saving propensity /H9261by /H9252
+=3 /H9261//H208491− /H9261/H20850/H20849Patriarca, Chakraborti, and Kaski, 2004a ,
+2004b; Patriarca et al. , 2005 ; Repetowicz, Hutzler, and
+Richmond, 2005 /H20850. For /H9261/HS110050, agents always keep some
+money, so their balances never drop to zero, and P/H208490/H20850
+=0, whereas for /H9261=0 the distribution becomes exponen-
+tial.
+In the subsequent papers by the Kolkata school
+/H20849Chakrabarti, 2005/H20850and related papers, the case of ran-
+dom saving propensity was studied. In these models, the
+agents are assigned random parameters /H9261drawn from a
+uniform distribution between 0 and 1 /H20849Chatterjee,
+Chakrabarti, and Manna, 2004 /H20850. It was found that this
+model produces a power-law tail P/H20849m/H20850/H110081/ m2 at high m.
+The reasons for stability of this law were understood
+using the Boltzmann kinetic equation /H20849Chatterjee,
+Chakrabarti, and Stinchcombe, 2005 ; Das and Yarla-
+gadda, 2005; Repetowicz, Hutzler, and Richmond, 2005/H20850,
+but most elegantly in the mean-ﬁeld theory /H20849Mohanty,
+2006; Bhattacharyya, Chatterjee, and Chakrabarti, 2007 ;
+Chatterjee and Chakrabarti, 2007 /H20850. The fat tail origi-
+nates from the agents whose saving propensity is close to
+1, who hoard money and do not give it back /H20849Patriarca et
+al., 2005; Patriarca, Chakraborti, and Germano, 2006/H20850.A
+more rigorous mathematical treatment of the problem
+was given by Düring and Toscani /H208492007/H20850; Düring, Mat-
+thes, and Toscani /H208492008/H20850; Matthes and Toscani /H208492008/H20850.
+An interesting matrix formulation of the problem was
+given by Gupta /H208492006/H20850. Relaxation rate in the money
+transfer models was studied by Patriarca et al. /H208492007/H20850;
+Düring, Matthes, and Toscani /H208492008/H20850; Gupta /H208492008/H20850.D re-
+gulescu and Yakovenko /H208492000/H20850considered a model with
+taxation, which also has an element of proportionality.
+The Gamma distribution was also studied for conserva-
+tive models within a simple Boltzmann approach by Fer-
+rero /H208492004/H20850and, using more complicated rules of ex-
+change motivated by political economy, by Scafetta,
+Picozzi, and West /H208492004a, 2004b/H20850. Independently, the
+economist Miguel Molico /H208492006
+/H20850studied conservative
+exchange models where agents bargain over prices in
+their transactions. He found stationary Gamma-like dis-
+tributions of money in numerical simulations of these
+models.
+9This paper originally appeared as a follow-up e-print cond-
+mat/0004256 on the e-print cond-mat/0001432 by Dregulescu
+and Yakovenko /H208492000/H20850.
+0 1000 2000 3000 4000 50000
+2
+4
+6
+8
+10
+12
+14
+16
+Money,m
+Probability,P(m)
+N=500,M=5*105,α=1/3.
+FIG. 4. /H20849Color online /H20850Histogram: Stationary probability dis-
+tribution of money in the multiplicative random exchange
+model /H208498/H20850for
+/H9253=1/3. Solid curve: The exponential Boltzmann-
+Gibbs law. From Dregulescu and Yakovenko, 2000 .
+1711Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 10 ===
+
+F. Additive versus multiplicative models
+The stationary distribution of money /H208499/H20850for the mod-
+els of Sec. II.E is different from the simple exponential
+formula /H208497/H20850found for the models of Sec. II.C. The origin
+of this difference can be understood from the Boltz-
+mann kinetic equation /H20849Lifshitz and Pitaevskii, 1981 ;
+Wannier, 1987/H20850. This equation describes time evolution
+of the distribution function P/H20849m/H20850due to pairwise inter-
+actions,
+dP/H20849m/H20850
+dt = /H20885/H20885/H20853− f/H20851m,m/H11032/H20852→/H20851m−/H9004,m/H11032+/H9004/H20852P/H20849m/H20850P/H20849m/H11032/H20850
++ f/H20851m−/H9004,m/H11032+/H9004/H20852→/H20851m,m/H11032/H20852
+/H11003P/H20849m − /H9004/H20850P/H20849m/H11032+ /H9004/H20850/H20854dm/H11032d/H9004. /H2084912/H20850
+Here f/H20851m,m/H11032/H20852→/H20851m−/H9004,m/H11032+/H9004/H20852is the probability of transferring
+money /H9004from an agent with money m to an agent with
+money m/H11032per unit time. This probability, multiplied by
+the occupation numbers P/H20849m/H20850and P/H20849m/H11032/H20850, gives the rate
+of transitions from the state /H20851m,m/H11032/H20852to the state /H20851m
+− /H9004,m/H11032+/H9004/H20852. The ﬁrst term in Eq. /H2084912/H20850gives the depopu-
+lation rate of the state m. The second term in Eq. /H2084912/H20850
+describes the reversed process, where the occupation
+number P/H20849m/H20850increases. When the two terms are equal,
+the direct and reversed transitions cancel each other sta-
+tistically, and the probability distribution is stationary:
+dP/H20849m/H20850/dt =0. This is the principle of detailed balance.
+In physics, the fundamental microscopic equations of
+motion obey the time-reversal symmetry. This means
+that the probabilities of the direct and reversed pro-
+cesses are exactly equal,
+f
+/H20851m,m/H11032/H20852→/H20851m−/H9004,m/H11032+/H9004/H20852= f/H20851m−/H9004,m/H11032+/H9004/H20852→/H20851m,m/H11032/H20852. /H2084913/H20850
+When Eq. /H2084913/H20850is satisﬁed, the detailed balance condition
+for Eq. /H2084912/H20850reduces to P/H20849m/H20850P/H20849m/H11032/H20850=P/H20849m− /H9004/H20850P/H20849m/H11032+/H9004/H20850,
+because the factors f cancels out. The only solution
+of this equation is the exponential function P/H20849m/H20850
+=c exp/H20849−m/Tm/H20850, so the Boltzmann-Gibbs distribution is
+the stationary solution of the Boltzmann kinetic equa-
+tion /H2084912/H20850. Notice that the transition probabilities /H2084913/H20850are
+determined by the dynamical rules of the model, but the
+equilibrium Boltzmann-Gibbs distribution does not de-
+pend on the dynamical rules at all. This is the origin of
+the universality of the Boltzmann-Gibbs distribution.
+We see that it is possible to ﬁnd the stationary distribu-
+tion without knowing details of the dynamical rules
+/H20849which are rarely known very well /H20850, as long as the sym-
+metry condition /H2084913/H20850is satisﬁed.
+The models considered in Sec. II.C have the time-
+reversal symmetry. The model with the ﬁxed money
+transfer /H9004has equal probabilities /H2084913/H20850of transferring
+money from an agent with the balance m to an agent
+with the balance m
+/H11032and vice versa. This is also true
+when /H9004is random, as long as the probability distribution
+of /H9004is independent of m and m/H11032. Thus, the stationary
+distribution P/H20849m/H20850is always exponential in these models.
+There is no fundamental reason however, to expect
+the time-reversal symmetry in economics, where Eq.
+/H2084913/H20850may be not valid. In this case, the system may have
+a nonexponential stationary distribution or no stationary
+distribution at all. In the model /H208498/H20850, the time-reversal
+symmetry is broken. Indeed, when an agent i gives a
+ﬁxed fraction
+/H9253of his money mi to an agent with balance
+mj, their balances become /H208491− /H9253/H20850mi and mj +/H9253mi.I fw e
+try to reverse this process and appoint the agent j to be
+the payer and to give the fraction /H9253of her money,
+/H9253/H20849mj +/H9253mi/H20850, to the agent i, the system does not return to
+the original conﬁguration /H20851mi ,mj/H20852. As emphasized by
+Angle /H208492006/H20850, the payer pays a deterministic fraction of
+his money, but the receiver receives a random amount
+from a random agent, so their roles are not interchange-
+able. Because the proportional rule typically violates the
+time-reversal symmetry, the stationary distribution P/H20849m/H20850
+in multiplicative models is typically not exponential.
+10
+Making the transfer dependent on the money balance of
+the payer effectively introduces Maxwell’s demon into
+the model. Another view on the time-reversal symmetry
+in economic dynamics was presented by Ao /H208492007/H20850.
+These examples showed that the Boltzmann-Gibbs
+distribution does not necessarily hold for any conserva-
+tive model. However, it is universal in a limited sense.
+For a broad class of models that have time-reversal sym-
+metry, the stationary distribution is exponential and
+does not depend on details of a model. Conversely, when
+the time-reversal symmetry is broken, the distribution
+may depend on details of a model. The difference be-
+tween these two classes of models may be rather subtle.
+Deviations from the Boltzmann-Gibbs law may occur
+only if the transition rates f in Eq. /H2084913/H20850explicitly depend
+on the agents’ moneym or m
+/H11032in an asymmetric manner.
+Dregulescu and Yakovenko /H208492000/H20850performed a com-
+puter simulation where the direction of payment was
+randomly ﬁxed in advance for every pair of agents /H20849i,j/H20850.
+In this case, money ﬂows along directed links between
+the agents: i→j→k, and the time-reversal symmetry is
+strongly violated. This model is closer to the real
+economy, where one typically receives money from an
+employer and pays it to a grocery store. Nevertheless,
+the Boltzmann-Gibbs distribution was still found in this
+model because the transition rates f do not explicitly
+depend on m and m
+/H11032and do not violate Eq. /H2084913/H20850.A
+more general study of money exchange models on di-
+rected networks was given by Chatterjee /H208492009/H20850.
+In the absence of detailed knowledge of real micro-
+scopic dynamics of economic exchanges, the semiuniver-
+sal Boltzmann-Gibbs distribution /H208497/H20850is a natural starting
+point. Moreover, the assumption of Dregulescu and Ya-
+kovenko /H208492000/H20850that agents pay the same prices /H9004m for
+the same products, independent of their money balances
+m, seems appropriate for the modern anonymous
+economy, especially for purchases over the Internet.
+There is no particular empirical evidence for the propor-
+tional rules /H208498/H20850and /H2084911/H20850. However, the difference be-
+10When /H9004m is a fraction of the total money mi +mj of the two
+agents, the model is time reversible and has the exponential
+distribution, as discussed in Sec. II.C.
+1712 Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 11 ===
+
+tween the additive /H208497/H20850and multiplicative /H208499/H20850distributions
+may be not so crucial after all. From a mathematical
+point of view, the difference is in the implementation of
+the boundary condition at m=0. In the additive models
+of Sec. II.C, there is a sharp cutoff for P/H20849m/H20850/HS110050a t m
+=0. In the multiplicative models of Sec. II.E, the balance
+of an agent never reaches m=0, so P/H20849m/H20850vanishes at m
+→0 in a power-law manner. But for large m, P/H20849m/H20850de-
+creases exponentially in both models.
+By further modifying the rules of money transfer and
+introducing more parameters in the models, one can ob-
+tain even more complicated distributions /H20849Saif and
+Gade, 2007; Scafetta and West, 2007/H20850. However, one can
+argue that parsimony is the virtue of a good mathemati-
+cal model, not the abundance of additional assumptions
+and parameters, whose correspondence to reality is hard
+to verify.
+III. STATISTICAL MECHANICS OF WEALTH
+DISTRIBUTION
+In the econophysics literature on exchange models,
+the terms “money” and “wealth” are often used inter-
+changeably. However, economists emphasize the differ-
+ence between these two concepts. In this section, we
+review the models of wealth distribution, as opposed to
+money distribution.
+A. Models with a conserved commodity
+What is the difference between money and wealth?
+Dregulescu and Yakovenko /H208492000/H20850argued that wealth wi
+is equal to money mi plus the other property that an
+agent i has. The latter may include durable material
+property, such as houses and cars, and ﬁnancial instru-
+ments, such as stocks, bonds, and options. Money /H20849paper
+cash, bank accounts /H20850is generally liquid and countable.
+However, the other property is not immediately liquid
+and has to be sold ﬁrst /H20849converted into money /H20850to be
+used for other purchases. In order to estimate the mon-
+etary value of property, one needs to know its price p.I n
+the simplest model, consider just one type of property,
+say, stocks s. Then the wealth of an agent i is given by
+w
+i = mi + psi. /H2084914/H20850
+It is assumed that the price p is common for all agents
+and is established by some kind of market process, such
+as an auction, and may change in time.
+It is reasonable to start with a model where both the
+total money M=/H20858
+imi and the total stock S=/H20858isi are con-
+served /H20849Chakraborti, Pradhan, and Chakrabarti, 2001 ;
+Chatterjee and Chakrabarti, 2006; Ausloos and Pekalski,
+2007/H20850. The agents pay money to buy stock and sell stock
+to get money, and so on. Although M and S are con-
+served, the total wealth W=/H20858iwi is generally not con-
+served /H20849Chatterjee and Chakrabarti, 2006 /H20850because of
+price ﬂuctuation in Eq. /H2084914/H20850. This is an important differ-
+ence from the money transfers models of Sec. II. The
+wealth wi of an agent i, not participating in any transac-
+tions, may change when transactions between other
+agents establish a new price p. Moreover, the wealth wi
+of an agent i does not change after a transaction with an
+agent j. Indeed, in exchange for paying money /H9004m, the
+agent i receives the stock /H9004s=/H9004m/p, so the agent’s total
+wealth /H2084914/H20850remains the same. Theoretically, the agent
+can instantaneously sell the stock back at the same price
+and recover the money paid. If the price p never
+changes, then the wealth wi of each agent remains con-
+stant, despite transfers of money and stock between
+agents.
+We see that redistribution of wealth in this model is
+directly related to price ﬂuctuations. A mathematical
+model of this process was studied by Silver, Slud, and
+Takamoto /H208492002/H20850. In this model, the agents randomly
+change preferences for the fraction of their wealth in-
+vested in stocks. As a result, some agents offer stock for
+sale and some want to buy it. The price p is determined
+from the market-clearing auction matching supply and
+demand. Silver, Slud, and Takamoto /H208492002/H20850demon-
+strated in computer simulations and proved analytically
+using the theory of Markov processes that the stationary
+distribution P/H20849w/H20850of wealth w in this model is given by
+the Gamma distribution, as in Eq. /H208499/H20850. Various modiﬁca-
+tions of this model considered by Lux /H208492005/H20850, such as
+introducing monopolistic coalitions, do not change this
+result signiﬁcantly, which shows robustness of the
+Gamma distribution. For models with a conserved com-
+modity, Chatterjee and Chakrabarti /H208492006/H20850found the
+Gamma distribution for a ﬁxed saving propensity and a
+power-law tail for a distributed saving propensity.
+Another model with conserved money and stock was
+studied by Raberto et al. /H208492003/H20850for an artiﬁcial stock
+market, where traders follow different investment strat-
+egies: random, momentum, contrarian, and fundamen-
+talist. Wealth distribution in the model with random
+traders was found to have a power-law tail P/H20849w/H20850/H110111/ w
+2
+for large w. However, unlike in other simulations, where
+all agents initially have equal balances, here the initial
+money and stock balances of the agents were randomly
+populated according to a power law with the same ex-
+ponent. This raises the question whether the observed
+power-law distribution of wealth is an artifact of the ini-
+tial conditions, because equilibration of the upper tail
+may take a long simulation time.
+B. Models with stochastic growth of wealth
+Although the total wealth W is not exactly conserved
+in the models considered in Sec. III.A, nevertheless W
+remains constant on average, because the total money M
+and stock S are conserved. A different model for wealth
+distribution was proposed by Bouchaud and Mézard
+/H208492000/H20850. In this model, the time evolution of the wealth wi
+of an agent i is given by the stochastic differential equa-
+tion
+1713Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 12 ===
+
+dwi
+dt = /H9257i/H20849t/H20850wi + /H20858
+j/H20849/HS11005i/H20850
+Jijwj − /H20858
+j/H20849/HS11005i/H20850
+Jjiwi, /H2084915/H20850
+where /H9257i/H20849t/H20850is a Gaussian random variable with the mean
+/H20855/H9257/H20856and the variance 2 /H92682. This variable represents
+growth or loss of wealth of an agent due to investment in
+stock market. The last two terms describe transfer of
+wealth between different agents, which is taken to be
+proportional to the wealth of the payers with the coefﬁ-
+cients J
+ij. As a result, the model /H2084915/H20850is multiplicative and
+invariant under the scale transformation wi →Zwi. For
+simplicity, the exchange fractions are taken to be the
+same for all agents: Jij =J/N for all i/HS11005j, where N is the
+total number of agents. In this case, the last two terms in
+Eq. /H2084915/H20850can be written as J/H20849/H20855w/H20856− wi/H20850, where /H20855w/H20856
+=/H20858iwi /N is the average wealth per agent. This case rep-
+resents a “mean-ﬁeld” model, where all agents feel the
+same environment. It can be easily shown that the aver-
+age wealth increases in time as /H20855w/H20856
+t =/H20855w/H208560e/H20849/H20855/H9257/H20856+/H92682/H20850t. Then
+it makes more sense to consider the relative wealth w˜i
+=wi //H20855w/H20856t. Equation /H2084915/H20850for this variable becomes
+dw˜i
+dt = /H20851/H9257i/H20849t/H20850− /H20855/H9257/H20856− /H92682/H20852w˜i + J/H208491− w˜i/H20850. /H2084916/H20850
+The probability distribution P/H20849w˜,t/H20850for the stochastic dif-
+ferential equation /H2084916/H20850is governed by the Fokker-Planck
+equation,
+/H11509P
+/H11509t = /H11509/H20851J/H20849w˜ −1 /H20850+ /H92682w˜/H20852P
+/H11509w˜ + /H92682 /H11509
+/H11509w˜/H20873w˜/H11509/H20849w˜P/H20850
+/H11509w˜ /H20874. /H2084917/H20850
+The stationary solution /H20849/H11509P//H11509t=0 /H20850of this equation is
+given by
+P/H20849w˜/H20850= ce−J//H92682w˜/w˜2+J//H92682
+. /H2084918/H20850
+The distribution /H2084918/H20850is quite different from the
+Boltzmann-Gibbs /H208497/H20850and Gamma /H208499/H20850distributions.
+Equation /H2084918/H20850has a power-law tail at large w˜ and a sharp
+cutoff at small w˜. Equation /H2084915/H20850is a version of the gen-
+eralized Lotka-Volterra model, and the stationary distri-
+bution /H2084918/H20850was also obtained by Solomon and Rich-
+mond /H208492001, 2002/H20850. The model was generalized to
+include negative wealth by Huang /H208492004/H20850.
+Bouchaud and Mézard /H208492000/H20850used the mean-ﬁeld ap-
+proach. A similar result was found for a model with pair-
+wise interaction between agents by Slanina /H208492004/H20850.I nh i s
+model, wealth is transferred between the agents follow-
+ing the proportional rule /H208498/H20850, but, in addition, the wealth
+of the agents increases by the factor 1+
+/H9256in each trans-
+action. This factor is supposed to reﬂect creation of
+wealth in economic interactions. Because the total
+wealth in the system increases, it makes sense to con-
+sider the distribution of relative wealth P/H20849w˜/H20850. In the limit
+of continuous trading, Slanina /H208492004/H20850found the same
+stationary distribution /H2084918/H20850. This result was reproduced
+using a mathematically more involved treatment of this
+model by Cordier, Pareschi, and Toscani /H208492005/H20850; Pareschi
+and Toscani /H208492006/H20850. Numerical simulations of the models
+with stochastic noise
+/H9257by Scafetta, Picozzi, and West
+/H208492004a, 2004b/H20850also found a power-law tail for large w.
+Equivalence between the models with pairwise ex-
+change and exchange with a reservoir was discussed by
+Basu and Mohanty /H208492008/H20850.
+We now contrast the models discussed in Secs. III.A
+and III.B. In the former case, where money and com-
+modity are conserved, and wealth does not grow, the
+distribution of wealth is given by the Gamma distribu-
+tion with the exponential tail for large w. In the latter
+models, wealth grows in time exponentially, and the dis-
+tribution of relative wealth has a power-law tail for large
+w˜. These results suggest that the presence of a power-
+law tail is a nonequilibrium effect that requires constant
+growth or inﬂation of the economy, but disappears for a
+closed system with conservation laws.
+The discussed models were reviewed by Richmond,
+Hutzler, Coelho, and Repetowicz /H208492006/H20850; Richmond,
+Repetowicz, Hutzler, and Coelho /H208492006/H20850; Chatterjee and
+Chakrabarti /H208492007/H20850; Yakovenko /H208492009/H20850; and by Hayes
+/H208492002/H20850. Because of lack of space, we omit discussion of
+models with wealth condensation /H20849Ispolatov, Krapivsky,
+and Redner, 1998 ; Bouchaud and Mézard, 2000 ; Burda
+et al., 2002; Pianegonda et al., 2003; Braun, 2006/H20850, where
+a few agents accumulate a ﬁnite fraction of the total
+wealth, and studies of wealth distribution on complex
+networks /H20849Iglesias et al. , 2003 ; Di Matteo, Aste, and
+Hyde, 2004; Coelho et al., 2005; Hu et al., 2006, 2007/H20850.S o
+far, we discussed the models with long-range interaction,
+where any agent can exchange money and wealth with
+any other agent. A local model, where agents trade only
+with the nearest neighbors, was studied by Bak, Nørre-
+lykke, and Shubik /H208491999
+/H20850.
+C. Empirical data on money and wealth distributions
+It would be interesting to compare theoretical results
+for money and wealth distributions in various models
+with empirical data. Unfortunately, such empirical data
+are difﬁcult to ﬁnd. Unlike income, discussed in Sec.
+IV, wealth is not routinely reported by the majority of
+individuals to the government. However, in some coun-
+tries, when a person dies, all assets must be reported for
+the purpose of inheritance tax. So, in principle, there
+exist good statistics of wealth distribution among the de-
+ceased, which, of course, is different from the wealth
+distribution among the living. Using an adjustment pro-
+cedure based on the age, gender, and other character-
+istics of the deceased, the UK tax agency, the Inland
+Revenue, reconstructed the wealth distribution of the
+whole population of the UK /H20849Her Majesty Revenue and
+Customs, 2003 /H20850. Figure 5 shows the UK data for 1996
+reproduced from Dregulescu and Yakovenko /H208492001b/H20850.
+The ﬁgure shows the cumulative probability C/H20849w/H20850
+=/H20848
+w
+/H11009P/H20849w/H11032/H20850dw/H11032as a function of the personal net wealth w,
+which is composed of assets /H20849cash, stocks, property,
+household goods, etc. /H20850and liabilities /H20849mortgages and
+other debts /H20850. Because statistical data are usually re-
+ported at nonuniform intervals of w, it is more practical
+to plot the cumulative probability distribution C/H20849w/H20850
+1714 Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 13 ===
+
+rather than its derivative, the probability density P/H20849w/H20850.
+Fortunately, when P/H20849w/H20850is an exponential or a power-law
+function, then C/H20849w/H20850is also an exponential or a power-
+law function.
+The main panel in Fig. 5 shows a plot of C/H20849w/H20850on the
+log-log scale, where a straight line represents a power-
+law dependence. The ﬁgure shows that the distribution
+follows a power law C/H20849w/H20850/H110081/ w
+/H9251with the exponent
+/H9251=1.9 for the wealth greater than about 100 k£. The
+inset in Fig. 5 shows the same data on the log-linear
+scale, where a straight line represents an exponential
+dependence. We observe that, below 100 k£, the data
+are well ﬁtted by the exponential distribution C/H20849w/H20850
+/H11008exp/H20849−w/T
+w/H20850with the effective wealth temperature
+Tw =60 k£ /H20849which corresponds to the median wealth of
+41 k£/H20850. The distribution of wealth is characterized by the
+Pareto power law in the upper tail of the distribution
+and the exponential Boltzmann-Gibbs law in the lower
+part of the distribution for the great majority /H20849about
+90%/H20850of the population. Similar results are found for the
+distribution of income, as discussed in Sec. IV. One may
+speculate that wealth distribution in the lower part is
+dominated by distribution of money, because the corre-
+sponding people do not have other signiﬁcant assets
+/H20849Levy and Levy, 2003 /H20850, so the results of Sec. II give the
+Boltzmann-Gibbs law. On the other hand, the upper tail
+of wealth distribution is dominated by investment assess
+/H20849Levy and Levy, 2003 /H20850, where the results of Sec. III.B
+give the Pareto law. The power law was studied by many
+researchers /H20849Levy, 2003 ; Levy and Levy, 2003 ; Sinha,
+2006; Klass et al. , 2007 /H20850for the upper-tail data, such as
+the Forbes list of 400 richest people. On the other hand,
+statistical surveys of the population, such as the Survey
+of Consumer Finance /H20849Diaz-Giménez et al. , 1997 /H20850and
+the Panel Study of Income Dynamics, give more infor-
+mation about the lower part of the wealth distribution.
+Curiously, Abul-Magd /H208492002/H20850found that the wealth dis-
+tribution in the ancient Egypt was consistent with Eq.
+/H2084918/H20850. Hegyi et al. /H208492007/H20850found a power-law tail for the
+wealth distribution of aristocratic families in medieval
+Hungary.
+For direct comparison with the results of Sec. II,i t
+would be interesting to ﬁnd data on the distribution of
+money, as opposed to the distribution of wealth. Making
+a reasonable assumption that a majority of people keep
+most of their money in banks, one can approximate the
+distribution of money by the distribution of balances on
+bank accounts. /H20849Balances on all types of bank accounts,
+such as checking, saving, and money manager, associated
+with the same person should be added up. /H20850Despite im-
+perfections /H20849people may have accounts in different
+banks or not keep all their money in banks /H20850, the distri-
+bution of balances on bank accounts would give valu-
+able information about the distribution of money. The
+data for a large enough bank would be representative of
+the distribution in the whole economy. Unfortunately, it
+has not been possible to obtain such data to date.
+The data on the distribution of bank accounts bal-
+ances would be useful, e.g., to the Federal Deposits In-
+surance Company /H20849FDIC/H20850of the USA. This government
+agency insures bank deposits of customers up to a cer-
+tain maximal balance. In order to estimate its exposure
+and the change in exposure due to a possible increase in
+the limit, FDIC would need to know the probability dis-
+tribution of balances on bank accounts. It is quite pos-
+sible FDIC may already have such data.
+Measuring the probability distribution of money
+would be also useful for determining how much people
+can, in principle, spend on purchases /H20849without going into
+debt/H20850. This is different from the distribution of wealth,
+where the property component, such as a house, a car, or
+retirement investment, is effectively locked up and, in
+most cases, is not easily available for consumer spend-
+ing. Thus, although wealth distribution may reﬂect the
+distribution of economic power, the distribution of
+money is more relevant for immediate consumption.
+IV. DATA AND MODELS FOR INCOME
+DISTRIBUTION
+In contrast to money and wealth distributions, more
+empirical data are available for the distribution of in-
+come r from tax agencies and population surveys. In this
+section, we ﬁrst present empirical data on income distri-
+bution and then discuss theoretical models.
+A. Empirical data on income distribution
+Empirical studies of income distribution have a long
+history in the economic literature. 11 Many articles on
+11See, e.g., Kakwani /H208491980/H20850; Champernowne and Cowell
+/H208491998/H20850; Atkinson and Bourguignon /H208492000/H20850; Piketty and Saez
+/H208492003/H20850; Atkinson and Piketty /H208492007/H20850.
+10 100 10000.01%
+0.1%
+1%
+10%
+100%
+Total net capital (wealth), kpounds
+Cumulative percent of people
+United Kingdom, IR data for 1996
+Pareto
+Boltzmann−Gibbs
+0 20 40 60 80 10010%
+100%
+Total net capital, kpounds
+FIG. 5. /H20849Color online /H20850Cumulative probability distribution of
+net wealth in the UK shown on log-log /H20849main panel/H20850and log-
+linear /H20849inset/H20850scales. Points represent the data from the Inland
+Revenue, and solid lines are ﬁts to the exponential
+/H20849Boltzmann-Gibbs/H20850and power /H20849Pareto/H20850laws. From Dregulescu
+and Yakovenko, 2001b.
+1715Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 14 ===
+
+this subject have appeared in Review of Income and
+Wealth, published on behalf of the International Asso-
+ciation for Research in Income and Wealth. Following
+the work by Pareto /H208491897/H20850, much attention was focused
+on the power-law upper tail of income distribution and
+less on the lower part. In contrast to more complicated
+functions discussed in the economic literature /H20849Kakwani,
+1980; Champernowne and Cowell, 1998 ; Atkinson and
+Bourguignon, 2000/H20850, Dregulescu and Yakovenko /H208492001a/H20850
+demonstrated that the lower part of income distribution
+can be well ﬁtted with the simple exponential function
+P/H20849r/H20850=c exp/H20849−r/T
+r/H20850, which is characterized by just one
+parameter, the “income temperature” Tr. Dregulescu
+and Yakovenko /H208492001b, 2003/H20850then showed that the
+whole income distribution can be ﬁtted by an exponen-
+tial function in the lower part and a power-law function
+in the upper part, as shown in Fig. 6. The straight line on
+the log-linear scale in the inset of Fig. 6 demonstrates
+the exponential Boltzmann-Gibbs law, and the straight
+line on the log-log scale in the main panel illustrates the
+Pareto power law. The fact that income distribution con-
+sists of two distinct parts reveals the two-class structure
+of the American society /H20849Silva and Yakovenko, 2005 ;
+Yakovenko and Silva, 2005 /H20850. Coexistence of the expo-
+nential and power-law distributions is also known in
+plasma physics and astrophysics, where they are called
+the “thermal” and “superthermal” parts /H20849Hasegawa et
+al., 1985; Desai et al., 2003; Collier, 2004/H20850. The boundary
+between the lower and upper classes can be deﬁned as
+the intersection point of the exponential and power-law
+ﬁts in Fig. 6. For 1997, the annual income separating the
+two classes was about 120 k$. About 3% of the popula-
+tion belonged to the upper class, and 97% belonged to
+the lower class.
+Silva and Yakovenko /H208492005/H20850studied the time evolu-
+tion of income distribution in the USA during 1983–
+2001 using the data from the Internal Revenue Service
+/H20849IRS/H20850, the government tax agency. The structure of in-
+come distribution was found to be qualitatively the same
+for all years, as shown in Fig. 7. The average income in
+nominal dollars has approximately doubled during this
+time interval. The horizontal axis in Fig. 7 shows the
+normalized income r/T
+r, where the income temperature
+Tr was obtained by ﬁtting the exponential part of the
+distribution for each year. The values of Tr are shown in
+Fig. 7. The plots for the 1980s and 1990s are shifted
+vertically for clarity. We observe that the data points in
+the lower-income part of the distribution collapse on the
+same exponential curve for all years. This demonstrates
+that the shape of the income distribution for the lower
+class is extremely stable and does not change in time,
+despite gradual increase in the average income in nomi-
+nal dollars. This observation suggests that the lower-
+class distribution is in statistical “thermal” equilibrium.
+On the other hand, as Fig. 7 shows, income distribu-
+tion of the upper class does not rescale and signiﬁcantly
+changes in time. Silva and Yakovenko /H208492005/H20850found that
+the exponent
+/H9251of the power law C/H20849r/H20850/H110081/ r/H9251decreased
+from 1.8 in 1983 to 1.4 in 2000. This means that the
+upper tail became “fatter.” Another useful parameter is
+the total income of the upper class as the fraction f of
+the total income in the system. The fraction f increased
+from 4% in 1983 to 20% in 2000 /H20849Silva and Yakovenko,
+2005/H20850. However, in year 2001,
+/H9251increased and f de-
+creased, indicating that the upper tail was reduced after
+the stock market crash at that time. These results indi-
+cate that the upper tail is highly dynamical and not sta-
+tionary. It tends to swell during the stock market boom
+and shrink during the bust. Similar results were found
+for Japan /H20849Souma, 2001, 2002; Aoyama et al., 2003; Fuji-
+wara et al., 2003/H20850.
+1 10 100 10000.1%
+1%
+10%
+100%
+Adjusted Gross Income, k$
+Cumulative percent of returns
+United States, IRS data for 1997
+Pareto
+Boltzmann−Gibbs
+0 20 40 60 80 100
+10%
+100%
+AGI, k$
+FIG. 6. /H20849Color online /H20850Cumulative probability distribution of
+tax returns for USA in 1997 shown on log-log /H20849main panel/H20850and
+log-linear /H20849inset/H20850scales. Points represent the Internal Revenue
+Service data, and solid lines are ﬁts to the exponential and
+power-law functions. From Dregulescu and Yakovenko, 2003 .
+0.1 1 10 1000.01%
+0.1%
+1%
+10%
+100%
+1983, 19.35 k$
+1984, 20.27 k$
+1985, 21.15 k$
+1986, 22.28 k$
+1987, 24.13 k$
+1988, 25.35 k$
+1989, 26.38 k$
+1990, 27.06 k$
+1991, 27.70 k$
+1992, 28.63 k$
+1993, 29.31 k$
+1994, 30.23 k$
+1995, 31.71 k$
+1996, 32.99 k$
+1997, 34.63 k$
+1998, 36.33 k$
+1999, 38.00 k$
+2000, 39.76 k$
+2001, 40.17 k$
+Cumulative percent of returns
+Rescaled adjusted gross income
+4.017 40.17 401.70 4017
+0.01%
+0.1%
+1%
+10%
+100%
+Adjusted gross income in 2001 dollars, k$
+100%
+10%
+Boltzmann−Gibbs
+Pareto
+1980’s
+1990’s
+FIG. 7. /H20849Color online /H20850Cumulative probability distribution of
+tax returns plotted on log-log scale versus r/Tr /H20849the annual
+income r normalized by the average income Tr in the exponen-
+tial part of the distribution/H20850. The IRS data points are for 1983–
+2001, and the columns of numbers give the values of Tr for the
+corresponding years. From Silva and Yakovenko, 2005 /H20850.
+1716 Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 15 ===
+
+Although relative income inequality within the lower
+class remains stable, the overall income inequality in the
+USA has increased signiﬁcantly as a result of the tre-
+mendous growth of the income of the upper class. This is
+illustrated by the Lorenz curve and the Gini coefﬁcient
+shown in Fig. 8. The Lorenz curve /H20849Kakwani, 1980/H20850is a
+standard way of representing income distribution in the
+economic literature. It is deﬁned in terms of two coordi-
+nates x/H20849r/H20850and y/H20849r/H20850depending on a parameter r,
+x/H20849r/H20850=
+/H20885
+0
+r
+P/H20849r/H11032/H20850dr/H11032, y/H20849r/H20850=
+/H20885
+0
+r
+r/H11032P/H20849r/H11032/H20850dr/H11032
+/H20885
+0
+/H11009
+r/H11032P/H20849r/H11032/H20850dr/H11032
+. /H2084919/H20850
+The horizontal coordinate x/H20849r/H20850is the fraction of the
+population with income below r, and the vertical coor-
+dinate y/H20849r/H20850is the fraction of the income this population
+accounts for. As r changes from 0 to /H11009, x and y change
+from 0 to 1 and parametrically deﬁne a curve in the
+/H20849x,y/H20850plane.
+Figure 8 shows the data points for the Lorenz curves
+in 1983 and 2000, as computed by the IRS /H20849Strudler,
+Petska, and Petska, 2003 /H20850. Dregulescu and Yakovenko
+/H208492001a/H20850analytically derived the Lorenz curve formula
+y=x+/H208491− x/H20850ln/H208491− x/H20850for a purely exponential distribution
+P/H20849r/H20850=c exp/H20849−r/Tr/H20850. This formula is shown by the upper
+curve in Fig. 8 and describes the 1983 data reasonably
+well. However, for year 2000, it is essential to take into
+account the fraction f of income in the upper tail, which
+modiﬁes for the Lorenz formula as follows /H20849Dregulescu
+and Yakovenko, 2003; Silva and Yakovenko, 2005 ; Yak-
+ovenko and Silva, 2005 /H20850:
+y = /H208491− f/H20850/H20851x + /H208491− x/H20850ln/H208491− x/H20850/H20852+ f/H9052/H20849x −1 /H20850. /H2084920/H20850
+The last term in Eq. /H2084920/H20850represent the vertical jump of
+the Lorenz curve at x=1, where a small percentage of
+population in the upper class accounts for a substantial
+fraction f of the total income. The lower curve in Fig. 8
+shows that Eq. /H2084920/H20850ﬁts the 2000 data very well.
+The deviation of the Lorenz curve from the straight
+diagonal line in Fig. 8 is a certain measure of income
+inequality. Indeed, if everybody had the same income,
+the Lorenz curve would be the diagonal line, because
+the fraction of income would be proportional to the frac-
+tion of the population. The standard measure of income
+inequality is the Gini coefﬁcient 0 /H33355G/H333551, which is de-
+ﬁned as the area between the Lorenz curve and the di-
+agonal line, divided by the area of the triangle beneath
+the diagonal line /H20849Kakwani, 1980/H20850. The time evolution of
+the Gini coefﬁcient, as computed by the IRS /H20849Strudler,
+Petska, and Petska, 2003/H20850, is shown in the inset of Fig. 8.
+Dregulescu and Yakovenko /H208492001a/H20850derived analytically
+the result that G=1/2 for a
+purely exponential distribu-
+tion. In the ﬁrst approximation, the values of G shown in
+the inset of Fig. 8 are indeed close to the theoretical
+value 1/2. If we take into account the upper tail using
+Eq. /H2084920/H20850, the formula for the Gini coefﬁcient becomes
+G=/H208491+ f/H20850/2 /H20849Silva and Yakovenko, 2005 /H20850. The inset in
+Fig. 8 shows that this formula gives a very good ﬁt to the
+IRS data for the 1990s using the values of f deduced
+from Fig. 7. The values G/H110211/2 in the 1980s cannot be
+captured by this formula, because the Lorenz data
+points are slightly above the theoretical curve for 1983 in
+Fig. 8. Overall, we observe that income inequality has
+been increasing for the last 20 years, because of swelling
+of the Pareto tail, but decreased in 2001 after the stock
+market crash.
+It is easy to show that the parameter f in Eq. /H2084920/H20850and
+in Fig. 8 is given by
+f = /H20855r/H20856− T
+r
+/H20855r/H20856, /H2084921/H20850
+where /H20855r/H20856is the average income of the whole population,
+and the temperature Tr is the average income in the
+exponential part of the distribution. Equation /H2084921/H20850gives
+a well-deﬁned measure of the deviation of the actual
+income distribution from the exponential one and, thus,
+of the fatness of the upper tail. Figure 9 shows the his-
+torical evolution of the parameters /H20855r/H20856, T
+r, and f given by
+Eq. /H2084921/H20850.12 We observe that Tr has been increasing, es-
+sentially, monotonously /H20849most of this increase is inﬂa-
+tion/H20850. In contrast, /H20855r/H20856had sharp peaks in 2000 and 2006
+coinciding with the speculative bubbles in ﬁnancial mar-
+12A similar plot was constructed by Silva and Yakovenko
+/H208492005/H20850for an earlier historical dataset.
+0 10 20 30 40 50 60 70 80 90 100%0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100%
+Cumulative percent of tax returns
+Cumulative percent of income
+US,I RS data for 1983 and 2000
+1983→
+←2000
+4%
+19%
+1980 1985 1990 1995 20000
+0.5
+1
+Year
+Gini from IRS data
+Gini=(1+f)/2
+FIG. 8. /H20849Color online /H20850Main panel: Lorenz plots for income
+distribution in 1983 and 2000. The data points are from the
+IRS /H20849Strudler, Petska, and Petska, 2003 /H20850, and the theoretical
+curves represent Eq. /H2084920/H20850with the parameter f deduced from
+Fig. 7. Inset: The closed circles are the IRS data /H20849Strudler,
+Petska, and Petska, 2003 /H20850for the Gini coefﬁcient G, and the
+open circles show the theoretical formula G=/H208491+ f/H20850/2. From
+Silva and Yakovenko, 2005 .
+1717Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 16 ===
+
+kets. The fraction f, which characterizes income inequal-
+ity, has been increasing for the last 20 years and reached
+maxima of 20% in the years 2000 and 2006 with a sharp
+drop in between. We conclude that the speculative
+bubbles greatly increase the fraction of income going to
+the upper tail, but do not change income distribution of
+the lower class. When the bubbles inevitably collapse,
+income inequality reduces.
+Thus far we discussed the distribution of individual
+income. An interesting related question is the distribu-
+tion P
+2/H20849r/H20850of family income r=r1 +r2, where r1 and r2 are
+the incomes of spouses. If the individual incomes are
+distributed exponentially P/H20849r/H20850/H11008exp/H20849−r/Tr/H20850, then
+P2/H20849r/H20850= /H20885
+0
+r
+dr/H11032P/H20849r/H11032/H20850P/H20849r − r/H11032/H20850= cr exp/H20849− r/Tr/H20850, /H2084922/H20850
+where c is a normalization constant. Figure 10 shows
+that Eq. /H2084922/H20850is in good agreement with the family in-
+come distribution data from the US Census Bureau
+/H20849Dregulescu and Yakovenko, 2001a /H20850.I nE q . /H2084922/H20850,w ea s -
+sumed that incomes of spouses are uncorrelated. This
+simple approximation is indeed supported by the scatter
+plot of incomes of spouses shown in Fig. 11. Each family
+is represented in this plot by two points /H20849r
+1 ,r2/H20850and
+/H20849r2 ,r1/H20850for symmetry. We observe that the density of
+points is approximately constant along the lines of con-
+stant family income r1 +r2 =const, which indicates that
+incomes of spouses are approximately uncorrelated.
+There is no signiﬁcant clustering of points along the di-
+agonal r
+1 =r2, i.e., no strong positive correlation of
+spouses’ incomes.
+The Gini coefﬁcient for the family income distribution
+/H2084922/H20850was analytically calculated by Dregulescu and Yak-
+ovenko /H208492001a/H20850as G=3/8= 37.5%. Figure 12 shows the
+Lorenz quintiles and the Gini coefﬁcient for 1947–1994
+plotted from the US Census Bureau data /H20849Dregulescu
+and Yakovenko, 2001a/H20850. The solid line, representing the
+0%
+5%
+10%
+15%
+20%
+25%
+30%
+Years
+Percentage of total income in tail
+1985 1990 1995 2000 2005 0
+10
+20
+30
+40
+50
+60
+Average income in k$Tr
+〈 r 〉
+f
+FIG. 9. /H20849Color online/H20850Historical evolution of the parameters
+/H20855r/H20856, Tr, and the fraction of income f going to the upper tail, as
+deﬁned in Eq. /H2084921/H20850. From Banerjee, 2008.
+0 10 20 30 40 50 60 70 80 90 100 110 1200%
+1%
+2%
+3%
+4%
+5%
+6%
+Annual family income, k$
+Probability
+United States, Bureau ofCensus data for 1996
+FIG. 10. Histogram: Probability distribution of family income
+for families with two adults /H20849US Census Bureau data /H20850. Solid
+line: Fit to Eq. /H2084922/H20850. From Dregulescu and Yakovenko, 2001a .
+0 20 40 60 80 1000
+20
+40
+60
+80
+100
+Labor income of one earner, k$
+Labor income of another earner, k$
+PSID data for families, 1999
+FIG. 11. /H20849Color online /H20850Scatter plot of the spouses’ incomes
+/H20849r1 ,r2/H20850and /H20849r2 ,r1/H20850based on the data from the Panel Study of
+Income Dynamics /H20849PSID/H20850. From Dregulescu and Yakovenko,
+2003.
+0 10 20 30 40 50 60 70 80 90 100%0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100%Cumulative percent of family income
+United States, Bureau ofCensus data for 1947−1994
+Cumulative percent of families
+1950 1960 1970 1980 19900
+0.2
+0.375
+0.6
+0.8
+1
+Year
+Gini coefficient≈ 3
+8
+FIG. 12. /H20849Color online /H20850Main panel: Lorenz plot for family
+income calculated from Eq. /H2084922/H20850, compared with the US Cen-
+sus data points. Inset: The US Census data points for the Gini
+coefﬁcient for families, compared with the theoretically calcu-
+lated value 3/8= 37.5%. From Dregulescu and Yakovenko,
+2001a.
+1718 Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 17 ===
+
+Lorenz curve calculated from Eq. /H2084922/H20850, is in good agree-
+ment with the data. The systematic deviation for the top
+5% of earners results from the upper tail, which has a
+less pronounced effect on family income than on indi-
+vidual income, because of income averaging in the fam-
+ily. The Gini coefﬁcient, shown in the inset of Fig. 12,i s
+close to the calculated value of 37.5%. Notice that in-
+come distribution is very stable for a long period of time,
+which was also recognized by economists /H20849Levy, 1987/H20850.
+Moreover, the average G for the developed capitalist
+countries of North America and western Europe, as de-
+termined by the World Bank, is also close to the calcu-
+lated value 37.5% /H20849Dregulescu and Yakovenko, 2003 /H20850.
+However, within this average, nations or groups of na-
+tions may have quite different Gini coefﬁcients that per-
+sist over time due to speciﬁc historical, political, or social
+circumstances /H20849Rosser and Rosser, 2004 /H20850. The Nordic
+economies, with their famously redistributive welfare
+states, tend to have G in the mid-20%, while many of
+the Latin American countries have G over 50%, reﬂect-
+ing entrenched social patterns inherited from the colo-
+nial era.
+Income distribution has been examined in econophys-
+ics papers for different countries: Japan /H20849Souma, 2001 ,
+2002; Aoyama et al., 2003; Fujiwara et al., 2003; Ferrero,
+2004, 2005; Souma and Nirei, 2005 ; Nirei and Souma,
+2007/H20850Germany /H20849Clementi and Gallegati, 2005a ; Clem-
+enti, Gallegati, and Kaniadakis, 2007 /H20850, the UK /H20849Ferrero,
+2004, 2005; Clementi and Gallegati, 2005a ; Richmond,
+Hutzler, Coelho, and Repetowicz, 2006 ; Clementi, Gal-
+legati, and Kaniadakis, 2007/H20850, Italy /H20849Clementi and Galle-
+gati, 2005b ; Clementi, Di Matteo, and Gallegati, 2006 ;
+Clementi, Gallegati, and Kaniadakis, 2007 /H20850, the USA
+/H20849Rawlings et al. , 2004 ; Clementi and Gallegati, 2005a /H20850
+,
+India /H20849Sinha, 2006 /H20850, Australia /H20849Di Matteo, Aste, and
+Hyde, 2004; Banerjee, Yakovenko, and Di Matteo, 2006;
+Clementi, Di Matteo, and Gallegati, 2006 /H20850, and New
+Zealand /H20849Ferrero, 2004 , 2005/H20850. The distributions are
+qualitatively similar to the results presented in this sec-
+tion. The upper tail follows a power law and comprises a
+small fraction of population. To ﬁt the lower part of the
+distribution, different papers used the exponential,
+Gamma, and log-normal distributions. Unfortunately,
+income distribution is often reported by statistical agen-
+cies for households, so it is difﬁcult to differentiate be-
+tween one-earner and two-earner income distributions.
+Some papers used interpolating functions with different
+asymptotic behavior for low and high incomes, such as
+the Tsallis function /H20849Ferrero, 2005 /H20850and the Kaniadakis
+function /H20849Clementi, Gallegati, and Kaniadakis, 2007 /H20850.
+However, the transition between the lower and upper
+classes is not smooth for the US data shown in Figs. 6
+and 7, so such functions would not be useful in this case.
+The special case is income distribution in Argentina dur-
+ing the economic crisis, which shows a time-dependent
+bimodal shape with two peaks /H20849Ferrero, 2005/H20850.
+B. Theoretical models of income distribution
+Having examined the empirical data on income distri-
+bution, we now discuss theoretical models. Income ri is
+the inﬂux of money per unit time to an agent i.I ft h e
+money balance mi is analogous to energy, then the in-
+come ri would be analogous to power, which is the en-
+ergy ﬂux per unit time. One should conceptually distin-
+guish between the distributions of money and income.
+While money is regularly transferred from one agent to
+another in pairwise transactions, it is not typical for
+agents to trade portions of their income. Nevertheless,
+indirect transfer of income may occur when one em-
+ployee is promoted and another demoted while the total
+annual budget is ﬁxed, or when one company gets a con-
+tract whereas another one loses it, etc. A reasonable
+approach, which has a long tradition in the economic
+literature /H20849Gibrat, 1931; Kalecki, 1945; Champernowne,
+1953/H20850, is to treat individual income r as a stochastic pro-
+cess and study its probability distribution. In general,
+one can study a Markov process generated by a matrix
+of transitions from one income to another. In the case
+where the income r changes by a small amount /H9004r over
+a time period /H9004t, the Markov process can be treated as
+income diffusion. Then one can apply the general
+Fokker-Planck equation /H20849Lifshitz and Pitaevskii, 1981 /H20850
+to describe evolution in time t of the income distribution
+function P/H20849r,t/H20850/H20849Silva and Yakovenko, 2005 /H20850,
+/H11509P
+/H11509t = /H11509
+/H11509r/H20875AP + /H11509/H20849BP/H20850
+/H11509r /H20876, A =− /H20855/H9004r/H20856
+/H9004t , B = /H20855/H20849/H9004r/H208502/H20856
+2/H9004t .
+/H2084923/H20850
+The coefﬁcients A and B in Eq. /H2084923/H20850are determined by
+the ﬁrst and second moments of income changes per unit
+time. The stationary solution /H11509tP=0 of Eq. /H2084923/H20850obeys
+the following equation with the general solution:
+/H11509/H20849BP/H20850
+/H11509r =− AP, P/H20849r/H20850= c
+B/H20849r/H20850exp/H20873− /H20885
+r A/H20849r/H11032/H20850
+B/H20849r/H11032/H20850dr/H11032/H20874.
+/H2084924/H20850
+For the lower part of the distribution, it is reasonable
+to assume that /H9004r is independent of r, i.e., the changes in
+income are independent of income itself. This process is
+called the additive diffusion /H20849Silva and Yakovenko,
+2005/H20850. In this case, the coefﬁcients in Eq. /H2084923/H20850are the
+constants A
+0 and B0. Then Eq. /H2084924/H20850gives the exponential
+distribution P/H20849r/H20850/H11008exp/H20849−r/Tr/H20850with the effective income
+temperature Tr =B0 /A0.13 The coincidence of this result
+with the Boltzmann-Gibbs exponential laws /H208491/H20850and /H208497/H20850
+is not accidental. Indeed, instead of considering pairwise
+interaction between particles, one can derive Eq. /H208491/H20850by
+considering energy transfers between a particle and a
+big reservoir, as long as the transfer process is “additive”
+and does not involve a Maxwell-demon-like discrimina-
+tion /H20849Basu and Mohanty, 2008 /H20850. Although money and
+income are different concepts, they may have similar
+distributions because they are governed by similar math-
+ematical principles. It was shown explicitly by Dre-
+13Notice that a meaningful stationary solution /H2084924/H20850requires
+that A/H110220, i.e., /H20855/H9004r/H20856/H110210.
+1719Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 18 ===
+
+gulescu and Yakovenko /H208492000/H20850; Slanina /H208492004/H20850; Cordier,
+Pareschi, and Toscani /H208492005/H20850that the models of pairwise
+money transfer can be described in a certain limit by the
+Fokker-Planck equation.
+On the other hand, for the upper tail of income distri-
+bution, it is reasonable to expect that /H9004r/H11008r, i.e., income
+changes are proportional to income itself. This is known
+as the proportionality principle of Gibrat /H208491931/H20850, and the
+process is called the multiplicative diffusion /H20849Silva and
+Yakovenko, 2005/H20850. In this case, A=ar and B=br
+2, and
+Eq. /H2084924/H20850gives the power-law distribution P/H20849r/H20850/H110081/ r/H9251+1
+with /H9251=1+ a/b.
+Generally the lower-class income comes from wages
+and salaries, where the additive process is appropriate,
+whereas the upper-class income comes from bonuses, in-
+vestments, and capital gains, calculated in percentages,
+where the multiplicative process applies /H20849Milakovic´,
+2005/H20850. However, the additive and multiplicative pro-
+cesses may coexist. An employee may receive a cost-of-
+living raise calculated in percentages /H20849the multiplicative
+process/H20850and a merit raise calculated in dollars /H20849the ad-
+ditive process /H20850. Assuming that these processes are un-
+correlated, we have A=A
+0 +ar and B=B0 +br2 =b/H20849r0
+2
++r2/H20850, where r0
+2 =B0 /b. Substituting these expressions into
+Eq. /H2084924/H20850,w eﬁ n d
+P/H20849r/H20850= c e−/H20849r0/Tr/H20850arctan/H20849r/r0/H20850
+/H208511+ /H20849r/r0/H208502/H208521+a/2b . /H2084925/H20850
+The distribution /H2084925/H20850interpolates between the exponen-
+tial law for low r and the power law for high r, because
+either the additive or the multiplicative process domi-
+nates in the corresponding limit. The crossover between
+the two regimes takes place at r=r
+0, where the additive
+and multiplicative contributions to B are equal. The dis-
+tribution /H2084925/H20850has three parameters: the income tem-
+perature Tr =A0 /B0, the Pareto exponent /H9251=1+ a/b, and
+the crossover income r0. It is a minimal model that cap-
+tures the salient features of the empirical income distri-
+bution. Equation /H2084925/H20850was obtained by Yakovenko
+/H208492009/H20850, and a more general formula for correlated addi-
+tive and multiplicative processes was derived by Fiaschi
+and Marsili /H208492009/H20850for a sophisticated economic model.
+Fits of the IRS data using Eq. /H2084925/H20850are shown in Fig. 13
+reproduced from Banerjee /H208492008/H20850. A mathematically
+similar, but more economically oriented, model was pro-
+posed by Souma and Nirei /H208492005/H20850; Nirei and Souma
+/H208492007/H20850, where labor income and assets accumulation are
+described by the additive and multiplicative processes
+correspondingly. A general stochastic process with addi-
+tive and multiplicative noise was studied numerically by
+Takayasu et al. /H208491997/H20850, but the stationary distribution was
+not derived analytically. A similar process with discrete
+time increments was studied by Kesten /H208491973/H20850. Besides
+economic applications, Eq. /H2084925/H20850may be also useful for
+general stochastic processes with additive and multipli-
+cative components.
+To verify the multiplicative and additive hypotheses
+empirically, it is necessary to have data on income mo-
+bility, i.e., the income changes /H9004r of the same people
+from one year to another. The distribution of income
+changes P/H20849/H9004r/H20841r/H20850conditional on income r is generally not
+available publicly, although it can be reconstructed by
+researchers at the tax agencies. Nevertheless, the multi-
+plicative hypothesis for the upper class was quantita-
+tively veriﬁed by Aoyama et al. /H208492003/H20850; Fujiwara et al.
+/H208492003/H20850for Japan, where such data for the top taxpayers
+are publicly available.
+The power-law distribution is meaningful only when
+it is limited to high enough incomes r/H11022r
+0. If all in-
+comes r from 0 to /H11009follow a purely multiplicative pro-
+cess /H20849A0 =0 and B0 =0 /H20850, then one can change to a loga-
+rithmic variable x=ln/H20849r/r*/H20850in Eq. /H2084923/H20850and show that
+it gives a Gaussian time-dependent distribution Pt/H20849x/H20850
+/H11008exp/H20849−x2 /2 /H92682t/H20850for x, i.e., the log-normal distribution
+for r, also known as the Gibrat distribution /H20849Gibrat,
+1931/H20850. However, the width of this distribution increases
+in time, so the distribution is not stationary. This was
+pointed out by Kalecki /H208491945/H20850a long time ago, but the
+log-normal distribution is still widely used for ﬁtting in-
+come distribution, despite this fundamental logical ﬂaw
+in its justiﬁcation. In the classic paper, Champernowne
+/H208491953/H20850showed that a multiplicative process gives a sta-
+tionary power-law distribution when a boundary condi-
+tion is imposed at r
+0 /HS110050. Later this result was rediscov-
+ered by econophysicists /H20849Levy and Solomon, 1996 ;
+Sornette and Cont, 1997 ; Levy, 2003/H20850.I nE q . /H2084925/H20850, the
+exponential distribution of the lower class effectively
+provides such a boundary condition for the power law of
+the upper class. Notice also that Eq. /H2084925/H20850reduces to Eq.
+10
+−2
+10
+−1
+10
+0
+10
+1
+10
+2
+10
+−5
+10
+−4
+10
+−3
+10
+−2
+10
+−1
+10
+0
+AnnualI ncome/T
+Cumulative Distribution Function
+2005
+1995
+FIG. 13. /H20849Color online/H20850Fits of the IRS data for income distri-
+bution using Eq. /H2084925/H20850. Plots for different years are shifted ver-
+tically for clarity. From Banerjee, 2008.
+1720 Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 19 ===
+
+/H2084918/H20850in the limit r0 →0 with B0 =0, but A0 /HS110050.
+There are alternative approaches to income distribu-
+tion in economic literature. One of them, proposed by
+Lydall /H208491959/H20850, involves social hierarchy. Groups of
+people have leaders, which have leaders of the higher
+order, and so on. The number of people decreases geo-
+metrically /H20849exponentially/H20850with the increase in the hier-
+archical level. If individual income increases by a certain
+factor /H20849i.e., multiplicatively /H20850when moving to the next
+hierarchical level, then income distribution follows a
+power law /H20849Lydall, 1959 /H20850. However, this original argu-
+ment of Lydall can be easily modiﬁed to produce the
+exponential distribution. If individual income increases
+by a certain amount, i.e., income increases linearly with
+the hierarchical level, then income distribution is expo-
+nential. The latter process seems to be more realistic for
+moderate annual incomes below 100 k$. A similar sce-
+nario is the Bernoulli trials /H20849Feller, 1966 /H20850, where indi-
+viduals have a constant probability of increasing their
+income by a ﬁxed amount. We see that the deterministic
+hierarchical models and the stochastic models of addi-
+tive and multiplicative income mobility represent essen-
+tially the same ideas.
+V. CONCLUSIONS
+The “invasion” of physicists into economics and ﬁ-
+nance at the turn of the millennium is a fascinating phe-
+nomenon. It generated a lively public debate about the
+role and future perspectives of econophysics, covering
+both theoretical and empirical issues.
+14 The econophysi-
+cist Joseph McCauley proclaimed that “Econophysics
+will displace economics in both the universities and
+boardrooms, simply because what is taught in economics
+classes doesn’t work” /H20849Ball, 2006 /H20850. Although there is
+some truth in his arguments /H20849McCauley, 2006/H20850, one may
+consider a less radical scenario. Econophysics may be-
+come a branch of economics, in the same way as game
+theory and psychological economics, and now agent-
+based modeling became branches of economics. These
+branches have their own interests, methods, philosophy,
+and journals. When infusion of new ideas from a differ-
+ent ﬁeld happens, the main contribution often consists
+not in answering old questions, but in raising new ques-
+tions. Much of the misunderstanding between econo-
+mists and physicists happens not because they are get-
+ting different answers, but because they are answering
+different questions.
+The subject of income and wealth distributions and
+social inequality was very popular at the turn of another
+century and is associated with the names of Pareto, Lo-
+renz, Gini, Gibrat, and Champernowne, among others.
+Following the work by Pareto, attention of researchers
+was primarily focused on the power laws. However,
+when physicists took a fresh look at the empirical data,
+they found a different exponential law for the lower part
+of the distribution. Demonstration of the ubiquitous na-
+ture of the exponential distribution for money, wealth,
+and income is one of the new contributions produced by
+econophysics.
+15 The motivation, of course, came from
+the Boltzmann-Gibbs distribution in physics. Further
+studies revealed a more detailed picture of the two-class
+distribution in a society. Although social classes have
+been known in political economy since Karl Marx, real-
+ization that they are described by simple mathematical
+distributions is quite new. Interesting work was done by
+the computer scientist Ian Wright /H208492005, 2009/H20850, who
+demonstrated emergence of two classes in an agent-
+based simulation of initially equal agents. This work has
+been further developed by Cottrell, Cockshott, Michael-
+son, Wright, and Yakovenko /H208492009/H20850, integrating econom-
+ics, computer science, and physics.
+Econophysics may be also useful for teaching of sta-
+tistical physics. If nothing else, it helps to clarify the
+foundations of statistical physics by applying it to non-
+traditional objects. Practitioners of statistical physics
+know very well that the major fascinating attraction of
+this ﬁeld is the enormous breadth of its applications.
+REFERENCES
+Abul-Magd, A. Y., 2002, “Wealth distribution in an ancient
+Egyptian society,” Phys. Rev. E 66, 057104.
+Anderson, P . W., K. J. Arrow, and D. Pines, 1988, Eds., The
+Economy as an Evolving Complex System /H20849Addison-Wesley,
+Reading/H20850.
+Angle, J., 1986, “The surplus theory of social stratiﬁcation and
+the size distribution of personal wealth,” Soc. Forces 65, 293–
+326.
+Angle, J., 1992, “The inequality process and the distribution of
+income to blacks and whites,” J. Math. Sociol. 17, 77–98.
+Angle, J., 1993, “Deriving the size distribution of personal
+wealth from ‘the rich get richer, the poor get poorer’,” J.
+Math. Sociol. 18, 27–46.
+Angle, J., 1996, “How the Gamma Law of income distribution
+appears invariant under aggregation,” J. Math. Sociol. 21,
+325–358.
+Angle, J., 2002, “The statistical signature of pervasive compe-
+tition on wage and salary incomes,” J. Math. Sociol. 26, 217–
+270.
+Angle, J., 2006, “The Inequality Process as a wealth maximiz-
+ing process,” Physica A 367, 388–414.
+Anglin, P ., 2005, “Econophysics of wealth distributions: a com-
+ment,” in Chatterjee, Yarlagadda, and Chakrabarti, 2005,
+Econophysics of Wealth Distributions , pp. 229–238.
+Ao, P ., 2007, “Boltzmann-Gibbs distribution of fortune and
+broken time reversible symmetry in econodynamics,” Com-
+mun. Nonlinear Sci. Numer. Simul. 12, 619–626.
+Aoyama, H., W. Souma, and Y. Fujiwara, 2003, “Growth and
+14See, e.g., Stauffer /H208492004/H20850; Anglin /H208492005/H20850; Lux /H208492005, 2009/H20850;
+Ball /H208492006/H20850; Gallegati, Keen, Lux, and Ormerod /H208492006/H20850; Mc-
+Cauley /H208492006/H20850; Richmond, Chakrabarti, Chatterjee, and Angle
+/H208492006/H20850; Rosser /H208492006, 2008b/H20850; Carbone et al. /H208492007/H20850; Keen
+/H208492008/H20850; Yakovenko /H208492009/H20850.
+15The exponential distribution is also ubiquitous in the prob-
+ability distributions of ﬁnancial returns /H20849McCauley and
+Gunaratne, 2003; Silva, Prange, and Yakovenko, 2004; Kleinert
+and Chen, 2007 /H20850and the growth rates of ﬁrms.
+1721Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 20 ===
+
+ﬂuctuations of personal and company’s income,” Physica A
+324, 352–358.
+Atkinson, A. B., and F. Bourguignon, 2000, Eds., Handbook of
+Income Distribution /H20849Elsevier, Amsterdam/H20850.
+Atkinson, A. B., and T. Piketty, 2007, Eds., Top Incomes over
+the Twentieth Century /H20849Oxford University Press, Oxford /H20850.
+Ausloos, M., and A. Pekalski, 2007, “Model of wealth and
+goods dynamics in a closed market,” Physica A 373, 560–568.
+Bak, P ., S. F. Nørrelykke, and M. Shubik, 1999, “Dynamics of
+money,” Phys. Rev. E 60, 2528–2532.
+Ball, P ., 2002, “The physical modelling of society: a historical
+perspective,” Physica A 314, 1–14.
+Ball, P ., 2004,Critical Mass: How One Thing Leads to Another
+/H20849Farrar, Straus and Giroux, New Y ork/H20850.
+Ball, P ., 2006, “Econophysics: Culture Crash,” Nature /H20849Lon-
+don/H20850441, 686–688.
+Banerjee, A., 2008, Ph.D. thesis /H20849Department of Physics, Uni-
+versity of Maryland /H20850.
+Banerjee, A., V . M. Yakovenko, and T. Di Matteo, 2006, “A
+study of the personal income distribution in Australia,”
+Physica A 370, 54–59.
+Basu, U., and P . K. Mohanty, 2008, “Modeling wealth distribu-
+tion in growing markets,” Eur. Phys. J. B 65, 585–589.
+Bennati, E., 1988, “Un metodo di simulazione statistica per
+l’analisi della distribuzione del reddito,” Ri. Int. Sci. Econ.
+Commerciali 35, 735–756.
+Bennati, E., 1993, “Il metodo di Montecarlo nell’analisi eco-
+nomica,” Rassegna di Lavori dell’ISCO /H20849Istituto Nazionale
+per lo Studio della Congiuntura /H20850, Anno X, No. 4, pp. 31–79.
+Bhattacharyya, P ., A. Chatterjee, and B. K. Chakrabarti, 2007,
+“A common mode of origin of power laws in models of mar-
+ket and earthquake,” Physica A 381, 377–382.
+Blume, L. E., 1993, “The statistical mechanics of strategic in-
+teraction,” Games Econ. Behav. 5, 387–424.
+Boltzmann, L., 1905, Populäre Schriften /H20849Barth, Leipzig /H20850,p .
+S.360f.
+Boltzmann, L., 2006, Ludwig Boltzmann 1844–1906 /H20849Austrian
+Central Library for Physics, Vienna /H20850, p. 113.
+Bouchaud, J.-P ., and M. Mézard, 2000, “Wealth condensation
+in a simple model of economy,” Physica A 282, 536–545.
+Braun, D., 2001, “Assets and liabilities are the momentum of
+particles and antiparticles displayed in Feynman-graphs,”
+Physica A 290, 491–500.
+Braun, D., 2006, “Nonequilibrium thermodynamics of wealth
+condensation,” Physica A 369, 714–722.
+Burda, Z., D. Johnston, J. Jurkiewicz, M. Kaminski, M. A.
+Nowak, G. Papp, and I. Zahed, 2002, “Wealth condensation
+in Pareto macroeconomies,” Phys. Rev. E 65, 026102.
+Carbone, A., G. Kaniadakis, and A. M. Scarfone, 2007,
+“Where do we stand on econophysics?” Physica A 382, xi–
+xiv.
+Chakrabarti, B. K., 2005, “Econophys-Kolkata: a short story,”
+in Chatterjee, Yarlagadda, and Chakrabarti, 2005, Econo-
+physics of Wealth Distributions , pp. 225–228.
+Chakrabarti, B. K., A. Chakraborti, and A. Chatterjee, 2006,
+Eds., Econophysics and Sociophysics: Trends and Perspectives
+/H20849Wiley-VCH, Berlin/H20850.
+Chakraborti A., and B. K. Chakrabarti, 2000, “Statistical me-
+chanics of money: how saving propensity affects its distribu-
+tion,” Eur. Phys. J. B 17, 167–170.
+Chakraborti, A., S. Pradhan, and B. K. Chakrabarti, 2001, “A
+self-organising model of market with single commodity,”
+Physica A 297, 253–259.
+Champernowne, D. G., 1953, “A model of income distribu-
+tion,” Econom. J. 63, 318–351.
+Champernowne, D. G., and F. A. Cowell, 1998, Economic In-
+equality and Income Distribution /H20849Cambridge University
+Press, Cambridge/H20850.
+Chatterjee, A., 2009 “Kinetic models for wealth exchange on
+directed networks,” Eur. Phys. J. B 67, 593–598.
+Chatterjee, A., and B. K. Chakrabarti, 2006, “Kinetic market
+models with single commodity having price ﬂuctuations,”
+Eur. Phys. J. B 54, 399–404.
+Chatterjee, A., and B. K. Chakrabarti, 2007, “Kinetic exchange
+models for income and wealth distributions,” Eur. Phys. J. B
+60, 135–149.
+Chatterjee, A., B. K. Chakrabarti, and S. S. Manna, 2004,
+“Pareto law in a kinetic model of market with random saving
+propensity,” Physica A 335, 155–163.
+Chatterjee, A., B. K. Chakrabarti, and R. B. Stinchcombe,
+2005, “Master equation for a kinetic model of a trading mar-
+ket and its analytic solution,” Phys. Rev. E 72, 026126.
+Chatterjee, A., S. Yarlagadda, and B. K. Chakrabarti, 2005,
+Eds., Econophysics of Wealth Distributions /H20849Springer, Milan/H20850.
+Chen, J., and V . M. Yakovenko, 2007, Computer ani-
+mation videos of money-transfer models, http://
+www2.physics.umd.edu/-yakovenk/econophysics/
+animation.html.
+Clementi, F., T. Di Matteo, and M. Gallegati, 2006, “The
+power-law tail exponent of income distributions,” Physica A
+370, 49–53.
+Clementi, F., and M. Gallegati, 2005a, “Pareto’s law of income
+distribution: evidence for Germany, the United Kingdom, the
+United States,” in Chatterjee, Yarlagadda, and Chakrabarti,
+2005, Econophysics of Wealth Distributions , pp. 3–14.
+Clementi, F., and M. Gallegati, 2005b, “Power law tails in the
+Italian personal income distribution,” Physica A 350, 427–
+438.
+Clementi, F., M. Gallegati, and G. Kaniadakis, 2007,
+“
+/H9260-generalized statistics in personal income distribution,”
+Eur. Phys. J. B 57, 187–193.
+Cockshott, P ., and A. Cottrell, 2008, “Probabilistic political
+economy and endogenous money,” Conference on Probabi-
+listic Political Economy, Kingston University /H20849UK/H20850, 2008, un-
+published, available at http://www.dcs.gla.ac.uk/publications/
+PAPERS/8935/probpolecon.pdf.
+Coelho, R., Z. Néda, J. J. Ramasco, and M. A. Santos, 2005,
+“A family-network model for wealth distribution in societ-
+ies,” Physica A 353, 515–528.
+Collier, M. R., 2004, “Are magnetospheric suprathermal par-
+ticle distributions /H20849
+/H9260functions/H20850inconsistent with maximum
+entropy considerations?” Adv. Space Res. 33, 2108–2112.
+Cordier, S., L. Pareschi, and G. Toscani, 2005, “On a kinetic
+model for a simple market economy,” J. Stat. Phys. 120, 253–
+277.
+Cottrell, A. F., P . Cockshott, G. J. Michaelson, I. P . Wright, and
+V . M. Yakovenko, 2009, Classical Econophysics /H20849Routledge,
+Oxford/H20850.
+Das, A., and S. Yarlagadda, 2005, “An analytic treatment of
+the Gibbs-Pareto behavior in wealth distribution,” Physica A
+353, 529–538.
+Deﬁlla, S., 2007, “A natural value unit—Econophysics as arbi-
+ter between ﬁnance and economics,” Physica A 382, 42–51.
+Desai, M. I., G. M. Mason, J. R. Dwyer, J. E. Mazur, R. E.
+Gold, S. M. Krimigis, C. W. Smith, and R. M. Skoug, 2003,
+“Evidence for a suprathermal seed population of heavy ions
+1722 Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 21 ===
+
+accelerated by interplanetary shocks near 1 AU,” Astrophys.
+J. 588, 1149–1162.
+Diaz-Giménez, J., V . Quadrini, and J. V . Rios-Rull, 1997, “Di-
+mensions of inequality: Facts on the U.S. distributions of
+earnings, income, and wealth,” Fed. Reserve Bank Minneap.
+Q. Rev. 21, 3–21.
+Di Matteo, T., T. Aste, and S. T. Hyde, 2004, “Exchanges in
+complex networks: income and wealth distributions,” in The
+Physics of Complex Systems (New Advances and Perspec-
+tives), edited by F. Mallamace and H. E. Stanley /H20849IOS Press,
+Amsterdam/H20850, p. 435.
+Dregulescu, A. A., and V . M. Yakovenko, 2000, “Statistical
+mechanics of money,” Eur. Phys. J. B 17, 723–729.
+Dregulescu, A. A., and V . M. Yakovenko, 2001a, “Evidence for
+the exponential distribution of income in the USA,” Eur.
+Phys. J. B 20, 585–589.
+Dregulescu, A. A., and V . M. Yakovenko, 2001b, “Exponential
+and power-law probability distributions of wealth and income
+in the United Kingdom and the United States,” Physica A
+299, 213–221.
+Dregulescu, A. A., and V . M. Yakovenko, 2003, “Statistical
+mechanics of money, income, and wealth: a short survey,” in
+Modeling of Complex Systems: Seventh Granada Lectures, ed-
+ited by P . L. Garrido and J. Marro, AIP Conf. Proc. No. 661
+/H20849AIP , New Y ork/H20850, pp. 180–183.
+Düring, B., D. Matthes, and G. Toscani, 2008, “Kinetic equa-
+tions modelling wealth redistribution: A comparison of ap-
+proaches,” Phys. Rev. E 78, 056103.
+Düring, B., and G. Toscani, 2007, “Hydrodynamics from ki-
+netic models of conservative economies,” Physica A 384, 493–
+506.
+Durlauf, S. N., 1997, “Statistical mechanics approaches to so-
+cioeconomic behavior,” in The Economy as a Complex
+Evolving System II , edited by W. B. Arthur, S. N. Durlauf,
+and D. A. Lane /H20849Addison-Wesley, Redwood City /H20850, pp. 81–
+104.
+Engels, F., 1972, The Origin of the Family, Private Property and
+the State, in the Light of the Researches of Lewis H. Morgan
+/H20849International Publishers, New Y ork/H20850.
+Farjoun, E., and M. Machover, 1983, Laws of Chaos: A Proba-
+bilistic Approach to Political Economy /H20849Verso, London/H20850.
+Farmer, J. D., M. Shubik, and E. Smith, 2005, “Is economics
+the next physical science?” Phys. Today 58 /H208499/H20850, 37–42.
+Feller, W., 1966, An Introduction to Probability Theory and Its
+Applications /H20849Wiley, New Y ork/H20850, Vol. 2, p. 10.
+Ferrero, J. C., 2004, “The statistical distribution of money and
+the rate of money transference,” Physica A 341, 575–585.
+Ferrero, J. C., 2005, “The monomodal, polymodal, equilibrium
+and nonequilibrium distribution of money,” in Chatterjee,
+Yarlagadda, and Chakrabarti, 2005, Econophysics of Wealth
+Distributions, pp. 159–167.
+Fiaschi, D., and M. Marsili, 2009, “Distribution of Wealth and
+Incomplete Markets: Theory and Empirical Evidence,” un-
+published, http://www.dse.ec.unipi.it/persone/docenti/ﬁaschi/
+Lavori/distributionWealthIncompleteMarkets.pdf.
+Fischer, R., and D. Braun, 2003a, “Transfer potentials shape
+and equilibrate monetary systems,” Physica A 321, 605–618.
+Fischer, R., and D. Braun, 2003b, “Nontrivial bookkeeping: a
+mechanical perspective,” Physica A 324, 266–271.
+Foley, D. K., 1994, “A statistical equilibrium theory of mar-
+kets,” J. Econ. Theory 62, 321–345.
+Föllmer, H., 1974, “Random economies with many interacting
+agents,” J. Math. Econ. 1, 51–62.
+Friedman, B. M., and F. H. Hahn, 1990, Eds., Handbook of
+Monetary Economics /H20849North-Holland, Amsterdam /H20850, Vols. 1
+and 2.
+Fujiwara, Y., W. Souma, H. Aoyama, T. Kaizoji, and M. Aoki,
+2003, “Growth and ﬂuctuations of personal income,” Physica
+A 321, 598–604.
+Gabaix, X., P . Gopikrishnan, V . Plerou, and H. E. Stanley,
+2006, “Institutional investors and stock market volatility,” Q.
+J. Econ. 121, 461–504.
+Galam, S., 2004, “Sociophysics: a personal testimony,” Physica
+A 336, 49–55.
+Galam, S., Y. Gefen, and Y. Shapir, 1982, “Sociophysics: a new
+approach of sociological collective behaviour. I. Mean-
+behaviour description of a strike,” J. Math. Sociol. 9, 1–13.
+Gallegati, M., S. Keen, T. Lux, and P . Ormerod, 2006, “Worry-
+ing trends in econophysics,” Physica A 370, 1–6.
+Garibaldi, U., E. Scalas, and P . Viarengo, 2007, “Statistical
+equilibrium in simple exchange games II: The redistribution
+game,” Eur. Phys. J. B 60, 241–246.
+Gibrat, R., 1931, Les Inégalités Economiques /H20849Sirely, Paris/H20850.
+Gillispie, C. C., 1963, “Intellectual factors in the background of
+analysis by probabilities,” in Scientiﬁc Change , edited by A.
+C. Crombie /H20849Heinemann, London/H20850, pp. 431–453.
+Gupta, A. K., 2006, “Money exchange model and a general
+outlook,” Physica A 359, 634–640.
+Gupta, A. K., 2008, “Relaxation in the wealth exchange mod-
+els,” Physica A 387, 6819–6824.
+Hasegawa, A., K. Mima, and M. Duong-van, 1985, “Plasma
+distribution function in a superthermal radiation ﬁeld,” Phys.
+Rev. Lett. 54, 2608–2610.
+Hayes, B., 2002, “Follow the money,” Am. Sci. 90, 400–405.
+Hegyi, G., Z. Néda, and M. A. Santos, 2007, “Wealth distribu-
+tion and Pareto’s law in the Hungarian medieval society,”
+Physica A 380, 271–277.
+Her Majesty Revenue and Customs, 2003, “Distribu-
+tion of Personal Wealth,” http:www.hmrc.gov.uk/stats/
+personal_wealth/wealth_oct03.pdf.
+Hu, M. B., R. Jiang, Q. S. Wu, and Y. H. Wu, 2007, “Simulating
+the wealth distribution with a Richest-Following strategy on
+scale-free network,” Physica A 381, 467–472.
+Hu, M. B., W. X. Wang, R. Jiang, Q. S. Wu, B. H. Wang, and Y.
+H. Wu, 2006, “A uniﬁed framework for the Pareto law and
+Matthew effect using scale-free networks,” Eur. Phys. J. B 53,
+273–277.
+Huang, D. W., 2004, “Wealth accumulation with random redis-
+tribution,” Phys. Rev. E 69, 057103.
+Iglesias, J. R., S. Gonçalves, S. Pianegonda, J. L. Vega, and G.
+Abramson, 2003, “Wealth redistribution in our small world,”
+Physica A 327, 12–17.
+Ispolatov S., P . L. Krapivsky, and S. Redner, 1998, “Wealth
+distributions in asset exchange models,” Eur. Phys. J. B 2,
+267–276.
+Kakwani, N., 1980, Income Inequality and Poverty /H20849Oxford
+University Press, Oxford /H20850.
+Kalecki, M., 1945, “On the Gibrat distribution,” Econometrica
+13, 161–170.
+Keen, S., 1995, “Finance and economic breakdown: Modeling
+Minky’s ‘ﬁnancial instability hypothesis’,” J. Post Keynesian
+Econ. 17, 607–635.
+Keen, S., 2000, “The nonlinear economics of debt deﬂation,” in
+Commerce, Complexity, and Evolution , edited by W. A. Bar-
+nett et al. /H20849Cambridge University Press, Cambridge /H20850, pp. 87–
+117.
+1723Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 22 ===
+
+Keen, S., 2008, “Conservation ‘laws’ in econophysics, and the
+non-conservation of money,” Conference on Probabilistic Po-
+litical Economy, Kingston University /H20849UK/H20850, 2008, unpub-
+lished, available at http://www.debtdeﬂation.com/blogs/wp-
+content/uploads/2007/09/KeenNonConservationMoney.pdf.
+Kesten, H., 1973, “Random difference equations and renewal
+theory for products of random matrices,” Acta Math. 131,
+207–248.
+Kiyotaki, N., and R. Wright, 1993, “A search-theoretic ap-
+proach to monetary economics,” Am. Econ. Rev. 83, 63–77.
+Klass, O. S., O. Biham, M. Levy, O. Malcai, and S. Solomon,
+2007, “The Forbes 400, the Pareto power-law and efﬁcient
+markets,” Eur. Phys. J. B 55, 143–147.
+Kleinert, H., and X. J. Chen, 2007, “Boltzmann distribution
+and market temperature,” Physica A 383, 513–518.
+Levy, F., 1987, “Changes in the distribution of American family
+incomes, 1947 to 1984,” Science 236, 923–927.
+Levy, M., 2003, “Are rich people smarter?” J. Econ. Theory
+110, 42–64.
+Levy, M., and H. Levy, 2003, “Investment talent and the
+Pareto wealth distribution,” Rev. Econ. Stat. 85, 709–725.
+Levy, M., and S. Solomon, 1996, “Power laws are logarithmic
+Boltzmann laws,” Int. J. Mod. Phys. C 7, 595–751.
+Lifshitz, E. M., and L. P . Pitaevskii, 1981, Physical Kinetics
+/H20849Pergamon, Oxford/H20850.
+López-Ruiz, R., J. Sañudo, and X. Calbet, 2008, “Geometrical
+derivation of the Boltzmann factor,” Am. J. Phys. 76, 780–
+781.
+Lux, T., 2005, “Emergent statistical wealth distributions in
+simple monetary exchange models: a critical review,” in Chat-
+terjee, Yarlagadda, and Chakrabarti, 2005, Econophysics of
+Wealth Distributions, pp. 51–60.
+Lux, T., 2009, “Applications of statistical physics in ﬁnance and
+economics,” in Handbook of Research on Complexity , edited
+by J. B. Rosser /H20849Edward Elgar, Cheltenham, UK /H20850.
+Lux, T., and D. Sornette, 2002, “On rational bubbles and fat
+tails,” J. Money, Credit Banking 34, 589–610.
+Lydall, H. F., 1959, “The distribution of employment incomes,”
+Econometrica 27, 110–115.
+Majorana, E., 1942, “Il valore delle leggi statistiche nella ﬁsica
+e nelle scienze sociali,” Scientia 36, 58–66 /H20851English translation
+by R. N. Mantegna, 2006, in Ettore Majorana Scientiﬁc Pa-
+pers, edited by G. F. Bassani /H20849Springer, Berlin/H20850, pp. 250–260/H20852.
+Mandelbrot, B., 1960, “The Pareto-Lévy law and the distribu-
+tion of income,” Int. Econom. Rev. 1, 79–106.
+Mantegna, R. N., and H. E. Stanley, 1999, An Introduction to
+Econophysics: Correlations and Complexity in Finance /H20849Cam-
+bridge University Press, Cambridge /H20850.
+Matthes, D., and G. Toscani, 2008, “On steady distributions of
+kinetic models of conservative economies,” J. Stat. Phys. 130,
+1087–1117.
+McCauley, J. L., 2006, “Response to ‘Worrying Trends in
+Econophysics’,” Physica A 371, 601–609.
+McCauley, J. L., 2008, “Nonstationarity of efﬁcient ﬁnance
+markets: FX market evolution from stability to instability,”
+Int. Rev. Fin. Anal. 17, 820–837.
+McCauley, J. L., and G. H. Gunaratne, 2003, “An empirical
+model of volatility of returns and option pricing,” Physica A
+329, 178–198.
+McConnell, C. R., and S. L. Brue, 1996, Economics: Principles,
+Problems, and Policies /H20849McGraw-Hill, New Y ork/H20850.
+Milakovic´, M., 2005, “Do we all face the same constraints?” in
+Chatterjee, Yarlagadda, and Chakrabarti, 2005, Econophysics
+of Wealth Distributions , pp. 184–191.
+Mimkes, J., 2000, “Society as a many-particle system,” J.
+Therm Anal. Calorim. 60, 1055–1069.
+Mimkes, J., and G. Willis, 2005, “Lagrange principle of wealth
+distribution,” in Chatterjee, Yarlagadda, and Chakrabarti,
+2005, Econophysics of Wealth Distributions , pp. 61–69.
+Mirowski, P ., 1989,More Heat than Light: Economics as Social
+Physics, Physics as Nature’s Economics /H20849Cambridge Univer-
+sity Press, Cambridge /H20850.
+Mohanty, P . K., 2006, “Generic features of the wealth distribu-
+tion in ideal-gas-like markets,” Phys. Rev. E 74, 011117.
+Molico, M., 2006, “The distribution of money and prices in
+search equilibrium,” Int. Econom. Rev. 47, 701–722.
+Montroll, E. W., and W. W. Badger, 1974, Introduction to
+Quantitative Aspects of Social Phenomena /H20849Gordon and
+Breach, New Y ork/H20850.
+Nirei, M., and W. Souma, 2007, “A two factor model of income
+distribution dynamics,” Rev. Income Wealth 53, 440–459.
+O’Brien, Y.-Y. C., 2007, “Reserve requirement systems in
+OECD countries,” Finance and Economics Discussion Series,
+Divisions of Research & Statistics and Monetary Affairs of
+the Federal Reserve Board, Washington, D.C., 2007-54,
+http://www.federalreserve.gov/pubs/feds/2007/200754/
+200754abs.html.
+Pareto, V ., 1897,Cours d’Économie Politique /H20849L’Université de
+Lausanne/H20850.
+Patriarca, M., A. Chakraborti, and G. Germano, 2006, “Inﬂu-
+ence of saving propensity on the power-law tail of the wealth
+distribution,” Physica A 369, 723–736.
+Patriarca, M., A. Chakraborti, E. Heinsalu, and G. Germano,
+2007, “Relaxation in statistical many-agent economy mod-
+els,” Eur. Phys. J. B 57, 219–224.
+Patriarca, M., A. Chakraborti, and K. Kaski, 2004a, “Gibbs
+versus non-Gibbs distributions in money dynamics,” Physica
+A 340, 334–339.
+Patriarca, M., A. Chakraborti, and K. Kaski, 2004b, “Statistical
+model with a standard Gamma distribution,” Phys. Rev. E 70,
+016104.
+Patriarca, M., A. Chakraborti, K. Kaski, and G. Germano,
+2005, “Kinetic theory models for the distribution of wealth:
+Power law from overlap of exponentials,” in Chatterjee,
+Yarlagadda, and Chakrabarti, 2005, Econophysics of Wealth
+Distributions, pp. 93–110.
+Pareschi, L., and G. Toscani, 2006, “Self-similarity and power-
+like tails in nonconservative kinetic models,” J. Stat. Phys.
+124, 747–779.
+Pianegonda, S., J. R. Iglesias, G. Abramson, and J. L. Vega,
+2003, “Wealth redistribution with conservative exchanges,”
+Physica A 322, 667–675.
+Piketty, T., and E. Saez, 2003, “Income inequality in the United
+States, 1913–1998,” Q. J. Econ. 118, 1–39.
+Raberto, M., S. Cincotti, S. M. Focardi, and M. Marchesi, 2003,
+“Traders’ long-run wealth in an artiﬁcial ﬁnancial market,”
+Comput. Econ. 22, 255–272.
+Rawlings, P . K., D. Reguera, and H. Reiss, 2004, “Entropic
+basis of the Pareto law,” Physica A 343, 643–652.
+Repetowicz, P ., S. Hutzler, and P . Richmond, 2005, “Dynamics
+of money and income distributions,” Physica A 356, 641–654.
+Richmond, P ., B. K. Chakrabarti, A. Chatterjee, and J. Angle,
+2006, “Comments on ‘Worrying Trends in Econophysics’: in-
+come distribution models,” in Econophysics of Stock and
+Other Markets , edited by A. Chatterjee, and B. K. Chakra-
+barti /H20849Springer, Milan/H20850, pp. 244–253.
+1724 Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009
+
+=== PAGE 23 ===
+
+Richmond, P ., S. Hutzler, R. Coelho, and P . Repetowicz, 2006,
+“A review of empirical studies and models of income distri-
+butions in society,” in Chatterjee, Yarlagadda, and Chakra-
+barti, 2006, Econophysics of Wealth Distributions .
+Richmond, P ., P . Repetowicz, S. Hutzler, and R. Coelho, 2006,
+“Comments on recent studies of the dynamics and distribu-
+tion of money,” Physica A 370, 43–48.
+Rosser, J. B., Jr., 2006, “The nature and future of econophys-
+ics,” in Econophysics of Stock and Other Markets , edited by
+A. Chatterjee and B. K. Chakrabarti /H20849Springer, Milan/H20850, pp.
+225–234.
+Rosser, J. B., Jr., 2008a, “Econophysics,” in New Palgrave Dic-
+tionary of Economics , 2nd ed., edited by L. E. Blume and S.
+N. Durlauf /H20849Macmillan, London/H20850.
+Rosser, J. B., Jr., 2008b, “Debating the role of econophysics,”
+Nonlinear Dyn., Psychol., Life Sci. 12, 311–323.
+Rosser, J. B., Jr., and M. V . Rosser, 2004, Comparative Eco-
+nomics in a Transforming World Economy , 2nd ed. /H20849MIT
+Press, Cambridge/H20850.
+Saif, M. A., and P . M. Gade, 2007, “Emergence of power-law in
+a market with mixed models,” Physica A 384, 448–456.
+Samanidou, E., E. Zschischang, D. Stauffer, and T. Lux, 2007,
+“Agent-based models of ﬁnancial markets,” Rep. Prog. Phys.
+70, 409–450.
+Scafetta, N., S. Picozzi, and B. J. West, 2004a, “An out-of-
+equilibrium model of the distributions of wealth,” Quant. Fi-
+nance 4, 353–364.
+Scafetta, N., S. Picozzi, and B. J. West, 2004b, “A trade-
+investment model for distribution of wealth,” Physica D 193,
+338–352.
+Scafetta, N., and B. J. West, 2007, “Probability distributions in
+conservative energy exchange models of multiple interacting
+agents,” J. Phys.: Condens. Matter 19, 065138.
+Scalas, E., U. Garibaldi, and S. Donadio, 2006, “Statistical
+equilibrium in simple exchange games I: Methods of solution
+and application to the Bennati-Dr egulescu-Yakovenko
+/H20849BDY/H20850game,” Eur. Phys. J. B 53, 267–272.
+Schweitzer, F., 2003, Brownian Agents and Active Particles:
+Collective Dynamics in the Natural and Social Sciences
+/H20849Springer, Berlin/H20850.
+Shubik, M., 1999, The Theory of Money and Financial Institu-
+tions /H20849MIT Press, Cambridge /H20850, Vol. 2, p. 192.
+Silva, A. C., R. E. Prange, and V . M. Yakovenko, 2004, “Ex-
+ponential distribution of ﬁnancial returns at mesoscopic time
+lags: a new stylized fact,” Physica A 344, 227–235.
+Silva, A. C., and V . M. Yakovenko, 2005, “Temporal evolution
+of the ‘thermal’ and ‘superthermal’ income classes in the
+USA during 1983–2001,” Europhys. Lett. 69, 304–310.
+Silver, J., E. Slud, and K. Takamoto, 2002, “Statistical equilib-
+rium wealth distributions in an exchange economy with sto-
+chastic preferences,” J. Econ. Theory 106, 417–435.
+Sinha, S., 2006, “Evidence for power-law tail of the wealth
+distribution in India,” Physica A 359, 555–562.
+Slanina, F., 2004, “Inelastically scattering particles and wealth
+distribution in an open economy,” Phys. Rev. E
+69, 046102.
+Smith, E., and D. K. Foley, 2008, “Classical thermodynamics
+and economic general equilibrium theory,” J. Econ. Dyn.
+Control 32, 7–65.
+Soddy, F., 1933, Wealth, Virtual Wealth and Debt, 2nd ed. /H20849Dut-
+ton, New Y ork/H20850.
+Solomon, S., and P . Richmond, 2001, “Power laws of wealth,
+market order volumes and market returns,” Physica A 299,
+188–197.
+Solomon. S., and P . Richmond, 2002, “Stable power laws in
+variable economies; Lotka-Volterra implies Pareto-Zipf,”
+Eur. Phys. J. B 27, 257–261.
+Sornette, D., and R. Cont, 1997, “Convergent multiplicative
+processes repelled from zero: power laws and truncated
+power laws,” J. Phys. I 7, 431–444.
+Souma, W., 2001, “Universal structure of the personal income
+distribution,” Fractals 9, 463–470.
+Souma, W., 2002, “Physics of personal income,” in Empirical
+Science of Financial Fluctuations: the Advent of Econophys-
+ics, edited by H. Takayasu /H20849Springer, Tokyo/H20850, pp. 343–352.
+Souma, W., and M. Nirei, 2005, “Empirical study and model of
+personal income,” in Chatterjee, Yarlagadda, and Chakra-
+barti, 2005, Econophysics of Wealth Distributions , pp. 34–42.
+Stanley, H. E., et al., 1996, “Anomalous ﬂuctuations in the dy-
+namics of complex systems: from DNA and physiology to
+econophysics,” Physica A 224, 302–321.
+Stauffer, D., 2004, “Introduction to statistical physics outside
+physics,” Physica A 336, 1–5.
+Strudler, M., T. Petska, and R. Petska, 2003, “An analysis of
+the distribution of individual income and taxes, 1979–2001,”
+The Internal Revenue Service, Washington, D.C., http://
+www.irs.gov/pub/irs-soi/03strudl.pdf.
+Takayasu, H., A. H. Sato, and M. Takayasu, 1997, “Stable in-
+ﬁnite variance ﬂuctuations in randomly ampliﬁed Langevin
+systems,” Phys. Rev. Lett. 79, 966–969.
+Wannier, G. H., 1987, Statistical Physics /H20849Dover, New Y ork/H20850.
+Weidlich, W., 2000, Sociodynamics: A Systematic Approach to
+Mathematical Modeling in the Social Sciences /H20849Harwood Aca-
+demic, Amsterdam/H20850.
+Wright, I., 2005, “The social architecture of capitalism,”
+Physica A 346, 589–620.
+Wright, I., 2007, Computer simulations of statistical
+mechanics of money in
+MATHEMATICA, http://
+demonstrations.wolfram.com/StatisticalMechanicsOfMoney/.
+Wright, I., 2009, “Implicit microfoundations for macroeconom-
+ics,” Economics /H20849e-journal/H208503, 2009-19, http://www.economics-
+ejournal.org/economics/journalarticles/2009-19
+Wyart, M., and J.-P . Bouchaud, 2007, “Self-referential behav-
+iour, overreaction and conventions in ﬁnancial markets,” J.
+Econ. Behav. Organ. 63, 1–24.
+Xi, N., N. Ding, and Y. Wang, 2005, “How required reserve
+ratio affects distribution and velocity of money,” Physica A
+357, 543–555.
+Yakovenko, V . M., 2009, “Econophysics, statistical mechanics
+approach to,” in Encyclopedia of Complexity and System Sci-
+ence, edited by R. A. Meyers /H20849Springer, Berlin/H20850.
+Yakovenko, V . M., and A. C. Silva, 2005, “Two-class structure
+of income distribution in the USA: Exponential bulk and
+power-law tail,” in Chatterjee, Yarlagadda, and Chakrabarti,
+2005, Econophysics of Wealth Distributions , pp. 15–23.
+1725Victor M. Yakovenko and J. Barkley Rosser:Colloquium: Statistical mechanics of money,…
+Rev. Mod. Phys., V ol. 81, No. 4, October–December 2009

@@ -1,0 +1,72 @@
+﻿\subsection{Variables Aleatorias y Distribuciones}
+
+\subsubsection{Variables Aleatorias Reales (v.a.r.)}
+\paragraph{Definición Formal}
+Una variable aleatoria real es una función $X: E \to \mathbb{R}$ que asigna un número real a cada suceso elemental del espacio muestral.
+\[ \forall \alpha \in \mathbb{R}, \quad \{ \sigma \in E \mid X(\sigma) \le \alpha \} \in \mathcal{S} \]
+Esto asegura que podemos calcular probabilidades sobre los valores de $X$.
+
+\paragraph{Funciones de Distribución y Densidad}
+Toda v.a.r. queda caracterizada por su \textbf{Función de Distribución Acumulada (CDF)}:
+\[ F_X(x) = \text{Pr}(X \le x) \]
+Si $F_X(x)$ es diferenciable, definimos la \textbf{Función de Densidad de Probabilidad (PDF)}, $\rho_X(x)$ (o $P(m)$ en economía):
+\[ \rho_X(x) = \frac{dF_X(x)}{dx} \implies \text{Pr}(a \le X \le b) = \int_a^b \rho_X(x) dx \]
+En economía, la PDF $P(m)$ representa la fracción de la población que tiene una cantidad de dinero $m$.
+
+\subsubsection{Momentos y su Significado Económico}
+Los momentos de la distribución cuantifican sus propiedades geométricas y tienen interpretaciones directas en economía.
+
+\paragraph{Primer Momento: La Media ($\mu$)}
+\[ \mu = \langle X \rangle = \int_{-\infty}^{\infty} x \rho_X(x) dx \]
+\begin{itemize}
+    \item \textbf{Física:} Centro de masas de la distribución. Relacionado con la energía interna por partícula.
+    \item \textbf{Economía:} Riqueza media o PIB per cápita. Es la ``temperatura'' del sistema económico ($T_{econ} = \langle m \rangle$).
+\end{itemize}
+
+\paragraph{Segundo Momento: La Varianza ($\sigma^2$)}
+\[ \sigma^2 = \langle (X - \mu)^2 \rangle = \langle X^2 \rangle - \mu^2 \]
+\begin{itemize}
+    \item \textbf{Física:} Fluctuaciones térmicas. Susceptibilidad.
+    \item \textbf{Economía:} Desigualdad absoluta. Cuanto mayor es $\sigma^2$, mayor es la brecha entre ricos y pobres.
+\end{itemize}
+
+\paragraph{Momentos Superiores: Asimetría y Curtosis}
+\begin{itemize}
+    \item \textbf{Asimetría (Skewness):} Mide la falta de simetría. Las distribuciones de riqueza son fuertemente asimétricas positivas (cola larga a la derecha).
+    \item \textbf{Curtosis:} Mide el ``peso'' de las colas. Una curtosis alta indica una probabilidad significativa de eventos extremos (cisnes negros, crisis financieras).
+\end{itemize}
+
+\subsubsection{Función Característica}
+La función característica es la transformada de Fourier de la PDF:
+\[ \Gamma_X(k) = \langle e^{ikX} \rangle = \int_{-\infty}^{\infty} e^{ikx} \rho_X(x) dx \]
+Es fundamental porque la función característica de una suma de variables independientes es el producto de sus funciones características. Esto será clave para el Teorema Central del Límite.
+
+\subsubsection{Catálogo de Distribuciones Relevantes}
+
+\paragraph{Distribución Uniforme}
+\[ \rho(x) = \frac{1}{b-a} \quad \text{si } x \in [a,b] \]
+\begin{itemize}
+    \item \textbf{Física:} Probabilidad a priori en el espacio de fases (Postulado de Equiprobabilidad).
+    \item \textbf{Economía:} Ignorancia total sobre el estado de un agente antes de medir.
+\end{itemize}
+
+\paragraph{Distribución Gaussiana (Normal)}
+\[ \rho(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}} \]
+\begin{itemize}
+    \item \textbf{Física:} Velocidades de partículas (Maxwell-Boltzmann 1D). Errores experimentales.
+    \item \textbf{Economía:} \textbf{NO} describe la riqueza directa (que tiene límite inferior en 0 o $-D$). Describe bien los \textit{retornos logarítmicos} de activos financieros en escalas de tiempo medias (Modelo Black-Scholes).
+\end{itemize}
+
+\paragraph{Distribución Exponencial (Boltzmann-Gibbs)}
+\[ P(m) = \frac{1}{T} e^{-m/T} \]
+\begin{itemize}
+    \item \textbf{Física:} Energía de una partícula en un sistema canónico.
+    \item \textbf{Economía:} Distribución de dinero en modelos conservativos con intercambio aleatorio. Representa una sociedad con desigualdad "natural" pero sin super-ricos extremos. El índice de Gini es 0.5.
+\end{itemize}
+
+\paragraph{Distribución de Ley de Potencia (Pareto)}
+\[ P(m) \sim m^{-(1+\alpha)} \]
+\begin{itemize}
+    \item \textbf{Física:} Transiciones de fase críticas, avalanchas de arena, terremotos.
+    \item \textbf{Economía:} Describe la cola alta de la distribución de riqueza (el 1-5\% más rico). Surge de procesos multiplicativos con barreras de reflexión o mecanismos de ``el rico se hace más rico'' (Preferential Attachment).
+\end{itemize}

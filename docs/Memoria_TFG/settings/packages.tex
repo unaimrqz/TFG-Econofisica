@@ -1,0 +1,41 @@
+% --- CODIFICACIÓN Y IDIOMA ---
+\usepackage[utf8]{inputenc}      % Para escribir tildes y ñ directamente
+\usepackage[T1]{fontenc}         % Codificación de fuente de salida
+\usepackage[spanish, es-tabla]{babel} % Español (y "Tabla" en lugar de "Cuadro")
+
+% --- MATEMÁTICAS Y FÍSICA ---
+\usepackage{amsmath}             % Ecuaciones avanzadas
+\usepackage{amsfonts}            % Fuentes matemáticas (R, Z, etc.)
+\usepackage{amssymb}             % Símbolos matemáticos
+\usepackage{mathtools}           % Mejoras a amsmath
+\usepackage{physics}             % Comandos útiles (bra, ket, abs, etc.)
+
+% --- IMÁGENES Y FIGURAS ---
+\usepackage{graphicx}            % Para incluir imágenes
+\usepackage{float}               % Para controlar la posición de figuras (H)
+\usepackage{subcaption}          % Para subfiguras (figuras lado a lado)
+\usepackage{caption}             % Personalización de pies de figura
+
+% --- FORMATO Y DISEÑO ---
+\usepackage{geometry}            % Configuración de márgenes
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+\usepackage{parskip}             % Espacio entre párrafos en lugar de sangría (opcional, pero queda limpio)
+
+% --- REFERENCIAS Y ENLACES ---
+\usepackage[numbers, sort&compress]{natbib} % Bibliografía numérica estándar [1]
+\usepackage{hyperref}            % Enlaces clicables en el PDF
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=red,
+    urlcolor=blue
+}
+
+% --- OTROS ---
+\usepackage{xcolor}              % Para usar colores si es necesario

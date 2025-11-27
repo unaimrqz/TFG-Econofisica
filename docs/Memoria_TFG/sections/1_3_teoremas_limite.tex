@@ -1,0 +1,49 @@
+\subsection{Sistemas de Variables y Teoremas Límite}
+
+\subsubsection{Variables Aleatorias Multidimensionales}
+Un sistema económico con $N$ agentes no se describe con una sola variable, sino con un \textbf{vector aleatorio} $\vec{M} = (M_1, M_2, \dots, M_N)$.
+
+\paragraph{Distribución Conjunta y Marginales}
+La descripción completa del sistema viene dada por la \textbf{PDF Conjunta}:
+\[ \rho_{\vec{M}}(m_1, m_2, \dots, m_N) \]
+Esta función contiene toda la información sobre las correlaciones entre agentes.
+La distribución que observamos empíricamente (histograma de riqueza) es la \textbf{PDF Marginal} de un agente cualquiera $i$:
+\[ P_i(m) = \int \rho_{\vec{M}}(m_1, \dots, m_i=m, \dots, m_N) \, d^{N-1}\vec{m} \]
+
+\paragraph{Indistinguibilidad Estadística}
+En física (partículas idénticas) y en economía (agentes anónimos en equilibrio), asumimos que la PDF conjunta es simétrica ante el intercambio de cualquier par de índices. Esto implica que todas las marginales son idénticas: $P_1(m) = P_2(m) = \dots = P(m)$.
+
+\subsubsection{Independencia y Correlación}
+Dos variables $X, Y$ son independientes si su conjunta factoriza: $\rho(x,y) = \rho_X(x)\rho_Y(y)$.
+\begin{itemize}
+    \item \textbf{Correlación por Conservación:} En un sistema cerrado, el dinero total se conserva: $\sum M_i = M_{tot}$. Esto introduce una correlación negativa estricta. Si el agente 1 tiene todo el dinero, los demás tienen 0.
+    \item \textbf{Debilitamiento en el Límite Termodinámico:} Cuando $N \to \infty$, la correlación entre dos agentes cualesquiera tiende a cero (orden $1/N$). Esto nos permite tratar a los agentes como ``cuasi-independientes'' y derivar la distribución de Boltzmann.
+\end{itemize}
+
+\subsubsection{Teoremas Límite}
+\paragraph{Ley de los Grandes Números}
+Establece que el promedio muestral de una v.a.r. converge a su esperanza matemática cuando el tamaño de la muestra tiende a infinito.
+\[ \bar{X}_N = \frac{1}{N}\sum_{i=1}^N X_i \xrightarrow{N\to\infty} \mu \]
+En economía, esto garantiza que variables macroscópicas como el PIB per cápita sean estables aunque los agentes individuales fluctúen.
+
+\paragraph{Teorema Central del Límite (TCL)}
+El TCL establece que la suma de $N$ variables aleatorias independientes e idénticamente distribuidas (i.i.d.) con varianza finita converge a una distribución Gaussiana.
+\[ Z_N = \frac{\sum X_i - N\mu}{\sigma\sqrt{N}} \xrightarrow{d} \mathcal{N}(0, 1) \]
+
+\paragraph{¿Por qué la Riqueza NO es Gaussiana?}
+Si la riqueza fuera el resultado de sumar muchos choques aleatorios independientes ($m_{t+1} = m_t + \xi_t$), sería Gaussiana. Sin embargo, esto permitiría riqueza negativa ilimitada.
+La realidad económica se rige por procesos \textbf{multiplicativos} (Ley de Gibrat):
+\[ m_{t+1} = m_t \cdot (1 + \xi_t) \]
+Tomando logaritmos, $\ln m_{t+1} = \ln m_t + \ln(1+\xi_t)$. El logaritmo sigue un proceso aditivo, por lo que $\ln m$ tiende a una Gaussiana. Esto implica que $m$ tiende a una \textbf{Log-Normal}, que tiene cola pesada y está definida solo para $m>0$.
+
+\subsubsection{Herramientas Matemáticas Adicionales}
+Para operar con estas distribuciones en física estadística, usaremos frecuentemente:
+
+\paragraph{Fórmula de Stirling}
+Para factoriales grandes ($N \sim 10^{23}$ o $10^9$):
+\[ \ln N! \approx N \ln N - N \]
+Fundamental para calcular la entropía de sistemas grandes.
+
+\paragraph{Delta de Dirac}
+Distribución generalizada que representa una masa puntual. Útil para expresar densidades de probabilidad discretas en un formalismo continuo o para imponer restricciones (como la conservación de energía/dinero) dentro de integrales.
+\[ \int f(x) \delta(x-x_0) dx = f(x_0) \]
