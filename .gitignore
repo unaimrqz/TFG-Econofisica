@@ -1,4 +1,35 @@
-# Archivos auxiliares de LaTeX
+# ==============================================================================
+# Gitignore para el Repositorio de Econofísica (TFG)
+# ==============================================================================
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Entornos Virtuales y Configuración ---
+.venv/
+venv/
+ENV/
+env/
+.env
+.env.*
+
+# --- VS Code y Herramientas de Desarrollo ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# --- LaTeX (Compilaciones residuales) ---
 *.aux
 *.bbl
 *.blg
@@ -11,8 +42,41 @@
 *.fdb_latexmk
 *.synctex.gz
 *.dvi
-entregas/
-__pycache__/
-*.pyc
-.vscode/
+*.pdf.canvas
+*.run.xml
+*-blx.bib
+
+# --- Archivos Temporales de Office / S.O. ---
+~$*
+~WRL*.tmp
+*.tmp
+*.bak
+Thumbs.db
+ehthumbs.db
+.DS_Store
+
+# --- Carpetas Generadas / Resultados ---
+results/
 temp_*/
+temp_frames/
+.tmp.driveupload/
+entregas/
+
+# --- Visualizaciones Generadas (Para no saturar Git) ---
+# Se excluyen imágenes generadas en el pipeline local.
+# Los scripts en figures_main/ las regeneran bajo demanda.
+figures_main/**/*.pdf
+figures_main/**/*.svg
+figures_main/**/*.png
+figures_main/**/*.gif
+figures_main/bank_agent/modelo_bruto/*.csv
+figures_main/bank_agent/modelo_bruto/*.txt
+
+# --- Referencias / Libros protegidos por copyright ---
+# Ignoramos libros y papers en PDF para cumplir con derechos de autor y evitar
+# repositorios gigantescos en GitHub.
+references/**/*.pdf
+references/**/*.txt
+references/libros*/
+references/apuntes/
+references/papers/
