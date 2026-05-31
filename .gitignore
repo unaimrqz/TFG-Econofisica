@@ -64,13 +64,13 @@ entregas/
 
 # --- Visualizaciones Generadas (Para no saturar Git) ---
 # Se excluyen imágenes generadas en el pipeline local.
-# Los scripts en figures_main/ las regeneran bajo demanda.
-figures_main/**/*.pdf
-figures_main/**/*.svg
-figures_main/**/*.png
-figures_main/**/*.gif
-figures_main/bank_agent/modelo_bruto/*.csv
-figures_main/bank_agent/modelo_bruto/*.txt
+# Los scripts en figures/ las regeneran bajo demanda.
+figures/**/*.pdf
+figures/**/*.svg
+figures/**/*.png
+figures/**/*.gif
+figures/bank_agent/modelo_bruto/*.csv
+figures/bank_agent/modelo_bruto/*.txt
 
 # --- Referencias / Libros protegidos por copyright ---
 # Ignoramos libros y papers en PDF para cumplir con derechos de autor y evitar

@@ -32,7 +32,7 @@ except ModuleNotFoundError:
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_DIR = REPO_ROOT / "figures_main" / "bank_agent" / "modelo_bruto"
+OUTPUT_DIR = REPO_ROOT / "figures" / "bank_agent" / "modelo_bruto"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Resolucion temporal del estudio ABM institucional.

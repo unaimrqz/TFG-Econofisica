@@ -74,11 +74,11 @@ El árbol del proyecto se presenta de forma limpia y profesional:
 
 ```bash
 ├── assets/                  # Animaciones GIFs de demostración para el README
-├── documentos/              # Entregables oficiales evaluados
+├── docs/                    # Entregables oficiales evaluados
 │   ├── MarquezSanchez_Unai_MemoriaTFG.pdf         # Memoria de TFG definitiva
 │   ├── MarquezSanchez_Unai_PresentacionTFG.pdf    # PDF de las diapositivas
 │   └── MarquezSanchez_Unai_PresentacionTFG.pptx   # PPTX de las diapositivas
-├── figures_main/            # Scripts para la generación de figuras del TFG
+├── figures/                 # Scripts para la generación de figuras del TFG
 │   ├── master_regimes_word.py                     # Ejecutor maestro del modelo simplificado
 │   ├── master_bank_institutional_word.py          # Ejecutor maestro del modelo ABM
 │   ├── bde_riqueza_ccdf_paper.py                  # Plotter del ajuste empírico de riqueza (BDE)
@@ -123,14 +123,14 @@ pip install numpy scipy matplotlib pandas numba ipykernel
 ```
 
 ### 3. Ejecutar las simulaciones y generar figuras
-Los scripts en `figures_main/` se ejecutan desde la raíz del proyecto para importar las utilidades compartidas de visualización:
+Los scripts en `figures/` se ejecutan desde la raíz del proyecto para importar las utilidades compartidas de visualización:
 
 ```bash
 # Ejecutar la simulación multirregión y ver resultados estáticos:
-python figures_main/master_regimes_word.py
+python figures/master_regimes_word.py
 
 # Analizar las distribuciones empíricas del Banco de España:
-python figures_main/bde_riqueza_ccdf_paper.py
+python figures/bde_riqueza_ccdf_paper.py
 ```
 
 ---

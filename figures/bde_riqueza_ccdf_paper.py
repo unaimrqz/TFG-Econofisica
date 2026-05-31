@@ -16,7 +16,7 @@ import utils.figure_style as fs
 # Path(__file__) apunta a ESTE archivo. .resolve().parent averigua la ruta donde este script descansa.
 CARPETA_ACTUAL = Path(__file__).resolve().parent
 
-# Como ahora el script vive en 'figures_main', tenemos que subir un nivel (a la raiz entera del proyecto)
+# Como ahora el script vive en 'figures', tenemos que subir un nivel (a la raiz entera del proyecto)
 # y luego bajar navegando por las carpetas en las que esta el CSV. Con '/' se empalman rutas super facil.
 RAIZ_PROYECTO = CARPETA_ACTUAL.parent
 CSV_PATH = RAIZ_PROYECTO / "results" / "data" / "MicrodatosBE" / "databol1.csv"

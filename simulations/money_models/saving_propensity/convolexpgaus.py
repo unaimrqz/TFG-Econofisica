@@ -87,7 +87,7 @@ def calcular_curvas(lam, m):
 if __name__ == '__main__':
     m = np.arange(0.0, M_MAX + DM, DM)
     REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-    output_dir = os.path.join(REPO_ROOT, 'figures_main', 'aproximacion_EMG')
+    output_dir = os.path.join(REPO_ROOT, 'figures', 'aproximacion_EMG')
     os.makedirs(output_dir, exist_ok=True)
     archivos_generados = []
 
